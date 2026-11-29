@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-28T08:06:52.292463+00:00",
-  "count": 728,
+  "updated_at": "2026-11-29T07:36:41.213536+00:00",
+  "count": 730,
   "items": [
     {
       "aweme_id": "5214042687365243635",
@@ -19562,6 +19562,60 @@
       "quality_score": 186.955,
       "output_date": "2026-07-10",
       "selected_at": "2026-07-10T00:07:20.000645+00:00"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7713078062343044715/?region=CN&mid=7713078009560910646&u_code=45a83k18ejie&did=MS4wLjABAAAAe7jVtW05HOwyiV7AK4V5vlNIGY4PaUQC2k5vkzn4-_KzzFFjtB2elXKMKf41j5E1&iid=MS4wLjABAAAAR9lcATzdgDhIqczSuvTjSVsgoSTOjEom0waryn0tgXkNRPgUCDwEGglROp1yMeck&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=.wdfUfL31LR0ZEToZDw1rv0vUN9neqLtpk3dRTkb91c-&share_version=410100&ts=1795924376&from_aid=1128&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "感觉白敬亭钻研过岚语… #白敬亭 #现在就出发 #综艺名场面",
+      "author": "白糖烧麦",
+      "like_count": 49807,
+      "comment_count": 612,
+      "share_count": 33070,
+      "duration_ms": 16567,
+      "create_time_iso": "2026-11-28T04:42:10+00:00",
+      "known_entities": [
+        "白敬亭",
+        "现在就出发",
+        "综艺名场面"
+      ],
+      "verified_entities": [
+        "白敬亭",
+        "现在就出发",
+        "综艺名场面"
+      ],
+      "primary_celebrities": [
+        "白敬亭"
+      ],
+      "quality_score": 271.478,
+      "aweme_id": "7713078062343044715",
+      "content_id": "7713078062343044715",
+      "platform": "douyin",
+      "output_date": "2026-11-29",
+      "selected_at": "2026-11-29T07:36:40.016562+00:00",
+      "recovered_from_run_id": "46222524598"
+    },
+    {
+      "url": "https://www.kuaishou.com/short-video/5250071484176428292",
+      "title": "# 钟丽缇 最新出席活动路透，56岁这状态气质如何？",
+      "author": "娱乐明星",
+      "like_count": 5444,
+      "comment_count": 1172,
+      "share_count": 415,
+      "duration_ms": 12166,
+      "create_time_iso": "2026-11-28T07:59:07+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "钟丽缇"
+      ],
+      "primary_celebrities": [
+        "钟丽缇"
+      ],
+      "quality_score": 182.053,
+      "aweme_id": "5250071484176428292",
+      "content_id": "5250071484176428292",
+      "platform": "kuaishou",
+      "output_date": "2026-11-29",
+      "selected_at": "2026-11-29T07:36:41.213536+00:00",
+      "recovered_from_run_id": "46222524598"
     }
   ]
 }
