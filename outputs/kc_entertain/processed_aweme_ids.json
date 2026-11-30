@@ -1,7 +1,210 @@
 {
-  "updated_at": "2026-11-29T07:36:41.213536+00:00",
-  "count": 730,
+  "updated_at": "2026-11-30T04:47:01.782293+00:00",
+  "count": 735,
   "items": [
+    {
+      "aweme_id": "7713471570769016226",
+      "content_id": "7713471570769016226",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7713471570769016226/?region=US&mid=7645623652630071339&u_code=0&did=MS4wLjABAAAAl5dYeWXnL-o8PUSWZhg7r0K0Mjbey29WSRs8yVK5VtU&iid=MS4wLjABAAAAVEtx9IzxbgLSJmZ4WO24RthNRYg4BtQzm7jvtjmpaVw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=8L7CUlTY1ZwpM9V5JoSK85ZqDD6aWQown5q_yEsSmFU-&share_version=320900&ts=1796012701&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "梗界来了位天才 我真的要笑疯了！！！家晚还是太好玩儿了！！\n#张晚意#张晚意先出发再说#先出发再说 #爆梗名场面",
+      "author": "醉晚萤_",
+      "like_count": 24266,
+      "comment_count": 1075,
+      "share_count": 26579,
+      "duration_ms": 37867,
+      "create_time_iso": "2026-11-29T06:09:11+00:00",
+      "known_entities": [
+        "张晚意",
+        "张晚意先出发再说",
+        "先出发再说",
+        "爆梗名场面"
+      ],
+      "verified_entities": [
+        "张晚意",
+        "张晚意先出发再说",
+        "先出发再说",
+        "爆梗名场面"
+      ],
+      "primary_celebrities": [
+        "张晚意"
+      ],
+      "quality_score": 287.526,
+      "output_date": "2026-11-30",
+      "selected_at": "2026-11-30T04:47:01.782293+00:00"
+    },
+    {
+      "aweme_id": "7713500693953529265",
+      "content_id": "7713500693953529265",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7713500693953529265/?region=US&mid=7713500672990989119&u_code=0&did=MS4wLjABAAAAl5dYeWXnL-o8PUSWZhg7r0K0Mjbey29WSRs8yVK5VtU&iid=MS4wLjABAAAAVEtx9IzxbgLSJmZ4WO24RthNRYg4BtQzm7jvtjmpaVw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=NUG79i2dVJf5BDf_HIr936bKROwNlGYt6nKaJnfby2s-&share_version=320900&ts=1796012701&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "笑到这个程度已经是痛苦了 这谁能忍住啊#现在就出发 #综艺名场面 #白敬亭 #黄景瑜",
+      "author": "海盐菠萝派^_−☆",
+      "like_count": 38905,
+      "comment_count": 1081,
+      "share_count": 31578,
+      "duration_ms": 22081,
+      "create_time_iso": "2026-11-29T08:02:12+00:00",
+      "known_entities": [
+        "现在就出发",
+        "综艺名场面",
+        "白敬亭",
+        "黄景瑜"
+      ],
+      "verified_entities": [
+        "现在就出发",
+        "综艺名场面",
+        "白敬亭",
+        "黄景瑜"
+      ],
+      "primary_celebrities": [
+        "白敬亭",
+        "黄景瑜"
+      ],
+      "quality_score": 281.034,
+      "output_date": "2026-11-30",
+      "selected_at": "2026-11-30T04:47:01.782293+00:00"
+    },
+    {
+      "aweme_id": "7713611897571917169",
+      "content_id": "7713611897571917169",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7713611897571917169/?region=US&mid=7713611855788247817&u_code=0&did=MS4wLjABAAAAl6xx3ZwaMdQi7aAyw3SE_uOmWKf9JEplWsPF5i9h2FENnsyhqwuBAOMFG-mEF2M2&iid=MS4wLjABAAAA_3wvZhK0kGlxYc6IyJsJpksujDulj-U-o3InLHyCH0smA6DTZR8q3tNWxBwJcEgW&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=9hzkm8MYVW4P.8KX8Bw7omfW65HiVz_DApqW2SoTxWU-&share_version=320900&ts=1796012721&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "你懂收官最后一场的震撼吗 #侯明昊#侯明昊北京演唱会",
+      "author": "侯小小3L",
+      "like_count": 10900,
+      "comment_count": 245,
+      "share_count": 1986,
+      "duration_ms": 68567,
+      "create_time_iso": "2026-11-29T15:13:43+00:00",
+      "known_entities": [
+        "侯明昊",
+        "侯明昊北京演唱会"
+      ],
+      "verified_entities": [
+        "侯明昊",
+        "侯明昊北京演唱会"
+      ],
+      "primary_celebrities": [
+        "侯明昊"
+      ],
+      "quality_score": 251.08200000000002,
+      "output_date": "2026-11-30",
+      "selected_at": "2026-11-30T04:47:01.782293+00:00"
+    },
+    {
+      "aweme_id": "7713464098008344666",
+      "content_id": "7713464098008344666",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7713464098008344666/?region=US&mid=7713464090290637631&u_code=0&did=MS4wLjABAAAAJ04AsfaByH78iiTpS4KQk6Jm7pwAHdil6HfOHJhJBKX3uA-HJI1AsnwdHb4hn4EP&iid=MS4wLjABAAAA92_-DqFZBnzoN81MZq0Y5pY_nOU_9XzEn4-lwo9cfiib3TGmXkA-jZgjPvqrhY7d&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=wV7DbpfiViYKeNgeNc03WFSNwmZAhxa1e0M2Pi6pYxU-&share_version=320900&ts=1796012719&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "疾风劲草，风平浪静下的暗流汹涌 主创+演员+题材，这可太值得期待了！#郭京飞 #宋茜 #宝石老舅唱了疾风劲草OST  #疾风劲草 #疾风劲草这波安利我酷酷吃了",
+      "author": "刘大乐",
+      "like_count": 14044,
+      "comment_count": 444,
+      "share_count": 84,
+      "duration_ms": 140167,
+      "create_time_iso": "2026-11-29T05:40:11+00:00",
+      "known_entities": [
+        "郭京飞",
+        "宋茜",
+        "宝石老舅唱了疾风劲草OST",
+        "疾风劲草",
+        "疾风劲草这波安利我酷酷吃了"
+      ],
+      "verified_entities": [
+        "郭京飞",
+        "宋茜",
+        "宝石老舅唱了疾风劲草OST",
+        "疾风劲草",
+        "疾风劲草这波安利我酷酷吃了"
+      ],
+      "primary_celebrities": [
+        "郭京飞",
+        "宋茜"
+      ],
+      "quality_score": 237.695,
+      "output_date": "2026-11-30",
+      "selected_at": "2026-11-30T04:47:01.782293+00:00"
+    },
+    {
+      "aweme_id": "7713527260615161465",
+      "content_id": "7713527260615161465",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7713527260615161465/?region=US&mid=7658116274371921920&u_code=0&did=MS4wLjABAAAAl5dYeWXnL-o8PUSWZhg7r0K0Mjbey29WSRs8yVK5VtU&iid=MS4wLjABAAAAVEtx9IzxbgLSJmZ4WO24RthNRYg4BtQzm7jvtjmpaVw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=m503z95npnHfGEjbWbGrLvnSEEAcbKBpMeSzG3F4rEw-&share_version=320900&ts=1796012708&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "完全对抗路兄弟哈哈哈 #周柯宇 #你好星期六 #综艺名场面 #哥几个太有节目了 #190",
+      "author": "易柯傻麦兜",
+      "like_count": 4567,
+      "comment_count": 60,
+      "share_count": 118,
+      "duration_ms": 31134,
+      "create_time_iso": "2026-11-29T09:45:17+00:00",
+      "known_entities": [
+        "综艺名场面"
+      ],
+      "verified_entities": [
+        "综艺名场面"
+      ],
+      "primary_celebrities": [
+        "周柯宇"
+      ],
+      "quality_score": 188.106,
+      "output_date": "2026-11-30",
+      "selected_at": "2026-11-30T04:47:01.782293+00:00"
+    },
+    {
+      "url": "https://www.kuaishou.com/short-video/5250071484176428292",
+      "title": "# 钟丽缇 最新出席活动路透，56岁这状态气质如何？",
+      "author": "娱乐明星",
+      "like_count": 5444,
+      "comment_count": 1172,
+      "share_count": 415,
+      "duration_ms": 12166,
+      "create_time_iso": "2026-11-28T07:59:07+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "钟丽缇"
+      ],
+      "primary_celebrities": [
+        "钟丽缇"
+      ],
+      "quality_score": 182.053,
+      "aweme_id": "5250071484176428292",
+      "content_id": "5250071484176428292",
+      "platform": "kuaishou",
+      "output_date": "2026-11-29",
+      "selected_at": "2026-11-29T07:36:41.213536+00:00",
+      "recovered_from_run_id": "46222524598"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7713078062343044715/?region=CN&mid=7713078009560910646&u_code=45a83k18ejie&did=MS4wLjABAAAAe7jVtW05HOwyiV7AK4V5vlNIGY4PaUQC2k5vkzn4-_KzzFFjtB2elXKMKf41j5E1&iid=MS4wLjABAAAAR9lcATzdgDhIqczSuvTjSVsgoSTOjEom0waryn0tgXkNRPgUCDwEGglROp1yMeck&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=.wdfUfL31LR0ZEToZDw1rv0vUN9neqLtpk3dRTkb91c-&share_version=410100&ts=1795924376&from_aid=1128&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "感觉白敬亭钻研过岚语… #白敬亭 #现在就出发 #综艺名场面",
+      "author": "白糖烧麦",
+      "like_count": 49807,
+      "comment_count": 612,
+      "share_count": 33070,
+      "duration_ms": 16567,
+      "create_time_iso": "2026-11-28T04:42:10+00:00",
+      "known_entities": [
+        "白敬亭",
+        "现在就出发",
+        "综艺名场面"
+      ],
+      "verified_entities": [
+        "白敬亭",
+        "现在就出发",
+        "综艺名场面"
+      ],
+      "primary_celebrities": [
+        "白敬亭"
+      ],
+      "quality_score": 271.478,
+      "aweme_id": "7713078062343044715",
+      "content_id": "7713078062343044715",
+      "platform": "douyin",
+      "output_date": "2026-11-29",
+      "selected_at": "2026-11-29T07:36:40.016562+00:00",
+      "recovered_from_run_id": "46222524598"
+    },
     {
       "aweme_id": "5214042687365243635",
       "content_id": "5214042687365243635",
@@ -19562,60 +19765,6 @@
       "quality_score": 186.955,
       "output_date": "2026-07-10",
       "selected_at": "2026-07-10T00:07:20.000645+00:00"
-    },
-    {
-      "url": "https://www.iesdouyin.com/share/video/7713078062343044715/?region=CN&mid=7713078009560910646&u_code=45a83k18ejie&did=MS4wLjABAAAAe7jVtW05HOwyiV7AK4V5vlNIGY4PaUQC2k5vkzn4-_KzzFFjtB2elXKMKf41j5E1&iid=MS4wLjABAAAAR9lcATzdgDhIqczSuvTjSVsgoSTOjEom0waryn0tgXkNRPgUCDwEGglROp1yMeck&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=.wdfUfL31LR0ZEToZDw1rv0vUN9neqLtpk3dRTkb91c-&share_version=410100&ts=1795924376&from_aid=1128&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
-      "title": "感觉白敬亭钻研过岚语… #白敬亭 #现在就出发 #综艺名场面",
-      "author": "白糖烧麦",
-      "like_count": 49807,
-      "comment_count": 612,
-      "share_count": 33070,
-      "duration_ms": 16567,
-      "create_time_iso": "2026-11-28T04:42:10+00:00",
-      "known_entities": [
-        "白敬亭",
-        "现在就出发",
-        "综艺名场面"
-      ],
-      "verified_entities": [
-        "白敬亭",
-        "现在就出发",
-        "综艺名场面"
-      ],
-      "primary_celebrities": [
-        "白敬亭"
-      ],
-      "quality_score": 271.478,
-      "aweme_id": "7713078062343044715",
-      "content_id": "7713078062343044715",
-      "platform": "douyin",
-      "output_date": "2026-11-29",
-      "selected_at": "2026-11-29T07:36:40.016562+00:00",
-      "recovered_from_run_id": "46222524598"
-    },
-    {
-      "url": "https://www.kuaishou.com/short-video/5250071484176428292",
-      "title": "# 钟丽缇 最新出席活动路透，56岁这状态气质如何？",
-      "author": "娱乐明星",
-      "like_count": 5444,
-      "comment_count": 1172,
-      "share_count": 415,
-      "duration_ms": 12166,
-      "create_time_iso": "2026-11-28T07:59:07+00:00",
-      "known_entities": [],
-      "verified_entities": [
-        "钟丽缇"
-      ],
-      "primary_celebrities": [
-        "钟丽缇"
-      ],
-      "quality_score": 182.053,
-      "aweme_id": "5250071484176428292",
-      "content_id": "5250071484176428292",
-      "platform": "kuaishou",
-      "output_date": "2026-11-29",
-      "selected_at": "2026-11-29T07:36:41.213536+00:00",
-      "recovered_from_run_id": "46222524598"
     }
   ]
 }
