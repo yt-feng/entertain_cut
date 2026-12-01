@@ -1,4 +1,5 @@
 name: Douyin Free Selected KC Daily
+run-name: ${{ inputs.compensate_only && 'KC daily compensation' || 'Douyin Free Selected KC Daily' }}
 
 on:
   workflow_dispatch:

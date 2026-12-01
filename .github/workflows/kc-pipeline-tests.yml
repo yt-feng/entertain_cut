@@ -8,7 +8,7 @@ on:
       - '.github/workflows/kc-pipeline-tests.yml'
       - '.github/workflows/provider-api-health.yml'
       - 'tools/**'
-      - 'workers/kc-daily-scheduler/**'
+      - '.github/workflows/kc-daily-recovery.yml'
       - 'auto_kc_entertain.py'
       - 'deepseek_api.py'
       - 'make_kc_entertain.py'
@@ -23,7 +23,7 @@ on:
       - '.github/workflows/kc-pipeline-tests.yml'
       - '.github/workflows/provider-api-health.yml'
       - 'tools/**'
-      - 'workers/kc-daily-scheduler/**'
+      - '.github/workflows/kc-daily-recovery.yml'
       - 'auto_kc_entertain.py'
       - 'deepseek_api.py'
       - 'make_kc_entertain.py'
@@ -49,7 +49,6 @@ jobs:
             tools
             xhs2vid
             tests
-            workers/kc-daily-scheduler
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
@@ -63,7 +62,7 @@ jobs:
       - name: Run offline pipeline and delivery regressions
         run: python -m unittest discover -s tools/tests -v
       - name: Run offline scheduling regressions
-        run: node --test workers/kc-daily-scheduler/scheduler.test.mjs
+        run: node --test tools/tests/test_kc_daily_recovery.mjs
       - name: Run offline XHS budget and partial-delivery regressions
         env:
           TIKHUB_API_KEY: offline-test

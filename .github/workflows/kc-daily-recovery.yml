@@ -1,0 +1,51 @@
+name: KC Daily Recovery
+
+on:
+  schedule:
+    # Beijing 01:37, 02:37, 03:37 and 04:37 to absorb GitHub schedule delays.
+    # The delivery check opens at 07:17 Beijing time.
+    - cron: "37 17-20 * * *"
+    - cron: "27 1 * * *"
+  workflow_run:
+    workflows: [Douyin Free Selected KC Daily, Douyin Entertainment Free Daily]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: kc-daily-recovery-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  check-delivery:
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'schedule' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: tools
+          persist-credentials: false
+      - name: Check today's KC delivery and dispatch compensation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELIVERY_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { checkDailyDelivery, githubRequest } from "./tools/kc_daily_recovery.mjs";
+
+          const result = await checkDailyDelivery(githubRequest(process.env.GH_TOKEN), {
+            repository: process.env.GITHUB_REPOSITORY,
+            branch: process.env.DELIVERY_BRANCH,
+          });
+          console.log(JSON.stringify(result));
+          NODE
