@@ -72,6 +72,10 @@ class DouyinFreeKcWorkflowContractTests(unittest.TestCase):
                 base64 < "$MOCK_STATE"
               else
                 echo queried >> "$MOCK_PUBLICATION_QUERIES"
+                if [[ -n "$MOCK_PUBLICATION_STATUS" ]]; then
+                  printf '{"status":"%s"}\\n' "$MOCK_PUBLICATION_STATUS"
+                  return 1
+                fi
                 cat "$MOCK_PUBLISHED"
               fi
             }
@@ -87,6 +91,10 @@ class DouyinFreeKcWorkflowContractTests(unittest.TestCase):
             ("schedule", "delivered", "delivery_ready", "2026-10-29", 5, False, False),
             ("schedule", "deferred", "provider_blocked", "2026-10-28", 0, True, True),
             ("workflow_dispatch", "deferred", "provider_blocked", "2026-10-29", 0, True, False),
+            ("guarded_dispatch", "deferred", "insufficient_videos", "2026-10-29", 3, True, True),
+            ("guarded_dispatch", "deferred", "insufficient_videos", "2026-10-29", 5, False, True),
+            ("guarded_dispatch", "", "", "2026-10-29", 404, True, True),
+            ("guarded_dispatch", "", "", "2026-10-29", 503, None, True),
         )
         for event, status, reason, state_date, count, expected_run, expected_query in cases:
             with self.subTest(event=event, status=status, reason=reason, date=state_date, count=count), tempfile.TemporaryDirectory() as temp_dir:
@@ -98,18 +106,26 @@ class DouyinFreeKcWorkflowContractTests(unittest.TestCase):
                                                  for index in range(count)] + [{"type": "file", "name": "report.json"}]))
                 output = root / "github-output.txt"
                 queried = root / "publication-queries.txt"
-                env = {**os.environ, "GITHUB_EVENT_NAME": event, "GITHUB_OUTPUT": str(output),
+                compensation = event == "guarded_dispatch"
+                env = {**os.environ, "GITHUB_EVENT_NAME": "workflow_dispatch" if compensation else event,
+                       "KC_COMPENSATE": str(compensation).lower(), "GITHUB_OUTPUT": str(output),
                        "RUNNER_TEMP": str(root), "GITHUB_REPOSITORY": "test/repo", "DEFAULT_BRANCH": "main",
                        "KC_LIMIT": "5", "MOCK_STATE": str(state), "MOCK_PUBLISHED": str(published),
+                       "MOCK_PUBLICATION_STATUS": str(count) if count >= 400 else "",
                        "MOCK_PUBLICATION_QUERIES": str(queried)}
                 result = subprocess.run(["bash", "-eo", "pipefail", "-c", mock + script],
                                         cwd=root, env=env, capture_output=True, text=True)
+                self.assertEqual(queried.exists(), expected_query)
+                if expected_run is None:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Could not verify today's published videos", result.stdout)
+                    self.assertNotIn("should_run=true", output.read_text())
+                    continue
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 values = dict(line.split("=", 1) for line in output.read_text().splitlines())
                 self.assertEqual(values["should_run"], str(expected_run).lower())
-                self.assertEqual(queried.exists(), expected_query)
                 if expected_query:
-                    self.assertEqual(values["published_count"], str(count))
+                    self.assertEqual(values["published_count"], "0" if count == 404 else str(count))
 
     def test_artifacts_use_current_upload_action_runtime(self) -> None:
         self.assertNotIn("actions/upload-artifact@v5", self.workflow)
