@@ -1,7 +1,156 @@
 {
-  "updated_at": "2026-12-02T19:27:14.094245+00:00",
-  "count": 750,
+  "updated_at": "2026-12-03T22:36:49.522146+00:00",
+  "count": 755,
   "items": [
+    {
+      "aweme_id": "7714901784796627579",
+      "content_id": "7714901784796627579",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7714901784796627579/?region=US&mid=7714901763228207891&u_code=0&did=MS4wLjABAAAAjLKwwMYh09mQEl_Nw4Vi66bq_wlc9vrbtB30NYv7cdPX_Id5DTe1O5qhf-KvOh8J&iid=MS4wLjABAAAApndrx_rYQaw0BXRhL2zSlXrSbhLKBB6lI99zrvU2rK58L8a8iYZWHcsStfyJ9qYW&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=P1Gz4uuWBVubo92Ku6Ecxb6aSQijGYcYB.L3XiBlRJI-&share_version=320900&ts=1796336761&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "“识时务者为俊杰”#采访名场面 #搞笑 #李健 #名场面 #梨花泠",
+      "author": "梨花泠",
+      "like_count": 99625,
+      "comment_count": 355,
+      "share_count": 22545,
+      "duration_ms": 8453,
+      "create_time_iso": "2026-12-03T02:39:08+00:00",
+      "known_entities": [
+        "采访名场面",
+        "搞笑",
+        "李健",
+        "名场面",
+        "梨花泠"
+      ],
+      "verified_entities": [
+        "李健",
+        "采访名场面",
+        "名场面"
+      ],
+      "primary_celebrities": [
+        "李健"
+      ],
+      "quality_score": 275.093,
+      "output_date": "2026-12-04",
+      "selected_at": "2026-12-03T22:36:49.522146+00:00"
+    },
+    {
+      "aweme_id": "7714934080761512612",
+      "content_id": "7714934080761512612",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7714934080761512612/?region=US&mid=7714934060569119530&u_code=0&did=MS4wLjABAAAA8bExHcjNVbHJGazdGa0EiequFAukgKjLtSMZriNfjqU&iid=MS4wLjABAAAA2fvomAhlRXHPxWMyxLcWZrlJByP8oB3vwzW60dVyjOo&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=8l0Bf7vnlpJQS95bPguHTtyDcMht6.RwsZBoI6vBr1E-&share_version=320900&ts=1796336759&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "白敬亭没有让任何一句话掉地上。#综艺名场面分享 #白敬亭 #现在就出发",
+      "author": "白糖烧麦",
+      "like_count": 60044,
+      "comment_count": 304,
+      "share_count": 12250,
+      "duration_ms": 26200,
+      "create_time_iso": "2026-12-03T04:44:28+00:00",
+      "known_entities": [
+        "名场面",
+        "综艺名场面分享",
+        "白敬亭",
+        "现在就出发",
+        "综艺名场面"
+      ],
+      "verified_entities": [
+        "白敬亭",
+        "现在就出发",
+        "综艺名场面"
+      ],
+      "primary_celebrities": [
+        "白敬亭"
+      ],
+      "quality_score": 269.673,
+      "output_date": "2026-12-04",
+      "selected_at": "2026-12-03T22:36:49.522146+00:00"
+    },
+    {
+      "aweme_id": "7714954634326259109",
+      "content_id": "7714954634326259109",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7714954634326259109/?region=US&mid=7710163002578765874&u_code=0&did=MS4wLjABAAAA8bExHcjNVbHJGazdGa0EiequFAukgKjLtSMZriNfjqU&iid=MS4wLjABAAAA2fvomAhlRXHPxWMyxLcWZrlJByP8oB3vwzW60dVyjOo&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=yLZiPCanb.Uy2xCcXprs9NAqr601nCMuMezdmIPYSOw-&share_version=320900&ts=1796336759&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "在线催饭这段好好笑 #综艺名场面 #后会友期#王子璇 #马天宇",
+      "author": "Mollymolly",
+      "like_count": 24974,
+      "comment_count": 148,
+      "share_count": 9729,
+      "duration_ms": 29303,
+      "create_time_iso": "2026-12-03T06:04:13+00:00",
+      "known_entities": [
+        "名场面",
+        "综艺名场面",
+        "后会友期",
+        "王子璇",
+        "马天宇"
+      ],
+      "verified_entities": [
+        "王子璇",
+        "马天宇",
+        "后会友期",
+        "综艺名场面"
+      ],
+      "primary_celebrities": [
+        "王子璇",
+        "马天宇"
+      ],
+      "quality_score": 256.916,
+      "output_date": "2026-12-04",
+      "selected_at": "2026-12-03T22:36:49.522146+00:00"
+    },
+    {
+      "aweme_id": "7714980048385819889",
+      "content_id": "7714980048385819889",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7714980048385819889/?region=US&mid=7714979996216920875&u_code=0&did=MS4wLjABAAAAjLKwwMYh09mQEl_Nw4Vi66bq_wlc9vrbtB30NYv7cdPX_Id5DTe1O5qhf-KvOh8J&iid=MS4wLjABAAAApndrx_rYQaw0BXRhL2zSlXrSbhLKBB6lI99zrvU2rK58L8a8iYZWHcsStfyJ9qYW&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=kgWGqymdfYMqsF34p3EQROLiZ8QKIAN21p0rbtvyYFo-&share_version=320900&ts=1796336761&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "一个24年对Bryce Papenbrook（艾俊/黑猫诺儿的英文配音演员）小采访\n#瓢虫雷迪黑猫诺儿 #艾俊 #阿德里安 #英文 #配音演员",
+      "author": "pipikawaii",
+      "like_count": 22049,
+      "comment_count": 94,
+      "share_count": 1815,
+      "duration_ms": 24846,
+      "create_time_iso": "2026-12-03T07:42:51+00:00",
+      "known_entities": [
+        "瓢虫雷迪黑猫诺儿",
+        "艾俊",
+        "阿德里安",
+        "英文",
+        "配音演员"
+      ],
+      "verified_entities": [
+        "瓢虫雷迪黑猫诺儿",
+        "艾俊",
+        "阿德里安",
+        "配音演员"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 229.035,
+      "output_date": "2026-12-04",
+      "selected_at": "2026-12-03T22:36:49.522146+00:00"
+    },
+    {
+      "aweme_id": "5192087639396608974",
+      "content_id": "5192087639396608974",
+      "platform": "kuaishou",
+      "url": "https://www.kuaishou.com/short-video/5192087639396608974",
+      "title": "#老铁娱乐观察站 差点就让姐过上苦日子了，这波真得感谢大海哥不娶之恩了 #阚清子 #帕拉伊巴 #路透 #女明星 #珠宝饰品",
+      "author": "虾米吃大娱",
+      "like_count": 13614,
+      "comment_count": 71,
+      "share_count": 255,
+      "duration_ms": 49233,
+      "create_time_iso": "2026-12-03T04:51:35+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "阚清子",
+        "路透"
+      ],
+      "primary_celebrities": [
+        "阚清子"
+      ],
+      "quality_score": 180.436,
+      "output_date": "2026-12-04",
+      "selected_at": "2026-12-03T22:36:49.522146+00:00"
+    },
     {
       "aweme_id": "7714631527812525169",
       "content_id": "7714631527812525169",
