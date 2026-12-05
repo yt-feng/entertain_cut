@@ -1,7 +1,164 @@
 {
-  "updated_at": "2026-12-03T22:36:49.522146+00:00",
-  "count": 755,
+  "updated_at": "2026-12-05T08:29:45.799603+00:00",
+  "count": 760,
   "items": [
+    {
+      "aweme_id": "7715662082598866210",
+      "content_id": "7715662082598866210",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715662082598866210/?region=US&mid=7715662167785114406&u_code=0&did=MS4wLjABAAAAWYtphWWOqNBDYJHZyePrcWjNIrJNKOfFsP7S9jNgvJU&iid=MS4wLjABAAAAGeAKPcxmnc3ytQF3ejN8G3zOgvHCPZb3MYZ9fipQm2XUqB0C9h_hxrOLJXXewVtC&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=sZoQ0bResrZKKNleQAE5n9v3aEWN8iTCOXrxw_.G6f0-&share_version=320900&ts=1796457618&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "出发团玩投篮这段，笑点过于密集了 #现在就出发4 #现在就出发",
+      "author": "鹅厂爆款研究员",
+      "like_count": 5552,
+      "comment_count": 64,
+      "share_count": 3669,
+      "duration_ms": 116118,
+      "create_time_iso": "2026-12-05T03:49:42+00:00",
+      "known_entities": [
+        "现在就出发4",
+        "现在就出发"
+      ],
+      "verified_entities": [
+        "现在就出发4",
+        "现在就出发"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 244.5,
+      "output_date": "2026-12-05",
+      "selected_at": "2026-12-05T08:29:45.799603+00:00"
+    },
+    {
+      "aweme_id": "7715378072312122643",
+      "content_id": "7715378072312122643",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715378072312122643/?region=US&mid=7715378126607764243&u_code=0&did=MS4wLjABAAAAkN-2DV_iou2f0mNwKMF5LdsUbc6T4ovnD52BHzlEe44&iid=MS4wLjABAAAAWtWqSgqSbIHD3OeMXJZNU1Dm3NJwVO2SG2xXxDF3Ecs&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Fpt1Vtr7kMoSw.nYKz_8IhQS2O_D0SGViXSb7F.xo3c-&share_version=320900&ts=1796457612&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#沈腾怎么怎么会抓timing呢#胡先煦#现在就出发4#现在就出发",
+      "author": "腾讯综艺满级小鹅【求关注版】",
+      "like_count": 2129,
+      "comment_count": 86,
+      "share_count": 2582,
+      "duration_ms": 76835,
+      "create_time_iso": "2026-12-05T03:48:16+00:00",
+      "known_entities": [
+        "沈腾",
+        "现在就出发4",
+        "现在就出发",
+        "沈腾怎么怎么会抓timing呢",
+        "胡先煦"
+      ],
+      "verified_entities": [
+        "沈腾",
+        "胡先煦",
+        "现在就出发4",
+        "现在就出发",
+        "沈腾怎么怎么会抓timing呢"
+      ],
+      "primary_celebrities": [
+        "沈腾"
+      ],
+      "quality_score": 236.61,
+      "output_date": "2026-12-05",
+      "selected_at": "2026-12-05T08:29:45.799603+00:00"
+    },
+    {
+      "aweme_id": "7715661493454310696",
+      "content_id": "7715661493454310696",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715661493454310696/?region=US&mid=7715661592486202153&u_code=0&did=MS4wLjABAAAAkN-2DV_iou2f0mNwKMF5LdsUbc6T4ovnD52BHzlEe44&iid=MS4wLjABAAAAWtWqSgqSbIHD3OeMXJZNU1Dm3NJwVO2SG2xXxDF3Ecs&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=3AUOTT46yZwud2Uvrg9Pj1HWXKufejjRhMyW7w7p4GM-&share_version=320900&ts=1796457612&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "出发团挑战吃虫子真是各有各的好笑啊 #现在就出发4 #沈腾 #范丞丞 #白敬亭 #王楚然",
+      "author": "综艺萌次元",
+      "like_count": 2005,
+      "comment_count": 74,
+      "share_count": 1168,
+      "duration_ms": 113871,
+      "create_time_iso": "2026-12-05T03:47:24+00:00",
+      "known_entities": [
+        "范丞丞",
+        "沈腾",
+        "现在就出发4",
+        "现在就出发",
+        "白敬亭",
+        "王楚然"
+      ],
+      "verified_entities": [
+        "范丞丞",
+        "沈腾",
+        "白敬亭",
+        "王楚然",
+        "现在就出发4",
+        "现在就出发"
+      ],
+      "primary_celebrities": [
+        "范丞丞",
+        "沈腾"
+      ],
+      "quality_score": 231.752,
+      "output_date": "2026-12-05",
+      "selected_at": "2026-12-05T08:29:45.799603+00:00"
+    },
+    {
+      "aweme_id": "7715671242502910122",
+      "content_id": "7715671242502910122",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715671242502910122/?region=US&mid=7715671179754883882&u_code=0&did=MS4wLjABAAAAxOtT9zl63uHQdZqKdFSHS0VtfdvYhEyzRrC8wZ_y3Vg&iid=MS4wLjABAAAA4TzFpoQqETX0V2QSLHLCKuKsXqrVqzdG3kK39ORcYpw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=.U_KdC5XsboZMiEheojtEWMX70316.p9ojyNzrRPhPM-&share_version=320900&ts=1796457620&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "找到了18年的采访 坤一直在幕后看着粉丝 #蔡徐坤 #向全世界安利 #娱乐评论大赏",
+      "author": "5号的递水小跟班",
+      "like_count": 4631,
+      "comment_count": 33,
+      "share_count": 110,
+      "duration_ms": 22546,
+      "create_time_iso": "2026-12-05T04:25:02+00:00",
+      "known_entities": [
+        "蔡徐坤",
+        "向全世界安利",
+        "娱乐评论大赏"
+      ],
+      "verified_entities": [
+        "蔡徐坤",
+        "向全世界安利",
+        "娱乐评论大赏"
+      ],
+      "primary_celebrities": [
+        "蔡徐坤"
+      ],
+      "quality_score": 214.541,
+      "output_date": "2026-12-05",
+      "selected_at": "2026-12-05T08:29:45.799603+00:00"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7713972165809002697/?region=US&mid=7658116274371921920&u_code=0&did=MS4wLjABAAAAGYLpy06UFvzvutYN8jSklAxU4bXbi9oRiJRrOq7WyLSAzzj6kMIZs5K6lc2aSU2B&iid=MS4wLjABAAAAgq573Op60LmgfI7pSla_m5PAfrDeKPdDAcUxuc61BSzPmXZmwou1Bg8phMFgTxVG&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=S_0d91H3MRAZm9WAzPfRWOM.JSL7UVGg7aEhuZwNzCY-&share_version=320900&ts=1796445459&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "白鹿🇭🇰红毯vlog #白鹿#女明星#vlog#红毯#女明星互动",
+      "author": "白鹿my.",
+      "like_count": 1218,
+      "comment_count": 45,
+      "share_count": 100,
+      "duration_ms": 52734,
+      "create_time_iso": "2026-12-04T09:31:00+00:00",
+      "known_entities": [
+        "白鹿",
+        "女明星",
+        "vlog",
+        "红毯",
+        "女明星互动"
+      ],
+      "verified_entities": [
+        "白鹿",
+        "女明星",
+        "vlog",
+        "红毯",
+        "女明星互动"
+      ],
+      "primary_celebrities": [
+        "白鹿"
+      ],
+      "quality_score": 193.595,
+      "aweme_id": "7713972165809002697",
+      "content_id": "7713972165809002697",
+      "platform": "douyin",
+      "output_date": "2026-12-05",
+      "selected_at": "2026-12-05T07:58:04.091955+00:00",
+      "recovered_from_run_id": "47483652044"
+    },
     {
       "aweme_id": "7714901784796627579",
       "content_id": "7714901784796627579",
