@@ -68,8 +68,8 @@
       "message": "Only 1/5 KC video(s) are available; minimum delivery is 3. The scheduled delivery is deferred.",
       "target": 5,
       "succeeded": 1,
-      "updated_at": "2026-12-05T04:58:04+00:00",
-      "run_id": "47478749605"
+      "updated_at": "2026-12-05T05:23:57+00:00",
+      "run_id": "47480149044"
     }
   ]
 }
