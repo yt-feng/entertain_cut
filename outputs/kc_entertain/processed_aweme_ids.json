@@ -1,7 +1,140 @@
 {
-  "updated_at": "2026-12-05T08:29:45.799603+00:00",
-  "count": 760,
+  "updated_at": "2026-12-05T23:51:45.366441+00:00",
+  "count": 765,
   "items": [
+    {
+      "aweme_id": "7715764531327484529",
+      "content_id": "7715764531327484529",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715764531327484529/?region=US&mid=7706510114098973450&u_code=0&did=MS4wLjABAAAAjv7C6DtjhngKO2WhIokIpkl_UEPEnhVBDk8LNH54cngomIEJ2xJyqpUDmwBgTEpJ&iid=MS4wLjABAAAA1JoJqb78p4cqsHZk3-Npsv1-rAu_n-iR6-pwXr2WkIMHcGMkptJQ9rAHjKzLbnP_&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=9gGyh32y_onBjD4dUqQIGQZX9VVG.Wbt3URarzWpobk-&share_version=320900&ts=1796513822&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "杨紫携《家业》走向尖叫之夜红毯 开头差点拌到，小表情太可爱了！",
+      "author": "奥奥剧粉非唯",
+      "like_count": 27175,
+      "comment_count": 1324,
+      "share_count": 1082,
+      "duration_ms": 23801,
+      "create_time_iso": "2026-12-05T10:27:03+00:00",
+      "known_entities": [
+        "杨紫"
+      ],
+      "verified_entities": [
+        "杨紫",
+        "家业",
+        "尖叫之夜"
+      ],
+      "primary_celebrities": [
+        "杨紫"
+      ],
+      "quality_score": 251.22799999999998,
+      "output_date": "2026-12-06",
+      "selected_at": "2026-12-05T23:51:45.366441+00:00"
+    },
+    {
+      "aweme_id": "7715796559849853042",
+      "content_id": "7715796559849853042",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715796559849853042/?region=US&mid=7715796554246195995&u_code=0&did=MS4wLjABAAAA9wORcII7WeSB641lW5AVrfgMKz7gBvNvcJxtX0mtUWE&iid=MS4wLjABAAAAqUmmQSximcp6L5z7MsN8BMJ8vPgFQsDXHu2uEEzsWlw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=.DTW2NO0W7QX4QZnGSGuVotFhuqz9.qedkQK.SM4etw-&share_version=320900&ts=1796513816&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "单依纯和齐豫老师接受采访 “依纯是我们新生代歌手的佼佼者” @单依纯 #单依纯 #鸿蒙星光盛典",
+      "author": "单依纯官方粉丝后援会",
+      "like_count": 13528,
+      "comment_count": 192,
+      "share_count": 937,
+      "duration_ms": 50006,
+      "create_time_iso": "2026-12-05T12:31:19+00:00",
+      "known_entities": [
+        "歌手"
+      ],
+      "verified_entities": [
+        "单依纯",
+        "齐豫",
+        "鸿蒙星光盛典"
+      ],
+      "primary_celebrities": [
+        "单依纯",
+        "齐豫"
+      ],
+      "quality_score": 246.92499999999998,
+      "output_date": "2026-12-06",
+      "selected_at": "2026-12-05T23:51:45.366441+00:00"
+    },
+    {
+      "aweme_id": "7715762083119490155",
+      "content_id": "7715762083119490155",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715762083119490155/?region=US&mid=7714717631711152937&u_code=0&did=MS4wLjABAAAAjv7C6DtjhngKO2WhIokIpkl_UEPEnhVBDk8LNH54cngomIEJ2xJyqpUDmwBgTEpJ&iid=MS4wLjABAAAA1JoJqb78p4cqsHZk3-Npsv1-rAu_n-iR6-pwXr2WkIMHcGMkptJQ9rAHjKzLbnP_&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=UKibXR9uFFICRYJKy5UfkcHizmkG8Q6iOleHWoqMjqY-&share_version=320900&ts=1796513822&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "夯爆了，美炸了，#杨紫红毯 #杨紫尖叫之夜 #明星红毯造型 #杨紫高定 #甜系笑容杀",
+      "author": "艺·沐",
+      "like_count": 20137,
+      "comment_count": 971,
+      "share_count": 1044,
+      "duration_ms": 17300,
+      "create_time_iso": "2026-12-05T10:17:32+00:00",
+      "known_entities": [
+        "杨紫"
+      ],
+      "verified_entities": [
+        "杨紫",
+        "尖叫之夜"
+      ],
+      "primary_celebrities": [
+        "杨紫"
+      ],
+      "quality_score": 244.716,
+      "output_date": "2026-12-06",
+      "selected_at": "2026-12-05T23:51:45.366441+00:00"
+    },
+    {
+      "aweme_id": "7715775945857666354",
+      "content_id": "7715775945857666354",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715775945857666354/?region=US&mid=7715776008623311659&u_code=0&did=MS4wLjABAAAAp7iAienrv5oRgM0a_VNeTBYfKrl2LE6UuqsCtjHoDiI&iid=MS4wLjABAAAAuBEl0vgVCSEHSvlzCGr_hENzNzZ82fBchVoZlcvWQgQ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Q_zZDc4dN7X82x7zz4hcoqZWW2lyfkUC9AP72NaRksc-&share_version=320900&ts=1796513807&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "我就说🍑好大的福气吧，女顶白鹿随便出现一下就给了这么大的热度！！#白鹿#尖叫之夜#权威#顶流#娱乐",
+      "author": "芒果影娱",
+      "like_count": 15575,
+      "comment_count": 263,
+      "share_count": 1165,
+      "duration_ms": 41077,
+      "create_time_iso": "2026-12-05T11:11:39+00:00",
+      "known_entities": [
+        "白鹿"
+      ],
+      "verified_entities": [
+        "白鹿",
+        "尖叫之夜"
+      ],
+      "primary_celebrities": [
+        "白鹿"
+      ],
+      "quality_score": 241.523,
+      "output_date": "2026-12-06",
+      "selected_at": "2026-12-05T23:51:45.366441+00:00"
+    },
+    {
+      "aweme_id": "7715768085713847013",
+      "content_id": "7715768085713847013",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7715768085713847013/?region=US&mid=7715768001559300898&u_code=0&did=MS4wLjABAAAAjv7C6DtjhngKO2WhIokIpkl_UEPEnhVBDk8LNH54cngomIEJ2xJyqpUDmwBgTEpJ&iid=MS4wLjABAAAA1JoJqb78p4cqsHZk3-Npsv1-rAu_n-iR6-pwXr2WkIMHcGMkptJQ9rAHjKzLbnP_&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=w9ww2RPzUoDd89m0Ax0HYoKtyY0_BMpki8NT0rAGguU-&share_version=320900&ts=1796513822&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#王子璇 爆火后红毯首秀！姐姐好美啊啊啊#小婉追星记  #红毯 #尖叫之夜",
+      "author": "小婉本碗（小婉tube）",
+      "like_count": 56309,
+      "comment_count": 162,
+      "share_count": 2869,
+      "duration_ms": 16867,
+      "create_time_iso": "2026-12-05T10:40:50+00:00",
+      "known_entities": [
+        "王子璇"
+      ],
+      "verified_entities": [
+        "王子璇",
+        "尖叫之夜"
+      ],
+      "primary_celebrities": [
+        "王子璇"
+      ],
+      "quality_score": 237.286,
+      "output_date": "2026-12-06",
+      "selected_at": "2026-12-05T23:51:45.366441+00:00"
+    },
     {
       "aweme_id": "7715662082598866210",
       "content_id": "7715662082598866210",
