@@ -1,7 +1,167 @@
 {
-  "updated_at": "2026-12-05T23:51:45.366441+00:00",
-  "count": 765,
+  "updated_at": "2026-12-07T00:22:57.367623+00:00",
+  "count": 770,
   "items": [
+    {
+      "aweme_id": "7716051747466215286",
+      "content_id": "7716051747466215286",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716051747466215286/?region=US&mid=7716051720083147583&u_code=0&did=MS4wLjABAAAAjVmt-4ZlvuPpEH9W5yP5XUJM9rS-mmPwjz0U504vbay7P9YkZKRsqmjP-uLxHD_N&iid=MS4wLjABAAAAKn6vyF4p-nZIq5q_HGkzB_EldKQ94hI044jd9icdPv_I8aAC99OTLgPI634SjATn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=OH5ypR8ORg_NSd4CV2xojuF0N.6HDYrE5Gx42dwSorQ-&share_version=320900&ts=1796600935&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "今年现在就出发太无敌了 哈哈哈 #现在就出发 #哈哈哈 #哈哈哈哈哈哈我要笑死了 #沈腾",
+      "author": "谜一样的男人",
+      "like_count": 46495,
+      "comment_count": 6231,
+      "share_count": 61814,
+      "duration_ms": 9335,
+      "create_time_iso": "2026-12-06T05:01:35+00:00",
+      "known_entities": [
+        "沈腾",
+        "现在就出发",
+        "哈哈哈",
+        "哈哈哈哈哈哈我要笑死了"
+      ],
+      "verified_entities": [
+        "沈腾",
+        "现在就出发",
+        "哈哈哈",
+        "哈哈哈哈哈哈我要笑死了"
+      ],
+      "primary_celebrities": [
+        "沈腾"
+      ],
+      "quality_score": 306.599,
+      "output_date": "2026-12-07",
+      "selected_at": "2026-12-07T00:22:57.367623+00:00"
+    },
+    {
+      "aweme_id": "7716145589049675059",
+      "content_id": "7716145589049675059",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716145589049675059/?region=US&mid=7716145754188335914&u_code=0&did=MS4wLjABAAAAjVmt-4ZlvuPpEH9W5yP5XUJM9rS-mmPwjz0U504vbay7P9YkZKRsqmjP-uLxHD_N&iid=MS4wLjABAAAAKn6vyF4p-nZIq5q_HGkzB_EldKQ94hI044jd9icdPv_I8aAC99OTLgPI634SjATn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=zuLWtJuIcNS2EikBlceQwKT8ZH.sDCCon_SbOUEd18k-&share_version=320900&ts=1796600935&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "笑到已经是痛苦的程度了 #影娱热点团 #现在就出发 #白敬亭 #王安宇 #胡先煦",
+      "author": "资深瓜农宝娟",
+      "like_count": 84781,
+      "comment_count": 1106,
+      "share_count": 46144,
+      "duration_ms": 283610,
+      "create_time_iso": "2026-12-06T11:06:04+00:00",
+      "known_entities": [
+        "影娱热点团",
+        "现在就出发",
+        "白敬亭",
+        "王安宇",
+        "胡先煦"
+      ],
+      "verified_entities": [
+        "影娱热点团",
+        "现在就出发",
+        "白敬亭",
+        "王安宇",
+        "胡先煦"
+      ],
+      "primary_celebrities": [
+        "白敬亭",
+        "王安宇",
+        "胡先煦"
+      ],
+      "quality_score": 292.528,
+      "output_date": "2026-12-07",
+      "selected_at": "2026-12-07T00:22:57.367623+00:00"
+    },
+    {
+      "aweme_id": "7716136569236770088",
+      "content_id": "7716136569236770088",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716136569236770088/?region=US&mid=7716136620503796522&u_code=0&did=MS4wLjABAAAAjVmt-4ZlvuPpEH9W5yP5XUJM9rS-mmPwjz0U504vbay7P9YkZKRsqmjP-uLxHD_N&iid=MS4wLjABAAAAKn6vyF4p-nZIq5q_HGkzB_EldKQ94hI044jd9icdPv_I8aAC99OTLgPI634SjATn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=r3cbgVZEz6QGNs_SYOb6NfakjhZKnrhqMEqsGOHzQmA-&share_version=320900&ts=1796600935&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#现在就出发 #五哈 #喜人奇妙夜3 同一周播出，该说不说有这次是真综艺粉天堂了吧#娱乐 #娱乐评论大赏",
+      "author": "麻花娱乐",
+      "like_count": 24764,
+      "comment_count": 1221,
+      "share_count": 18265,
+      "duration_ms": 55612,
+      "create_time_iso": "2026-12-06T10:31:03+00:00",
+      "known_entities": [
+        "现在就出发",
+        "五哈",
+        "喜人奇妙夜3",
+        "娱乐评论大赏"
+      ],
+      "verified_entities": [
+        "现在就出发",
+        "五哈",
+        "喜人奇妙夜3",
+        "娱乐评论大赏"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 276.597,
+      "output_date": "2026-12-07",
+      "selected_at": "2026-12-07T00:22:57.367623+00:00"
+    },
+    {
+      "aweme_id": "7716045620910293477",
+      "content_id": "7716045620910293477",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716045620910293477/?region=US&mid=7716045560805526312&u_code=0&did=MS4wLjABAAAArKee_OQ-0pB8AJpEbvZ0W-UBeWM2Rk3Z4m_kzkPMqF0&iid=MS4wLjABAAAA9xR-6U5ElIeH-H_bGvflBnyNEdizGsuVGgaQht-XW5g&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=AMvbl8AorKQdvfhwGzRO6j2goQfKntQOc5hUMdtyVGI-&share_version=320900&ts=1796600943&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#徐志胜 谈自己试着一天做三顿饭后，才懂得妈妈几十年日复一日做饭有多辛苦。#杨澜 #杨澜访谈录 #访谈",
+      "author": "柚子娱乐呱",
+      "like_count": 14493,
+      "comment_count": 3046,
+      "share_count": 14158,
+      "duration_ms": 49234,
+      "create_time_iso": "2026-12-06T04:37:49+00:00",
+      "known_entities": [
+        "徐志胜",
+        "杨澜"
+      ],
+      "verified_entities": [
+        "徐志胜",
+        "杨澜"
+      ],
+      "primary_celebrities": [
+        "徐志胜",
+        "杨澜"
+      ],
+      "quality_score": 272.319,
+      "output_date": "2026-12-07",
+      "selected_at": "2026-12-07T00:22:57.367623+00:00"
+    },
+    {
+      "aweme_id": "7716020374055978579",
+      "content_id": "7716020374055978579",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716020374055978579/?region=US&mid=7716020334121765642&u_code=0&did=MS4wLjABAAAAjVmt-4ZlvuPpEH9W5yP5XUJM9rS-mmPwjz0U504vbay7P9YkZKRsqmjP-uLxHD_N&iid=MS4wLjABAAAAKn6vyF4p-nZIq5q_HGkzB_EldKQ94hI044jd9icdPv_I8aAC99OTLgPI634SjATn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=j_oqqBXFn40fr4zI5B3DDXlBMfOhLrxuzu_jOp79OvE-&share_version=320900&ts=1796600935&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "在尖叫之夜和大家跳了个舞！ #吕严 #蒋诗萌 #王子璇 #王鹤润 #蒋龙",
+      "author": "吕严 严肃的严",
+      "like_count": 131505,
+      "comment_count": 1651,
+      "share_count": 5002,
+      "duration_ms": 9589,
+      "create_time_iso": "2026-12-06T02:59:51+00:00",
+      "known_entities": [
+        "吕严",
+        "蒋诗萌",
+        "王子璇",
+        "王鹤润",
+        "蒋龙"
+      ],
+      "verified_entities": [
+        "吕严",
+        "蒋诗萌",
+        "王子璇",
+        "王鹤润",
+        "蒋龙"
+      ],
+      "primary_celebrities": [
+        "吕严",
+        "蒋诗萌",
+        "王子璇",
+        "王鹤润",
+        "蒋龙"
+      ],
+      "quality_score": 269.19100000000003,
+      "output_date": "2026-12-07",
+      "selected_at": "2026-12-07T00:22:57.367623+00:00"
+    },
     {
       "aweme_id": "7715764531327484529",
       "content_id": "7715764531327484529",
