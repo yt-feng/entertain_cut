@@ -2,12 +2,22 @@ name: KC Daily Recovery
 
 on:
   schedule:
-    # Beijing 01:37, 02:37, 03:37 and 04:37 to absorb GitHub schedule delays.
-    # The delivery check opens at 07:17 Beijing time.
-    - cron: "37 17-20 * * *"
+    # Beijing 02:43, 04:29 and 06:51 cover early events delayed by GitHub.
+    - cron: "43 18 * * *"
+    - cron: "29 20 * * *"
+    - cron: "51 22 * * *"
+    # Check again at Beijing 07:31, 08:53, 09:27, 10:43, 12:23 and 16:43.
+    - cron: "31 23 * * *"
+    - cron: "53 0 * * *"
     - cron: "27 1 * * *"
+    - cron: "43 2 * * *"
+    - cron: "23 4 * * *"
+    - cron: "43 8 * * *"
   workflow_run:
-    workflows: [Douyin Free Selected KC Daily, Douyin Entertainment Free Daily]
+    workflows:
+      - Douyin Free Selected KC Daily
+      - Douyin Entertainment Free Daily
+      - GateX Daily Market Pulse
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -39,6 +49,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DELIVERY_BRANCH: ${{ github.event.repository.default_branch }}
+          RECOVERY_CRON: ${{ github.event.schedule }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           node --input-type=module <<'NODE'
           import { checkDailyDelivery, githubRequest } from "./tools/kc_daily_recovery.mjs";
@@ -47,5 +59,10 @@ jobs:
             repository: process.env.GITHUB_REPOSITORY,
             branch: process.env.DELIVERY_BRANCH,
           });
-          console.log(JSON.stringify(result));
+          console.log(JSON.stringify({
+            ...result,
+            trigger: process.env.GITHUB_EVENT_NAME,
+            cron: process.env.RECOVERY_CRON || undefined,
+            upstreamRunId: process.env.UPSTREAM_RUN_ID || undefined,
+          }));
           NODE
