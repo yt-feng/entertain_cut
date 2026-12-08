@@ -1,7 +1,146 @@
 {
-  "updated_at": "2026-12-07T00:22:57.367623+00:00",
-  "count": 770,
+  "updated_at": "2026-12-08T04:20:22.069781+00:00",
+  "count": 775,
   "items": [
+    {
+      "aweme_id": "7716405955362559714",
+      "content_id": "7716405955362559714",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716405955362559714/?region=US&mid=7716405915372604201&u_code=0&did=MS4wLjABAAAADlGLh5HNbgm1pKaGLVdL06hl9uz2c_CbHyG4nvLZzLZ3W6s8tkbLg0XsLQ1Ga3gL&iid=MS4wLjABAAAAqtj_4-LXFmBIXdF3ZpmNo6CcIFYjUEdzYZJsEw59Gacp2jVxhA6Hh3Q7kJNOUZjA&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Lc6kc1XgLurk4GwYKYNLWjBYPgYMvEUNwyudFKR0h20-&share_version=320900&ts=1796701991&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "马司令带着《余红旧事》剧组走红毯，#马伊琍 #王佳佳 这气场绝了！#王天辰 #2026爱奇艺尖叫之夜",
+      "author": "星娱乐Online",
+      "like_count": 31478,
+      "comment_count": 2008,
+      "share_count": 3959,
+      "duration_ms": 23100,
+      "create_time_iso": "2026-12-07T03:56:06+00:00",
+      "known_entities": [
+        "余红旧事",
+        "马伊琍",
+        "王佳佳",
+        "王天辰",
+        "2026爱奇艺尖叫之夜"
+      ],
+      "verified_entities": [
+        "余红旧事",
+        "马伊琍",
+        "王佳佳",
+        "王天辰",
+        "2026爱奇艺尖叫之夜"
+      ],
+      "primary_celebrities": [
+        "马伊琍",
+        "王佳佳",
+        "王天辰"
+      ],
+      "quality_score": 267.096,
+      "output_date": "2026-12-08",
+      "selected_at": "2026-12-08T04:20:22.069781+00:00"
+    },
+    {
+      "aweme_id": "7716544927655611699",
+      "content_id": "7716544927655611699",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716544927655611699/?region=US&mid=7716543541018069823&u_code=0&did=MS4wLjABAAAAqzsKEy11fPc53YNNJ-PLCTAN7sGGoIh9--167vfY7SFjSfGwtlNZaW4506qif-2M&iid=MS4wLjABAAAANqZDFFIGCnTa6YsL-X6wXY2pQLsVy5TBIrls64CZWsIl3h97qxKfkoga2OhY3mkm&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=mL0ky2IxXGJOu4k8JSv2bFpL0u2EI_xM0bZSbEila.Q-&share_version=320900&ts=1796701978&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#现在就出发4四次刷新腾讯视频综艺热度值历史纪录！成为腾讯视频首个站内热度破29000的节目！感谢大家的支持与喜爱～周六周日中午12点，继续一起出发！#现在就出发",
+      "author": "腾讯视频现在就出发",
+      "like_count": 12849,
+      "comment_count": 2022,
+      "share_count": 484,
+      "duration_ms": 12841,
+      "create_time_iso": "2026-12-07T12:55:34+00:00",
+      "known_entities": [
+        "现在就出发4四次刷新腾讯视频综艺",
+        "现在就出发"
+      ],
+      "verified_entities": [
+        "现在就出发4四次刷新腾讯视频综艺",
+        "现在就出发"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 256.313,
+      "output_date": "2026-12-08",
+      "selected_at": "2026-12-08T04:20:22.069781+00:00"
+    },
+    {
+      "aweme_id": "7716542717995633935",
+      "content_id": "7716542717995633935",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716542717995633935/?region=US&mid=7716542720730336036&u_code=0&did=MS4wLjABAAAAzZRhFQPqnWL1MSF25xXeqh-MlSBOa4_rxjPRWJndAzNc2d0ecgTudox1-8Zxaf33&iid=MS4wLjABAAAAbHto0QWIazeUl7iTbJ4E9eY2yF0N0648MCtcjRZIOOgVC-PEhuBSXWBJ6rPiJu9q&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=dwCTckD58vg7qZ_Lacd8qlSiAtsqn66igfKIXKJJ5Ss-&share_version=320900&ts=1796701987&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#媒体原创  当面“考古”演员张国强！央视网2009年独家采访资料重现，张国强感慨士兵突击后的20年过得太快！#张国强央视网独家回忆杀  #央视网荧屏见独家专访张国强",
+      "author": "央视网",
+      "like_count": 28583,
+      "comment_count": 543,
+      "share_count": 116,
+      "duration_ms": 10680,
+      "create_time_iso": "2026-12-07T12:47:01+00:00",
+      "known_entities": [
+        "媒体原创",
+        "张国强央视网独家回忆杀",
+        "央视网荧屏见独家专访张国强"
+      ],
+      "verified_entities": [
+        "媒体原创",
+        "张国强央视网独家回忆杀",
+        "央视网荧屏见独家专访张国强"
+      ],
+      "primary_celebrities": [
+        "张国强"
+      ],
+      "quality_score": 242.501,
+      "output_date": "2026-12-08",
+      "selected_at": "2026-12-08T04:20:22.069781+00:00"
+    },
+    {
+      "aweme_id": "7716468506740740810",
+      "content_id": "7716468506740740810",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716468506740740810/?region=US&mid=7716468464294169363&u_code=0&did=MS4wLjABAAAAk_czp3_zKQ8roCxAnOxhj43MK7lMhBGVHV0bQLdRq71s1EiMeYs_6CQ9_guP09Am&iid=MS4wLjABAAAAA8drtYt2tXuOjfF0lDTx3C7diNriHASXK6iSuipCHoJYmthfZsC7MpIeSEdN8w_u&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=b7dXas2dRz40rUaia3n29ls40M2WJKRnrLO6otdBQt8-&share_version=320900&ts=1796701997&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "羡慕这位大哥，什么时候王心凌现场也能这样😭😭😭#现场直拍亲赴一场演唱会 #演唱会实力派 #有点意思演唱会 #ella陈嘉桦\nps：上面文案大家仔细看，别只看一半，不是王心凌，这是ella演唱会",
+      "author": "钟爱丸心妮的一只可爱哈士奇",
+      "like_count": 6359,
+      "comment_count": 464,
+      "share_count": 1217,
+      "duration_ms": 23767,
+      "create_time_iso": "2026-12-07T07:58:50+00:00",
+      "known_entities": [
+        "现场直拍亲赴一场演唱会"
+      ],
+      "verified_entities": [
+        "现场直拍亲赴一场演唱会"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 206.07,
+      "output_date": "2026-12-08",
+      "selected_at": "2026-12-08T04:20:22.069781+00:00"
+    },
+    {
+      "aweme_id": "7716519638238072091",
+      "content_id": "7716519638238072091",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716519638238072091/?region=US&mid=7716519744521685787&u_code=0&did=MS4wLjABAAAAqzsKEy11fPc53YNNJ-PLCTAN7sGGoIh9--167vfY7SFjSfGwtlNZaW4506qif-2M&iid=MS4wLjABAAAANqZDFFIGCnTa6YsL-X6wXY2pQLsVy5TBIrls64CZWsIl3h97qxKfkoga2OhY3mkm&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=IUh1zOPHpiZE0XyxFIQ4HzOwm5NdUb8jYO75MmJRV8w-&share_version=320900&ts=1796701978&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "豪情万丈的大傻子，强制爱的社恐症 真笑疯了，快乐的很痛苦#现在就出发#王安宇#王楚然#白敬亭 #影娱热点团",
+      "author": "最贵滴还是溜肥肠💅",
+      "like_count": 2894,
+      "comment_count": 59,
+      "share_count": 1072,
+      "duration_ms": 239677,
+      "create_time_iso": "2026-12-07T11:17:21+00:00",
+      "known_entities": [
+        "现在就出发"
+      ],
+      "verified_entities": [
+        "现在就出发"
+      ],
+      "primary_celebrities": [
+        "王安宇",
+        "王楚然",
+        "白敬亭"
+      ],
+      "quality_score": 196.055,
+      "output_date": "2026-12-08",
+      "selected_at": "2026-12-08T04:20:22.069781+00:00"
+    },
     {
       "aweme_id": "7716051747466215286",
       "content_id": "7716051747466215286",
