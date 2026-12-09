@@ -1,7 +1,28 @@
 {
-  "updated_at": "2026-12-09T05:11:59.822298+00:00",
-  "count": 778,
+  "updated_at": "2026-12-09T08:01:01.711189+00:00",
+  "count": 779,
   "items": [
+    {
+      "aweme_id": "7716935789016769915",
+      "content_id": "7716935789016769915",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716935789016769915/?region=US&mid=7716935709680749352&u_code=0&did=MS4wLjABAAAAgv6-dIZ4B-0C5eqrfmQt7qdvEbfPJNlvewxm98oLedWTQR2JK9ZkEeBageIoLNFz&iid=MS4wLjABAAAAE3K5oPBUjxmCsKdeoLg82LuPr_tEU2FSdWIX0Znc-N3RbbpzX2u7VfGozYIG0-zH&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=NHPgNWsH9inlw_nNRZrZmZshRqdSQToIkrzT4VeVklA-&share_version=320900&ts=1796803114&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "唱到嗨处带头做俯卧撑，十个标准动作帅晕全场。Ella的《眉飞色舞》，体能和舞台掌控力一起杀疯了#ella陈嘉桦 #ella陈嘉桦演唱会 #ella陈嘉桦无锡演唱会 #眉飞色舞",
+      "author": "陈嘉桦FM",
+      "like_count": 10341,
+      "comment_count": 384,
+      "share_count": 2037,
+      "duration_ms": 26500,
+      "create_time_iso": "2026-12-08T14:12:07+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "Ella陈嘉桦"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 187.37900000000002,
+      "output_date": "2026-12-09",
+      "selected_at": "2026-12-09T08:01:01.711189+00:00"
+    },
     {
       "aweme_id": "7716956157927608019",
       "content_id": "7716956157927608019",
