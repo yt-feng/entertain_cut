@@ -1,7 +1,89 @@
 {
-  "updated_at": "2026-12-08T04:20:22.069781+00:00",
-  "count": 775,
+  "updated_at": "2026-12-09T05:11:59.822298+00:00",
+  "count": 778,
   "items": [
+    {
+      "aweme_id": "7716956157927608019",
+      "content_id": "7716956157927608019",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7716956157927608019/?region=US&mid=7716956055795698475&u_code=0&did=MS4wLjABAAAAeSVHL3TPXf8BmVNWET6x-KEGC8qaOpxeBLqTMIoEimN54gUQ6tku3yOXsPMa8KTK&iid=MS4wLjABAAAAaFGFer0o3I0q3WiRsHpaAkBzxSeYy4fud8RwWCHLC4nS9Tn4QIngtn0I7wOKRifp&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=HHEGj0I6a0IPUxSyxJ72435DVwRyqaUc_Jsanu7iJfw-&share_version=320900&ts=1796792991&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "祈祷你像英勇的禁卫军～#蔡依林 #亚洲天后 #舞台魅力炸裂 #爆裂舞台 #嗨翻全场 @DOU+小助手 @DOU+上热门",
+      "author": "锋哥",
+      "like_count": 1320,
+      "comment_count": 24,
+      "share_count": 128,
+      "duration_ms": 13745,
+      "create_time_iso": "2026-12-08T15:31:11+00:00",
+      "known_entities": [
+        "蔡依林",
+        "亚洲天后",
+        "舞台魅力炸裂",
+        "爆裂舞台",
+        "嗨翻全场"
+      ],
+      "verified_entities": [
+        "蔡依林",
+        "亚洲天后",
+        "爆裂舞台"
+      ],
+      "primary_celebrities": [
+        "蔡依林"
+      ],
+      "quality_score": 180.512,
+      "output_date": "2026-12-09",
+      "selected_at": "2026-12-09T05:11:59.822298+00:00"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7716902532316121337/?region=US&mid=7716902448715336474&u_code=0&did=MS4wLjABAAAA_EHc5-QMEbk3NaY6IcfYZSiAWD9zTj0m3f0eJY9VdrIGQEi4612xjZ2ENszLAuD3&iid=MS4wLjABAAAAU2SZVTWAqZ-CDsGvV6wfHsn2SuEFDOjRl1yD9JzcQrfDE83qmNgZpj902wpWeDSS&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=op4rKMYU7TTaEBaw4yd7LL6DriUsxUwFPdMuDJr.Weo-&share_version=320900&ts=1796789457&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#杨紫浪琴品牌代言风波  #杨紫 杨紫无妄之灾，体面人",
+      "author": "王老师与李冬梅",
+      "like_count": 1795,
+      "comment_count": 258,
+      "share_count": 24,
+      "duration_ms": 55472,
+      "create_time_iso": "2026-12-08T12:03:04+00:00",
+      "known_entities": [
+        "杨紫"
+      ],
+      "verified_entities": [
+        "杨紫"
+      ],
+      "primary_celebrities": [
+        "杨紫"
+      ],
+      "quality_score": 201.789,
+      "aweme_id": "7716902532316121337",
+      "content_id": "7716902532316121337",
+      "platform": "douyin",
+      "output_date": "2026-12-09",
+      "selected_at": "2026-12-09T05:08:25.336082+00:00",
+      "recovered_from_run_id": "48224685365"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7716781554890018057/?region=US&mid=7716781558044085019&u_code=0&did=MS4wLjABAAAA0K3NRW9cBL0rKXPqTz39-wBQv9WSRtF5gdB1WFOR2ZTclNK_G_iQAX00hokl9CRi&iid=MS4wLjABAAAAC5hfpYNcLkdl3xn8j-N7VrQo7HNgZwHssMOBtnT-JCgdAi6hRKwiVVP9uHgK9_Gz&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=9HXNnFiiap9LVgsORt9rvNGmTsmxqqXJfC4VAxkBpcQ-&share_version=320900&ts=1796789469&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#媒体原创 颜值粉“考古”二十年前帅照？演员张国强放话“还有谁”后秒撤回#张国强央视网独家回忆杀 #央视网荧屏见独家专访张国强",
+      "author": "央视网",
+      "like_count": 58843,
+      "comment_count": 3780,
+      "share_count": 2490,
+      "duration_ms": 28072,
+      "create_time_iso": "2026-12-08T04:13:45+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "张国强",
+        "央视网"
+      ],
+      "primary_celebrities": [
+        "张国强"
+      ],
+      "quality_score": 209.153,
+      "aweme_id": "7716781554890018057",
+      "content_id": "7716781554890018057",
+      "platform": "douyin",
+      "output_date": "2026-12-09",
+      "selected_at": "2026-12-09T05:08:22.291934+00:00",
+      "recovered_from_run_id": "48224685365"
+    },
     {
       "aweme_id": "7716405955362559714",
       "content_id": "7716405955362559714",
