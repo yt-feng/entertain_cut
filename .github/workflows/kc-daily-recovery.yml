@@ -21,6 +21,12 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      finishing_date:
+        description: Beijing delivery date of the production job that just finished
+        type: string
+        required: true
 
 concurrency:
   group: kc-daily-recovery-${{ github.ref_name }}
@@ -51,6 +57,7 @@ jobs:
           DELIVERY_BRANCH: ${{ github.event.repository.default_branch }}
           RECOVERY_CRON: ${{ github.event.schedule }}
           UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          FINISHING_DATE: ${{ inputs.finishing_date }}
         run: |
           node --input-type=module <<'NODE'
           import { checkDailyDelivery, githubRequest } from "./tools/kc_daily_recovery.mjs";
@@ -58,11 +65,15 @@ jobs:
           const result = await checkDailyDelivery(githubRequest(process.env.GH_TOKEN), {
             repository: process.env.GITHUB_REPOSITORY,
             branch: process.env.DELIVERY_BRANCH,
+            finishing: process.env.FINISHING_DATE ? {
+              date: process.env.FINISHING_DATE,
+              runId: Number(process.env.GITHUB_RUN_ID),
+            } : undefined,
           });
           console.log(JSON.stringify({
             ...result,
-            trigger: process.env.GITHUB_EVENT_NAME,
+            trigger: process.env.FINISHING_DATE ? "production_finished" : process.env.GITHUB_EVENT_NAME,
             cron: process.env.RECOVERY_CRON || undefined,
-            upstreamRunId: process.env.UPSTREAM_RUN_ID || undefined,
+            upstreamRunId: process.env.FINISHING_DATE ? process.env.GITHUB_RUN_ID : process.env.UPSTREAM_RUN_ID || undefined,
           }));
           NODE

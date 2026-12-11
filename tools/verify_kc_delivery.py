@@ -17,6 +17,7 @@ def verify_delivery(
     limit: int,
     min_delivery: int,
     git_max_bytes: int | None = None,
+    require_target: bool = False,
 ) -> dict[str, Any]:
     limit = max(1, limit)
     minimum = min(limit, max(1, min_delivery))
@@ -28,6 +29,8 @@ def verify_delivery(
     minimum_met = minimum <= selected_count <= limit
     if not minimum_met or not delivery.get("deliverable") or not delivery.get("minimum_met"):
         errors.append(f"Delivery minimum not met: selected={selected_count}, minimum={minimum}, target={limit}")
+    if require_target and minimum_met and selected_count < limit:
+        errors.append(f"Daily target incomplete: selected={selected_count}, target={limit}")
     if len(selected_names) != len(selected) or len(selected) != selected_count:
         errors.append("Selected file list is missing, duplicated, or inconsistent with selected_count")
 
@@ -85,6 +88,7 @@ def main() -> int:
     parser.add_argument("--limit", type=int, required=True)
     parser.add_argument("--min-delivery", type=int, required=True)
     parser.add_argument("--git-max-bytes", type=int)
+    parser.add_argument("--require-target", action="store_true", help="Require the full daily target at final verification")
     args = parser.parse_args()
     publish_error = None
     try:
@@ -103,6 +107,7 @@ def main() -> int:
             limit=args.limit,
             min_delivery=args.min_delivery,
             git_max_bytes=args.git_max_bytes,
+            require_target=args.require_target,
         )
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         result = {"complete": False, "errors": [f"Delivery evidence unavailable: {exc}"]}

@@ -97,7 +97,7 @@ jobs:
             state_status="$(jq -r --arg date "$output_date" '.items[]? | select(.date == $date) | .status' "$state_file" 2>/dev/null | tail -n 1)"
             state_reason="$(jq -r --arg date "$output_date" '.items[]? | select(.date == $date) | .reason // ""' "$state_file" 2>/dev/null | tail -n 1)"
           fi
-          if [[ "$state_status" == "delivered" || ( "$state_status" == "deferred" && "$state_reason" != "insufficient_videos" ) ]]; then
+          if [[ "$state_status" == "deferred" && "$state_reason" != "insufficient_videos" ]]; then
             echo "published_count=state_${state_status}" >> "$GITHUB_OUTPUT"
             echo "should_run=false" >> "$GITHUB_OUTPUT"
             echo "Today's scheduled delivery is already marked ${state_status}; skipping repeated compensation."
@@ -223,6 +223,23 @@ jobs:
       - name: Validate Tavily and grounded DeepSeek title
         run: python tools/kc_quality_api_smoke.py
 
+  recover-after-production:
+    needs: [delivery_guard, douyin-free-kc-daily]
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      !cancelled() &&
+      (github.event_name == 'schedule' ||
+      (inputs.compensate_only == true && inputs.limit == '5' && !inputs.search_only &&
+      !inputs.selected_artifact_run_id && !inputs.kc_artifact_run_id)) &&
+      needs.delivery_guard.outputs.should_run == 'true' &&
+      needs.douyin-free-kc-daily.result != 'skipped'
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/kc-daily-recovery.yml
+    with:
+      finishing_date: ${{ needs.delivery_guard.outputs.output_date }}
+
   douyin-free-kc-daily:
     needs: delivery_guard
     if: ${{ needs.delivery_guard.outputs.should_run == 'true' && (github.event_name != 'workflow_dispatch' || (inputs.hot_context_only != true && inputs.deepseek_api_only != true && inputs.quality_api_only != true)) }}
@@ -252,12 +269,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          # Compensation must see same-day outputs committed by the preceding run.
+          # Fetch the current code, source ledger and this delivery, without the historical MP4 archive.
           ref: ${{ github.ref_name }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/outputs/*
+            /outputs/kc_entertain/
+            !/outputs/kc_entertain/*
+            /outputs/kc_entertain/processed_aweme_ids.json
+            /outputs/kc_entertain/${{ needs.delivery_guard.outputs.output_date }}/
 
       - name: Set Beijing output folder
+        env:
+          DELIVERY_DATE: ${{ needs.delivery_guard.outputs.output_date }}
         run: |
-          output_date="$(TZ=Asia/Shanghai date +%F)"
+          output_date="$DELIVERY_DATE"
           echo "KC_OUTPUT_DATE=${output_date}" >> "$GITHUB_ENV"
           echo "KC_OUTPUT_DIR=outputs/kc_entertain/${output_date}" >> "$GITHUB_ENV"
           echo "KC_DEFERRED=false" >> "$GITHUB_ENV"
@@ -760,6 +787,14 @@ jobs:
           if [[ -f outputs/kc_entertain/processed_aweme_ids.json ]]; then
             git add -f outputs/kc_entertain/processed_aweme_ids.json
           fi
+          if [[ "$target_met" == "true" && "$KC_LIMIT" == "5" ]]; then
+            python tools/record_daily_delivery_state.py \
+              --state-file state/douyin_free_kc_daily.json --date "$KC_OUTPUT_DATE" \
+              --status delivered --target "$KC_LIMIT" --succeeded "$safe_count" \
+              --reason delivery_ready --message "Full batch verified on Jianguoyun and staged for main." \
+              --run-id "$GITHUB_RUN_ID"
+            git add state/douyin_free_kc_daily.json
+          fi
           if git diff --cached --quiet; then
             echo "No new KC videos to commit"
             exit 0
@@ -901,8 +936,8 @@ jobs:
         if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || github.event.inputs.search_only != 'true') }}
         run: |
           if [[ "${KC_DEFERRED:-false}" == "true" ]]; then
-            echo "KC delivery was deferred with structured evidence; final publication verification is not applicable."
-            exit 0
+            echo "::error::${KC_DEFER_MESSAGE:-Daily KC delivery deferred before publication.}"
+            exit 1
           fi
           python tools/verify_kc_delivery.py \
             --delivery-summary work/kc_delivery_summary.json \
@@ -910,4 +945,5 @@ jobs:
             --output-dir "$KC_OUTPUT_DIR" \
             --limit "$KC_LIMIT" \
             --min-delivery "$KC_MIN_DELIVERY" \
-            --git-max-bytes "$KC_GIT_MAX_BYTES"
+            --git-max-bytes "$KC_GIT_MAX_BYTES" \
+            --require-target

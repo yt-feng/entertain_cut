@@ -83,6 +83,54 @@ test("the recovery cap counts only today's guarded dispatches", async () => {
   assert.equal(calls.length, 2);
 });
 
+test("a lone short compensation can queue its own follow-up before the workflow exits", async () => {
+  const current = { ...completedCompensation, id: 10, status: "in_progress" };
+  const finishing = { date: "2026-12-02", runId: current.id };
+  const { request, calls } = github({ published: 1, runs: [current] });
+  const result = await checkDailyDelivery(request, { ...options, finishing });
+  assert.equal(result.status, "dispatched");
+  assert.equal(calls.at(-1).init.body.inputs.compensate_only, true);
+});
+
+test("a production completion waits for another run and still observes the daily cap", async () => {
+  const current = { ...completedCompensation, id: 10, status: "in_progress" };
+  const finishing = { date: "2026-12-02", runId: current.id };
+  for (const [other, expected] of [
+    [{ id: 11, status: "queued" }, "run_active"],
+    [{ ...completedCompensation, id: 11 }, "daily_compensation_limit"],
+  ]) {
+    const { request, calls } = github({ runs: [current, other] });
+    const result = await checkDailyDelivery(request, { ...options, finishing });
+    assert.equal(result.status, expected);
+    assert.equal(calls.length, 2);
+  }
+  const missing = github({ runs: [] });
+  await assert.rejects(checkDailyDelivery(missing.request, { ...options, finishing }), /finishing production run/);
+  assert.equal(missing.calls.length, 2);
+});
+
+test("a production completion crossing Beijing midnight cannot start the new day's delivery", async () => {
+  const { request, calls } = github({});
+  const result = await checkDailyDelivery(request, { ...options, finishing: { date: "2026-12-01", runId: 10 } });
+  assert.equal(result.status, "delivery_date_changed");
+  assert.equal(calls.length, 0);
+});
+
+test("after both a schedule and a recovery tried, a later checkpoint gets the final slot", async () => {
+  const current = { ...completedCompensation, id: 10, status: "in_progress" };
+  const scheduled = { ...completedCompensation, id: 9, event: "schedule" };
+  const first = github({ runs: [current, scheduled] });
+  const paused = await checkDailyDelivery(first.request, {
+    ...options, finishing: { date: "2026-12-02", runId: 10 },
+  });
+  assert.equal(paused.status, "retry_cooldown");
+  assert.equal(first.calls.length, 2);
+
+  const later = github({ runs: [{ ...current, status: "completed" }, scheduled] });
+  const retried = await checkDailyDelivery(later.request, { ...options, now: morning + 2 * 60 * 60 * 1000 });
+  assert.equal(retried.status, "dispatched");
+});
+
 test("read failures and incomplete run listings stop before dispatch", async () => {
   const outage = github({ published: 503 });
   await assert.rejects(checkDailyDelivery(outage.request, options), /HTTP 503/);
@@ -95,4 +143,13 @@ test("read failures and incomplete run listings stop before dispatch", async () 
 test("workflow run name matches the compensation identifier", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/douyin-free-kc-daily.yml", import.meta.url), "utf8");
   assert.ok(workflow.includes(`inputs.compensate_only && '${compensationTitle}'`));
+});
+
+test("the scheduled and guarded production paths call recovery inside the finishing run", () => {
+  const production = readFileSync(new URL("../../.github/workflows/douyin-free-kc-daily.yml", import.meta.url), "utf8");
+  const recovery = readFileSync(new URL("../../.github/workflows/kc-daily-recovery.yml", import.meta.url), "utf8");
+  assert.match(production, /uses: \.\/\.github\/workflows\/kc-daily-recovery\.yml/);
+  assert.ok(production.includes("finishing_date: ${{ needs.delivery_guard.outputs.output_date }}"));
+  assert.ok(recovery.includes("  workflow_call:"));
+  assert.ok(recovery.includes("runId: Number(process.env.GITHUB_RUN_ID)"));
 });

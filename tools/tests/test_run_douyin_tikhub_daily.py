@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import datetime as dt
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -197,6 +198,38 @@ class TikHubSearchBudgetTests(unittest.TestCase):
         self.assertEqual({platform for platform, _ in jobs}, {"kuaishou", "bilibili"})
         self.assertIn(("kuaishou", "杨紫 明星"), jobs)
         self.assertTrue(tikhub.TIKHUB_BILIBILI_SEARCH_URL.endswith("/bilibili/web/fetch_general_search"))
+
+    def test_same_day_retry_uses_unsearched_seeds_and_platform_queries(self) -> None:
+        history = {"output_date": "2026-12-11", "prior_searches": {
+            "douyin": {"综艺": 1, "娱乐圈": 1}, "kuaishou": {"明星 娱乐": 1},
+            "bilibili": {"明星 娱乐": 1, "综艺 名场面": 1},
+        }}
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "summary.json"
+            report.write_text(json.dumps(history))
+            self.assertEqual(tikhub.load_search_history(str(report), "2026-12-10"), {})
+            saved = tikhub.load_search_history(str(report), "2026-12-11")["prior_searches"]
+        seeds = ["综艺", "娱乐圈", "演唱会", "明星 舞台"]
+        context = {"terms": ["吐槽", "八卦", "杨紫"]}
+        plan = tikhub.plan_search_keywords(SimpleNamespace(max_search_requests=3), seeds, context, saved["douyin"])
+        self.assertEqual(plan, ["演唱会", "明星 舞台", "综艺"])
+        jobs = tikhub.plan_multiplatform_searches(context, saved)
+        self.assertEqual(len(jobs), 5)
+        self.assertIn(("kuaishou", "杨紫 明星"), jobs)
+        self.assertFalse(any(keyword in saved[platform] for platform, keyword in jobs))
+
+    def test_hot_context_without_a_searchable_topic_uses_existing_second_query(self) -> None:
+        client = FakeClient([
+            httpx.Response(200, request=httpx.Request("POST", tikhub.TAVILY_SEARCH_URL),
+                           json={"results": [{"title": "明星扎堆拍微综"}], "usage": {"credits": 1}}),
+            httpx.Response(200, request=httpx.Request("POST", tikhub.TAVILY_SEARCH_URL),
+                           json={"results": [{"title": "杨紫新剧引发热议"}], "usage": {"credits": 1}}),
+        ])
+        context = {"errors": [], "sources": []}
+        with mock.patch.dict("os.environ", {"TAVILY_API_KEY": "test-key"}):
+            items = tikhub.fetch_tavily_context(client, 10, context)
+        self.assertEqual(context["tavily_usage"]["request_count"], 2)
+        self.assertIn("杨紫", tikhub.extract_hot_terms(items))
 
     def test_multiplatform_runs_when_there_are_enough_reserves_but_too_few_primary_clips(self) -> None:
         candidates = [

@@ -150,7 +150,44 @@ def save_state(args: argparse.Namespace, paths: list[Path], report: dict[str, An
     (args.work_dir / "summary.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.github_env:
         with args.github_env.open("a", encoding="utf-8") as stream:
+            stream.write(f"KC_SEARCH_HISTORY_FILE={(args.work_dir / 'summary.json').resolve()}\n")
             stream.write(f"KC_GENERATION_LIMIT={report['generation_limit']}\n")
+
+
+def collect_search_history(reports: Path, report: dict[str, Any]) -> None:
+    for group in ("tikhub_primary", "current"):
+        path = reports / "douyin_reports_artifact" / group / "run_info.json"
+        if not path.is_file() or not path.resolve().is_relative_to(reports.resolve()):
+            continue
+        try:
+            info = read_object(path)
+        except (ValueError, OSError):
+            continue
+        if info.get("provider") != "tikhub":
+            continue
+        review = info.get("deepseek_candidate_review")
+        prior_entities = report.setdefault("prior_entities", [])
+        for item in (review.get("items") or []) if isinstance(review, dict) else []:
+            if isinstance(item, dict) and item.get("discard") is False:
+                for entity in item.get("verified_entities") or []:
+                    if isinstance(entity, str) and entity.strip() and entity not in prior_entities:
+                        prior_entities.append(entity)
+        history = report.setdefault("prior_searches", {})
+        for attempt in info.get("tikhub_attempts") or []:
+            if not isinstance(attempt, dict) or attempt.get("outcome") != "success":
+                continue
+            endpoint = attempt.get("endpoint")
+            platform = attempt.get("platform")
+            if endpoint in ("video_v2", "video_v1", "general_v1"):
+                platform = "douyin"
+                report.setdefault("preferred_douyin_endpoint", endpoint)
+            if platform not in ("douyin", "kuaishou", "bilibili"):
+                continue
+            keyword = attempt.get("keyword")
+            if isinstance(keyword, str) and keyword.strip():
+                searches = history.setdefault(platform, {})
+                searches[keyword] = searches.get(keyword, 0) + 1
+        break  # The primary and current reports can be two copies of the same search.
 
 
 def merge_ledger(args: argparse.Namespace, ledger: dict[str, Any], metadata: dict[str, Any], run_id: str) -> None:
@@ -222,15 +259,20 @@ def restore(args: argparse.Namespace) -> dict[str, Any]:
                 "gh", "api", f"repos/{args.repo}/actions/runs/{run_id}/artifacts?per_page=100",
             ], 60))
             names = {item.get("name") for item in artifacts.get("artifacts", []) if not item.get("expired")}
-            if not {REPORT_ARTIFACT, VIDEO_ARTIFACT}.issubset(names):
-                report["skipped"].append({"run_id": run_id, "reason": "reports or videos artifact unavailable"})
+            if REPORT_ARTIFACT not in names:
+                report["skipped"].append({"run_id": run_id, "reason": "reports artifact unavailable"})
                 continue
             with tempfile.TemporaryDirectory(prefix=f"run-{run_id}-", dir=args.work_dir) as temp:
                 reports = Path(temp) / "reports"
                 videos = Path(temp) / "videos"
-                for name, directory in ((REPORT_ARTIFACT, reports), (VIDEO_ARTIFACT, videos)):
-                    run_command(["gh", "run", "download", run_id, "--repo", args.repo,
-                                 "--name", name, "--dir", str(directory)], 180)
+                run_command(["gh", "run", "download", run_id, "--repo", args.repo,
+                             "--name", REPORT_ARTIFACT, "--dir", str(reports)], 180)
+                collect_search_history(reports, report)
+                if VIDEO_ARTIFACT not in names:
+                    report["skipped"].append({"run_id": run_id, "reason": "videos artifact unavailable"})
+                    continue
+                run_command(["gh", "run", "download", run_id, "--repo", args.repo,
+                             "--name", VIDEO_ARTIFACT, "--dir", str(videos)], 180)
                 try:
                     selected = selected_artifacts(reports, videos, args.output_date)
                 except (OSError, ValueError, TypeError, AttributeError) as exc:
