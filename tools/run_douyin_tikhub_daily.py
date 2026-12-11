@@ -282,12 +282,17 @@ def main() -> int:
     processed_manifest = project_path(args.processed_manifest)
     processed_ids = load_processed_ids(processed_manifest)
     hot_context = collect_hot_context(args, reports_dir)
-    keywords = plan_search_keywords(args, split_terms(args.seed_keywords), hot_context)
+    history = load_search_history(os.environ.get("KC_SEARCH_HISTORY_FILE"), args.output_date)
+    prior_searches = history.get("prior_searches", {})
+    discovery_topics = {"terms": dedupe_keep_order(hot_context["terms"] + history.get("prior_entities", []))}
+    keywords = plan_search_keywords(args, split_terms(args.seed_keywords), discovery_topics, prior_searches.get("douyin"))
     run_info: dict[str, Any] = {
         "provider": "tikhub",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "work_dir": str(work_dir),
         "keywords": keywords,
+        "prior_searches": prior_searches,
+        "preferred_douyin_endpoint": history.get("preferred_douyin_endpoint"),
         "hot_context": hot_context,
         "commands": [],
         "errors": [],
@@ -538,7 +543,7 @@ def fetch_candidates(
     # Endpoint fallback/retries are paid attempts too. Reserve the remainder
     # for other platforms even when an individual Douyin keyword fails.
     max_search_requests = douyin_request_limit(args)
-    preferred_endpoint = TIKHUB_VIDEO_SEARCH_ENDPOINTS[0][0]
+    preferred_endpoint = run_info.get("preferred_douyin_endpoint") or TIKHUB_VIDEO_SEARCH_ENDPOINTS[0][0]
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -662,7 +667,8 @@ def fetch_multiplatform_candidates(
     timeout = httpx.Timeout(connect=15, read=args.request_timeout_seconds, write=20, pool=15)
     discovered: list[dict[str, Any]] = []
     with httpx.Client(headers=headers, timeout=timeout, follow_redirects=True) as client:
-        for platform, keyword in plan_multiplatform_searches(hot_context):
+        jobs = plan_multiplatform_searches(hot_context, run_info.get("prior_searches"), limit=remaining)
+        for platform, keyword in jobs:
             if len(attempts_log) >= max_requests:
                 break
             if platform == "kuaishou":
@@ -745,29 +751,33 @@ def fetch_multiplatform_candidates(
     return unique
 
 
-def plan_multiplatform_searches(hot_context: dict[str, Any]) -> list[tuple[str, str]]:
-    hot_terms = [
-        normalize_space(str(term))
-        for term in hot_context.get("terms", []) or []
-        if normalize_space(str(term)) not in GENERIC_HOT_TERMS
-    ]
-    hot_query = f"{hot_terms[0]} 明星" if hot_terms else "明星 娱乐"
+def specific_hot_terms(terms: list[str]) -> list[str]:
+    generic = GENERIC_HOT_TERMS.union(COMMENTABLE_TERMS, HOT_CONTEXT_RELEVANCE_TERMS, EXPLAINER_TERMS)
+    specific = [term for term in terms if term and term not in generic]
+    return sorted(specific, key=lambda term: term not in KNOWN_ENTITIES)
+
+
+def plan_multiplatform_searches(
+    hot_context: dict[str, Any], prior_searches: dict | None = None, *, limit: int = 5,
+) -> list[tuple[str, str]]:
+    prior_searches = prior_searches or {}
+    hot_terms = specific_hot_terms(hot_context.get("terms", []))
+    hot_query = f"{hot_terms[0]} 明星" if hot_terms else "明星 舞台"
     jobs = [
         ("kuaishou", "明星 娱乐"),
         ("bilibili", "明星 娱乐"),
         ("kuaishou", hot_query),
         ("bilibili", "综艺 名场面"),
         ("kuaishou", "热播剧 演员"),
+        ("bilibili", hot_query),
+        ("kuaishou", "综艺 名场面"),
+        ("bilibili", "演唱会 现场"),
+        ("kuaishou", "明星 红毯"),
+        ("bilibili", "新剧 主演"),
     ]
-    seen: set[tuple[str, str]] = set()
-    result: list[tuple[str, str]] = []
-    for platform, keyword in jobs:
-        key = (platform, normalize_space(keyword))
-        if key in seen:
-            continue
-        seen.add(key)
-        result.append(key)
-    return result
+    jobs = list(dict.fromkeys(jobs))
+    jobs.sort(key=lambda job: prior_searches.get(job[0], {}).get(job[1], 0))
+    return jobs[:limit]
 
 
 def needs_multiplatform_fallback(
@@ -1655,7 +1665,7 @@ def fetch_tavily_context(
             )
             if len(items) >= max_items:
                 break
-        if items:
+        if len(items) >= max_items or specific_hot_terms(extract_hot_terms(items)):
             break
     context["tavily_usage"] = usage_summary
     context["tavily_discarded_result_count"] = discarded_count
@@ -1983,9 +1993,24 @@ def enrich_hot_context_from_candidates(hot_context: dict[str, Any], candidates: 
     hot_context["available"] = bool(hot_context.get("items") or douyin_terms)
 
 
-def plan_search_keywords(args: argparse.Namespace, seeds: list[str], hot_context: dict[str, Any]) -> list[str]:
+def load_search_history(filename: str | None, output_date: str) -> dict:
+    if filename:
+        try:
+            history = json.loads(Path(filename).read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            return {}
+        if isinstance(history, dict) and history.get("output_date") == output_date:
+            return history
+    return {}
+
+
+def plan_search_keywords(
+    args: argparse.Namespace, seeds: list[str], hot_context: dict[str, Any],
+    prior_keywords: dict[str, int] | None = None,
+) -> list[str]:
+    prior_keywords = prior_keywords or {}
     hot_keywords: list[str] = []
-    for term in hot_context.get("terms", []) or []:
+    for term in specific_hot_terms(hot_context.get("terms", [])):
         term = normalize_space(str(term))
         if not term:
             continue
@@ -1997,6 +2022,8 @@ def plan_search_keywords(args: argparse.Namespace, seeds: list[str], hot_context
     broad_keywords = dedupe_keep_order(seeds)
     if not broad_keywords:
         broad_keywords = ["娱乐", "明星", "娱乐圈", "综艺", "热播剧 演员"]
+    hot_keywords.sort(key=lambda keyword: prior_keywords.get(keyword, 0))
+    broad_keywords.sort(key=lambda keyword: prior_keywords.get(keyword, 0))
     overall_limit = max(1, int(args.max_search_requests) or 5)
     request_limit = min(
         overall_limit,

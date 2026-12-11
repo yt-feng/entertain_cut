@@ -188,6 +188,38 @@ class RestoreKcArtifactsTests(unittest.TestCase):
         self.assertEqual(report["attempted_runs"], ["5", "4", "3"])
         self.assertFalse(any(command[1:3] == ["run", "download"] for command in self.calls))
 
+    def test_report_only_run_supplies_successful_searches_and_approved_topics(self) -> None:
+        self.runs = [self.run_info(3)]
+
+        def command(arguments, timeout):
+            if arguments[1] == "api":
+                return json.dumps({"artifacts": [{"name": recovery.REPORT_ARTIFACT}]})
+            if arguments[1:3] == ["run", "download"]:
+                self.assertEqual(arguments[arguments.index("--name") + 1], recovery.REPORT_ARTIFACT)
+                directory = Path(arguments[arguments.index("--dir") + 1]) / "douyin_reports_artifact"
+                info = {"provider": "tikhub", "tikhub_attempts": [
+                    {"endpoint": "video_v2", "keyword": "综艺", "outcome": "http_error"},
+                    {"endpoint": "general_v1", "keyword": "综艺", "outcome": "success"},
+                    {"platform": "bilibili", "keyword": "综艺", "outcome": "success"},
+                ], "deepseek_candidate_review": {"items": [
+                    {"verified_entities": ["张一山"], "discard": False},
+                    {"verified_entities": ["未通过"], "discard": True},
+                ]}}
+                for group in ("current", "tikhub_primary"):
+                    folder = directory / group
+                    folder.mkdir(parents=True)
+                    (folder / "run_info.json").write_text(json.dumps(info))
+                return ""
+            return self.fake_command(arguments, timeout)
+
+        with mock.patch.object(recovery, "run_command", side_effect=command):
+            report = recovery.restore(self.args)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(report["prior_searches"], {"douyin": {"综艺": 1}, "bilibili": {"综艺": 1}})
+        self.assertEqual(report["preferred_douyin_endpoint"], "general_v1")
+        self.assertEqual(report["prior_entities"], ["张一山"])
+        self.assertIn(f"KC_SEARCH_HISTORY_FILE={self.args.work_dir / 'summary.json'}", self.args.github_env.read_text())
+
     def test_github_failure_stops_recovery_and_preserves_generation_gap(self) -> None:
         with mock.patch.object(recovery, "run_command", side_effect=RuntimeError("gh unavailable")) as command:
             report = recovery.restore(self.args)
