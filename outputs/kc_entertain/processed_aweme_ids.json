@@ -1,7 +1,63 @@
 {
-  "updated_at": "2026-12-11T08:41:59.196350+00:00",
-  "count": 787,
+  "updated_at": "2026-12-11T08:51:03.179776+00:00",
+  "count": 789,
   "items": [
+    {
+      "aweme_id": "7717732265363899833",
+      "content_id": "7717732265363899833",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7717732265363899833/?region=US&mid=7717732106499066658&u_code=0&did=MS4wLjABAAAAZBoT15tD_BOLW-hhTMX0k70KiDgnY9Znkb2mclUkGkm9u6EmdqNdWBobeb2UT6XS&iid=MS4wLjABAAAAwBpki_4i_hA73WvF7szQS0Gk_H9s6qSGw3MLplg9Y410b6PvXqI5XfuR4nEveOnJ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=YMNEK7N2tsspZb0jWBlBNa8AbGmYuvHUw.y84S_z7gc-&share_version=320900&ts=1796978803&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "要多多见面，更要好好见面！#电影王俊凯当潮汐漫溢演唱会 #王俊凯",
+      "author": "电影王俊凯当·潮汐漫溢演唱会",
+      "like_count": 45426,
+      "comment_count": 549,
+      "share_count": 687,
+      "duration_ms": 21900,
+      "create_time_iso": "2026-12-11T03:00:00+00:00",
+      "known_entities": [
+        "王俊凯",
+        "电影王俊凯当潮汐漫溢演唱会"
+      ],
+      "verified_entities": [
+        "王俊凯",
+        "电影王俊凯当潮汐漫溢演唱会"
+      ],
+      "primary_celebrities": [
+        "王俊凯"
+      ],
+      "quality_score": 253.164,
+      "output_date": "2026-12-11",
+      "selected_at": "2026-12-11T08:51:03.179776+00:00"
+    },
+    {
+      "aweme_id": "7717654843724219579",
+      "content_id": "7717654843724219579",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7717654843724219579/?region=US&mid=7552479736611964928&u_code=0&did=MS4wLjABAAAA72FjiqIJSCuvM-nXyywgbMtwBetVrd1gHLjzAXF4wliAxUclBQ8kHqQZQOwNVTBe&iid=MS4wLjABAAAAPBohR7gaocqoWTRBOuiMmC2GslCk2_Uq_e_ckKArf0y7mgqUxVoYuS8Y1BCpfSxl&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=HortgbkSaXvo5iHdDQq3Jim.YOJxvUg3UMKN55r4ncg-&share_version=320900&ts=1796978796&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "今天终于心情舒畅了！光芒万丈亲手一次又一次撕碎了画地为牢的真心！许飞终于自己出狱了！感谢啊！#后会友期 #许飞#彻底死心",
+      "author": "温故而知真",
+      "like_count": 1859,
+      "comment_count": 397,
+      "share_count": 91,
+      "duration_ms": 40567,
+      "create_time_iso": "2026-12-10T12:42:25+00:00",
+      "known_entities": [
+        "后会友期",
+        "许飞",
+        "彻底死心"
+      ],
+      "verified_entities": [
+        "后会友期",
+        "许飞",
+        "彻底死心"
+      ],
+      "primary_celebrities": [
+        "许飞"
+      ],
+      "quality_score": 205.828,
+      "output_date": "2026-12-11",
+      "selected_at": "2026-12-11T08:51:03.179776+00:00"
+    },
     {
       "aweme_id": "7717654444247255225",
       "content_id": "7717654444247255225",
