@@ -10,9 +10,12 @@ async function readJson(response, label) {
   return response.json();
 }
 
-export async function checkDailyDelivery(request, { repository, branch, now = Date.now() }) {
+export async function checkDailyDelivery(request, { repository, branch, now = Date.now(), finishing }) {
   const beijing = new Date(now + 8 * hour).toISOString();
   const date = beijing.slice(0, 10);
+  if (finishing && date !== finishing.date) {
+    return { date, status: "delivery_date_changed" };
+  }
   if (beijing.slice(11, 16) < "07:17") {
     return { date, status: "before_delivery_window" };
   }
@@ -42,16 +45,30 @@ export async function checkDailyDelivery(request, { repository, branch, now = Da
   if (!Array.isArray(runs) || !Number.isInteger(total) || total > runs.length) {
     throw new Error("GitHub workflow run listing is incomplete");
   }
-  const active = runs.find(run => run.status !== "completed");
+  // The caller's production job has ended, but its overall workflow is still active
+  // while running this reusable check. Every other queued or active run takes priority.
+  if (finishing && !runs.some(run => run.id === finishing.runId)) {
+    throw new Error("GitHub workflow run listing does not contain the finishing production run");
+  }
+  const active = runs.find(run => run.status !== "completed" && (!finishing || run.id !== finishing.runId));
   if (active) {
     return { date, status: "run_active", published, runId: active.id };
   }
 
-  const attempts = runs.filter(run => run.event === "workflow_dispatch"
+  const compensations = runs.filter(run => run.event === "workflow_dispatch"
     && run.display_title === compensationTitle
-    && Date.parse(run.created_at) >= midnight).length;
+    && Date.parse(run.created_at) >= midnight);
+  const attempts = compensations.length;
   if (attempts >= dailyCompensationLimit) {
     return { date, status: "daily_compensation_limit", published, attempts };
+  }
+  // Keep the final slot for later if scheduled production and a recovery have both
+  // just run. A lone first recovery can still follow up without waiting for cron.
+  const justRan = run => (finishing && run.id === finishing.runId)
+    || Date.parse(run.updated_at || run.created_at) >= now - 2 * hour;
+  if (compensations.some(justRan) && runs.some(run =>
+    run.event === "schedule" && Date.parse(run.created_at) >= midnight && justRan(run))) {
+    return { date, status: "retry_cooldown", published, attempts };
   }
 
   // The delivery workflow serializes starts and rechecks the latest publication.

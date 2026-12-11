@@ -223,6 +223,23 @@ jobs:
       - name: Validate Tavily and grounded DeepSeek title
         run: python tools/kc_quality_api_smoke.py
 
+  recover-after-production:
+    needs: [delivery_guard, douyin-free-kc-daily]
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      !cancelled() &&
+      (github.event_name == 'schedule' ||
+      (inputs.compensate_only == true && inputs.limit == '5' && !inputs.search_only &&
+      !inputs.selected_artifact_run_id && !inputs.kc_artifact_run_id)) &&
+      needs.delivery_guard.outputs.should_run == 'true' &&
+      needs.douyin-free-kc-daily.result != 'skipped'
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/kc-daily-recovery.yml
+    with:
+      finishing_date: ${{ needs.delivery_guard.outputs.output_date }}
+
   douyin-free-kc-daily:
     needs: delivery_guard
     if: ${{ needs.delivery_guard.outputs.should_run == 'true' && (github.event_name != 'workflow_dispatch' || (inputs.hot_context_only != true && inputs.deepseek_api_only != true && inputs.quality_api_only != true)) }}

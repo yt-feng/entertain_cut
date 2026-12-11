@@ -345,7 +345,6 @@ class KcDeliveryWorkflowExecutionTests(unittest.TestCase):
 
     def script(self, step: str, next_step: str | None = None) -> str:
         block = self.workflow.split(f"      - name: {step}\n", 1)[1]
-        block = block.split("\n  follow_up_delivery:", 1)[0]
         if next_step:
             block = block.split(f"      - name: {next_step}\n", 1)[0]
         return textwrap.dedent(block.split("        run: |\n", 1)[1])
