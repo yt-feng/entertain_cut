@@ -59,7 +59,7 @@ class DouyinFreeKcWorkflowContractTests(unittest.TestCase):
         self.assertIn("--status deferred", record)
         self.assertIn("state/douyin_free_kc_daily.json", record)
         self.assertIn("KC_DEFERRED", self.workflow)
-        self.assertIn("KC delivery was deferred with structured evidence", self.workflow)
+        self.assertIn("--require-target", self.workflow)
 
     @unittest.skipUnless(shutil.which("jq"), "workflow guard requires jq")
     def test_scheduled_guard_retries_only_shortage_and_stops_at_published_target(self) -> None:
@@ -88,7 +88,8 @@ class DouyinFreeKcWorkflowContractTests(unittest.TestCase):
             ("schedule", "deferred", "provider_blocked", "2026-10-29", 0, False, False),
             ("schedule", "deferred", "budget_exhausted", "2026-10-29", 0, False, False),
             ("schedule", "deferred", "", "2026-10-29", 0, False, False),
-            ("schedule", "delivered", "delivery_ready", "2026-10-29", 5, False, False),
+            ("schedule", "delivered", "delivery_ready", "2026-10-29", 5, False, True),
+            ("schedule", "delivered", "delivery_ready", "2026-10-29", 2, True, True),
             ("schedule", "deferred", "provider_blocked", "2026-10-28", 0, True, True),
             ("workflow_dispatch", "deferred", "provider_blocked", "2026-10-29", 0, True, False),
             ("guarded_dispatch", "deferred", "insufficient_videos", "2026-10-29", 3, True, True),
@@ -126,6 +127,33 @@ class DouyinFreeKcWorkflowContractTests(unittest.TestCase):
                 self.assertEqual(values["should_run"], str(expected_run).lower())
                 if expected_query:
                     self.assertEqual(values["published_count"], "0" if count == 404 else str(count))
+
+    def test_production_checkout_keeps_today_and_ledger_without_archives(self) -> None:
+        checkout = self.step_block("      # Fetch the current code", "      - name: Set Beijing output folder")
+        patterns = textwrap.dedent(checkout.split("sparse-checkout: |\n", 1)[1]).strip()
+        patterns = patterns.replace("${{ needs.delivery_guard.outputs.output_date }}", "2026-12-11")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args, stdin=None):
+                subprocess.run(["git", *args], input=stdin, text=True, cwd=root, capture_output=True, check=True)
+            git("init", "-q")
+            git("config", "user.name", "test")
+            git("config", "user.email", "test@example.invalid")
+            included = ["auto_kc_entertain.py", "tools/verify_kc_delivery.py", "state/daily.json",
+                        "outputs/kc_entertain/processed_aweme_ids.json", "outputs/kc_entertain/2026-12-11/today.mp4"]
+            excluded = ["outputs/kc_entertain/2026-12-10/older.mp4", "outputs/another/archive.mp4"]
+            for name in included + excluded:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"fixture")
+            git("add", ".")
+            git("commit", "-qm", "fixtures")
+            git("sparse-checkout", "set", "--no-cone", "--stdin", stdin=patterns + "\n")
+            self.assertTrue(all((root / name).is_file() for name in included))
+            self.assertTrue(all(not (root / name).exists() for name in excluded))
+            fresh = root / "outputs/kc_entertain/2026-12-11/new.mp4"
+            fresh.write_bytes(b"new")
+            git("add", "-f", "--", str(fresh))
 
     def test_artifacts_use_current_upload_action_runtime(self) -> None:
         self.assertNotIn("actions/upload-artifact@v5", self.workflow)
@@ -317,6 +345,7 @@ class KcDeliveryWorkflowExecutionTests(unittest.TestCase):
 
     def script(self, step: str, next_step: str | None = None) -> str:
         block = self.workflow.split(f"      - name: {step}\n", 1)[1]
+        block = block.split("\n  follow_up_delivery:", 1)[0]
         if next_step:
             block = block.split(f"      - name: {next_step}\n", 1)[0]
         return textwrap.dedent(block.split("        run: |\n", 1)[1])
@@ -365,7 +394,7 @@ class KcDeliveryWorkflowExecutionTests(unittest.TestCase):
     def test_upload_and_final_verification_follow_selected_set(self) -> None:
         upload_script = self.script("Upload all KC videos and prepare Git-safe copies", "Commit KC videos to main")
         verify_script = self.script("Verify daily delivery")
-        for count, verified, limit, expected in ((2, 2, 5, False), (3, 3, 5, True), (4, 4, 5, True),
+        for count, verified, limit, expected in ((2, 2, 5, False), (3, 3, 5, False), (4, 4, 5, False),
                                                   (5, 5, 5, True), (5, 4, 5, False), (3, 2, 5, False),
                                                   (1, 1, 1, True)):
             with self.subTest(count=count, verified=verified, limit=limit), tempfile.TemporaryDirectory() as temp_dir:
@@ -384,6 +413,15 @@ class KcDeliveryWorkflowExecutionTests(unittest.TestCase):
                     self.assertEqual(len(publish["files"]), count)
                 final = self.run_script(verify_script, root, env)
                 self.assertEqual(final.returncode == 0, expected, final.stdout + final.stderr)
+
+    def test_deferred_run_preserves_evidence_and_finishes_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.run_script(self.script("Verify daily delivery"), root, {
+                **os.environ, "KC_DEFERRED": "true", "KC_DEFER_MESSAGE": "Only 1/5 KC videos available"
+            })
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("1/5", result.stdout)
 
     def test_incomplete_upload_never_reaches_git(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
