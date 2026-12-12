@@ -27,6 +27,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg age fonts-noto-cjk
           python -m pip install -q -r requirements-xhs2vid.txt 'edge-tts>=7,<8'
+      - name: Check preview components
+        run: python -m unittest discover -s tools/tests -p 'test_media_*.py'
       - name: Build preview
         env:
           PREVIEW_CONFIG: ${{ secrets.MEDIA_PREVIEW_JOB_01A2682C }}

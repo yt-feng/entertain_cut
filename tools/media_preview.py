@@ -13,8 +13,12 @@ def run():
     out.mkdir(mode=0o700)
     success = False
     try:
-        from media_candidates import collect
-        collect(cfg, out)
+        if "plan" in cfg:
+            from media_package import produce
+            produce(cfg, out)
+        else:
+            from media_candidates import collect
+            collect(cfg, out)
         success = True
     except Exception as exc:
         frames = [(Path(frame.filename).name, frame.lineno) for frame in traceback.extract_tb(exc.__traceback__)]
