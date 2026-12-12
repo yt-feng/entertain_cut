@@ -40,6 +40,17 @@ def source_for(row, target: Path):
     raise RuntimeError("Media unavailable")
 
 
+def sheet(path, target, *, composed=False):
+    crop = "crop=1080:608:0:698" if composed else "crop=iw:trunc(ih*0.315/2)*2:0:trunc(ih*0.174/2)*2"
+    filt = (f"fps=2,{crop},scale=240:136,setsar=1,"
+            "drawtext=fontfile=/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc:"
+            "text='%{pts}':fontsize=15:fontcolor=white:x=6:y=111:box=1:boxcolor=black@0.65,"
+            "tile=6x12")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-an",
+                    "-vf", filt, "-frames:v", "1", "-q:v", "2", str(target)],
+                   timeout=120, check=True)
+
+
 def comparison(source, cuts, cues, duration, out):
     # Align both panels to the same narration beats before adding the inset.
     from PIL import Image, ImageDraw, ImageFont
@@ -122,6 +133,10 @@ def produce(cfg, out):
             raise ValueError("Invalid highlight")
     source, voice, audio = [out.parent / name for name in ("input.mp4","voice.wav","mix.wav")]
     source_for(row, source)
+    if plan.get("comparison"):
+        sheet(source, out/"timeline.jpg")
+        if cfg.get("inspect"):
+            return
     cues = synthesize(plan["lines"], voice)
     mix(voice, audio, cues)
     with wave.open(str(audio),"rb") as stream:
@@ -136,5 +151,6 @@ def produce(cfg, out):
     render(source, audio, out/"preview.mp4", title=plan["title"], deck=plan["deck"],
            highlights=plan["highlights"], credit=plan["credit"], cues=cues)
     summary = check(out/"preview.mp4", duration)
+    sheet(out/"preview.mp4", out/"inspection.jpg", composed=True)
     (out/"details.json").write_text(json.dumps(dict(selected=row, stats=summary,
         plan=plan, cues=cues), ensure_ascii=False, indent=2))
