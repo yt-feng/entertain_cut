@@ -23,7 +23,7 @@ def inspect(cfg,out):
                         if "file" in item:
                             row["file"]=item["file"]
                         break
-    report=account_context(rows)
+    report=account_context(rows) if os.environ.get("TIKHUB_API_KEY") else {}
     (out/"accounts.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     (out/"review.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     for row in rows:

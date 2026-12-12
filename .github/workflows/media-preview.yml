@@ -7,12 +7,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: media-preview
+  group: media-preview-arm
   cancel-in-progress: false
 jobs:
   preview:
     if: github.repository == 'yt-feng/entertain_cut' && github.ref == 'refs/heads/codex/media-preview'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v6
@@ -27,11 +27,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg age fonts-noto-cjk
           python -m pip install -q -r requirements-xhs2vid.txt
-          python -m pip install -q 'faster-whisper>=1.1,<2'
+          python -m pip install -q 'faster-whisper>=1.1,<2' || echo 'Using manual timestamps'
       - name: Build preview
         env:
-          PREVIEW_CONFIG: ${{ secrets.MEDIA_PREVIEW_JOB_01A2682C }}
-          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+          PREVIEW_CONFIG: ${{ secrets.MEDIA_SUBTITLE_JOB_01A2682C }}
         run: |
           umask 077
           python tools/media_preview.py >"$RUNNER_TEMP/preview.log" 2>&1
