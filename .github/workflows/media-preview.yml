@@ -1,0 +1,44 @@
+name: Media preview
+on:
+  push:
+    branches: [codex/media-preview]
+    paths: ['.github/workflows/media-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: media-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.repository == 'yt-feng/entertain_cut' && github.ref == 'refs/heads/codex/media-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Prepare environment
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg age fonts-noto-cjk
+          python -m pip install -q -r requirements-xhs2vid.txt 'edge-tts>=7,<8'
+      - name: Build preview
+        env:
+          PREVIEW_CONFIG: ${{ secrets.MEDIA_PREVIEW_JOB_01A2682C }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+        run: |
+          umask 077
+          python tools/media_preview.py >"$RUNNER_TEMP/preview.log" 2>&1
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && hashFiles('result.age') != '' }}
+        with:
+          name: preview
+          path: result.age
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
