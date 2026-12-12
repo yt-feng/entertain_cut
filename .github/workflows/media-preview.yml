@@ -13,7 +13,7 @@ jobs:
   preview:
     if: github.repository == 'yt-feng/entertain_cut' && github.ref == 'refs/heads/codex/media-preview'
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 18
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@v6
         with:
