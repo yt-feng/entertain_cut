@@ -13,7 +13,10 @@ def run():
     out.mkdir(mode=0o700)
     success = False
     try:
-        if "plan" in cfg:
+        if cfg.get("mode") == "search":
+            from media_feed import collect
+            collect(cfg, out)
+        elif "plan" in cfg:
             from media_package import produce
             produce(cfg, out)
         else:
