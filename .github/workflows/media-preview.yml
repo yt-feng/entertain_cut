@@ -27,7 +27,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg age fonts-noto-cjk
           python -m pip install -q -r requirements-xhs2vid.txt
-          python -m pip install -q 'faster-whisper>=1.1,<2' || echo 'Using manual timestamps'
+      - name: Prepare optional dependencies
+        env:
+          PREVIEW_CONFIG: ${{ secrets.MEDIA_SUBTITLE_JOB_01A2682C }}
+        run: |
+          if python -c 'import json,os,sys; sys.exit(json.loads(os.environ["PREVIEW_CONFIG"]).get("mode") != "inspect")'; then
+            unset PREVIEW_CONFIG
+            python -m pip install -q 'faster-whisper>=1.1,<2' || echo 'Using manual timestamps'
+          fi
       - name: Build preview
         env:
           PREVIEW_CONFIG: ${{ secrets.MEDIA_SUBTITLE_JOB_01A2682C }}

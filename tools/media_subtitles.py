@@ -59,10 +59,20 @@ def check(path, original, *, full):
     return info
 
 
+def verified_source(cfg, row):
+    context = cfg.get("verified_accounts", {}).get(row["url"], {})
+    region = context.get("country")
+    return bool(region and region in cfg.get("regions", [])
+                and region == row.get("country") == row.get("post_region")
+                and context.get("status") == "200" and context.get("username") == row["handle"])
+
+
 def package(cfg, job, out):
     row=job["record"]
     if not eligible(row,cfg) or row["platform"] not in ("x","tiktok") or not job["attribution"]:
         raise ValueError("Missing attribution or ineligible source")
+    if not verified_source(cfg, row):
+        raise ValueError("Missing account or post confirmation")
     source=out.parent/(out.name+".mp4")
     meta=fetch([row["file"]["link"]], source)
     if meta.get("sha256")!=row["file"]["sha256"]:
@@ -81,9 +91,10 @@ def package(cfg, job, out):
        "-c:v","libx264","-crf","17","-preset","veryfast","-pix_fmt","yuv420p","-fps_mode:v","passthrough",
        *audio,"-map_metadata","-1","-movflags","+faststart",simple,timeout=420)
     info = {"source":original,"clean":check(simple,original,full=False)}
-    render_original(source,framed,cues=cues,**job["layout"])
-    info["vertical"]=check(framed,original,full=True)
-    ff("-ss",job.get("poster",cues[0]["start"]+.3),"-i",framed,"-frames:v","1","-q:v","2",out/"cover.jpg")
+    if not job.get("clean_only"):
+        render_original(source,framed,cues=cues,**job["layout"])
+        info["vertical"]=check(framed,original,full=True)
+        ff("-ss",job.get("poster",cues[0]["start"]+.3),"-i",framed,"-frames:v","1","-q:v","2",out/"cover.jpg")
     (out/"check.json").write_text(json.dumps(info,indent=2))
     source.unlink()
 

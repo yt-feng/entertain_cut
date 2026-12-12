@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 from media_posts import parse
 from media_feed import eligible, tt
-from media_subtitles import captions
+from media_subtitles import captions, verified_source
 
 
 class SourceTests(unittest.TestCase):
@@ -40,6 +40,16 @@ class SourceTests(unittest.TestCase):
             self.assertFalse(eligible(next(tt(item)),cfg))
         item["author"]["follower_count"]=205
         self.assertTrue(eligible(next(tt(item)),cfg))
+
+    def test_account_and_post_must_both_match(self):
+        row = dict(url="test", handle="alice", country="GB", post_region="GB")
+        context = dict(country="GB", username="alice", status="200")
+        config = dict(regions=["GB"], verified_accounts={"test": context})
+        self.assertTrue(verified_source(config, row))
+        self.assertFalse(verified_source({}, row))
+        for change in (dict(post_region=""), dict(country="AU"), dict(handle="bob"), dict(url="elsewhere")):
+            self.assertFalse(verified_source(config, {**row, **change}))
+        self.assertFalse(verified_source({**config, "regions": ["AU"]}, row))
 
     def test_times_and_overlaps(self):
         lines = [[.2,1.235,"开始了","开始"],[2.4,3.2,"结束了","结束"]]
