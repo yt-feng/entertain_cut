@@ -16,6 +16,9 @@ def run():
         if cfg.get("mode") == "search":
             from media_feed import collect
             collect(cfg, out)
+        elif cfg.get("mode") == "inspect":
+            from media_inspect import inspect
+            inspect(cfg, out)
         elif cfg.get("mode") == "captions":
             from media_subtitles import produce
             produce(cfg, out)

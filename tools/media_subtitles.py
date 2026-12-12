@@ -3,7 +3,7 @@ import json
 import os
 import subprocess
 
-from media_feed import eligible, fetch
+from media_feed import account_context, eligible, fetch
 from media_render import render_original
 
 
@@ -89,6 +89,9 @@ def package(cfg, job, out):
 
 
 def produce(cfg,out):
+    if cfg.get("accounts"):
+        context = account_context(cfg["accounts"])
+        (out/"accounts.json").write_text(json.dumps(context,ensure_ascii=False,indent=2))
     os.environ.pop("TIKHUB_API_KEY",None)
     for i, job in enumerate(cfg["clips"]):
         folder = out/str(i+1)

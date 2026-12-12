@@ -217,3 +217,27 @@ def collect(cfg,out):
     (out/"records.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if not rows:
         raise RuntimeError("No eligible result")
+
+
+def account_context(rows):
+    """Check account-region metadata separately from language and search region."""
+    headers = {"Authorization":"Bearer "+os.environ.pop("TIKHUB_API_KEY")}
+    result = {}
+    with httpx.Client(timeout=25,headers=headers) as client:
+        for row in rows[:8]:
+            handle = row["handle"]
+            if row["platform"] == "x":
+                body,status=request(client,"twitter/web/fetch_user_about",screen_name=handle)
+            elif row["platform"] == "tiktok":
+                body,status=request(client,"tiktok/app/v3/fetch_user_country_by_username",username=handle)
+            else:
+                continue
+            info={"status":status}
+            for obj in objects(body.get("data")):
+                for k,v in obj.items():
+                    if not isinstance(v,(str,bool)) or len(str(v))>120:
+                        continue
+                    if re.search(r"country|based_in|location|username|screen_name|verified_date",k,re.I):
+                        info[k]=v
+            result[row["url"]]=info
+    return result
