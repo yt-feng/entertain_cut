@@ -56,14 +56,17 @@ def comparison(source, cuts, cues, duration, out):
     from PIL import Image, ImageDraw, ImageFont
     plate = Image.new("RGBA", (1080, 608))
     pen = ImageDraw.Draw(plate)
-    pen.rounded_rectangle((21, 376, 351, 588), radius=5, fill=(13,27,37,235),
-                          outline=(160,227,218,235), width=2)
-    font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 23, index=2)
-    pen.text((36, 376), "原片", font=font, fill=(232,255,251))
+    pen.rounded_rectangle((16, 32, 180, 105), radius=10, fill=(10,30,40,255))
+    face = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+    pen.text((98, 67), "AI 生成", anchor="mm", font=ImageFont.truetype(face, 36, index=2), fill=(150,234,222))
+    pen.rectangle((23, 401, 348, 586), outline=(169,239,226,255), width=3)
+    pen.rectangle((26, 544, 104, 583), fill=(10,30,40,255))
+    pen.text((65, 562), "原片", anchor="mm", font=ImageFont.truetype(face, 26, index=2), fill=(232,255,251))
     plate.save(source.parent / "inset.png")
-    parts = len(cuts) - 1
+    parts = len(cuts)
     graph = [f"[0:v]fps=30,split={parts}" + "".join(f"[v{i}]" for i in range(parts))]
-    for n, ((index, first), (end, last)) in enumerate(zip(cuts, cuts[1:])):
+    for n, (index, first, last) in enumerate(cuts):
+        end = cuts[n + 1][0] if n + 1 < parts else len(cues)
         start = cues[index]["start"] if index else 0
         stop = cues[end]["start"] if end < len(cues) else duration
         factor = (stop - start) / (last - first)
@@ -73,10 +76,10 @@ def comparison(source, cuts, cues, duration, out):
                      f"fps=30,tpad=stop_mode=clone:stop_duration=1,trim=duration={stop-start:.6f}[p{n}]")
     graph.extend([
         "".join(f"[p{i}]" for i in range(parts)) + f"concat=n={parts}:v=1:a=0,split=2[main][ref]",
-        "[main]crop=iw:trunc(ih*0.305/2)*2:0:trunc(ih*0.176/2)*2,scale=1080:608:flags=lanczos,setsar=1[panel]",
-        "[ref]crop=iw:trunc(ih*0.306/2)*2:0:trunc(ih*0.495/2)*2,scale=320:180,setsar=1[small]",
-        "[panel][1:v]overlay=0:0[base]",
-        "[base][small]overlay=26:404[out]"
+        "[main]crop=trunc(iw*0.9167/2)*2:trunc(ih*0.290/2)*2:(iw-ow)/2:trunc(ih*0.174/2)*2,scale=1080:608:flags=lanczos,setsar=1[panel]",
+        "[ref]crop=trunc(iw*0.882/2)*2:trunc(ih*0.278/2)*2:(iw-ow)/2:trunc(ih*0.5235/2)*2,scale=320:180,setsar=1[small]",
+        "[panel][small]overlay=26:404[base]",
+        "[base][1:v]overlay=0:0[out]"
     ])
     result = source.parent / "cut.mp4"
     subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(source),
@@ -152,5 +155,8 @@ def produce(cfg, out):
            highlights=plan["highlights"], credit=plan["credit"], cues=cues)
     summary = check(out/"preview.mp4", duration)
     sheet(out/"preview.mp4", out/"inspection.jpg", composed=True)
+    subprocess.run(["ffmpeg","-v","error","-ss",str(cues[3]["start"]+.52 if len(cues)>3 else .15),
+                    "-i",str(out/"preview.mp4"),"-frames:v","1","-q:v","2",str(out/"cover.jpg")],
+                   check=True,timeout=40)
     (out/"details.json").write_text(json.dumps(dict(selected=row, stats=summary,
         plan=plan, cues=cues), ensure_ascii=False, indent=2))
