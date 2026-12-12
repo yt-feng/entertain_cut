@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 TOP, WINDOW_H, STRIP = 698, 608, 1354
+PORTRAIT_TOP, PORTRAIT_H, PORTRAIT_STRIP = 166, 1360, 1532
 WHITE, LIGHT = (245, 249, 251), (222, 236, 242)
 CYAN, YELLOW, MUTED = (153, 230, 222), (255, 213, 74), (177, 195, 206)
 FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
@@ -74,38 +75,55 @@ def _rich_line(draw, x, y, text, font, keywords, normal, accent, *, subtitle=Fal
 
 
 def _header(title: str, deck: list[str], highlights: list[str], credit: str) -> Image.Image:
+    return _layout(
+        title, deck, highlights, credit, portrait=False,
+        footer=os.environ.get("MEDIA_FOOTER", "关注更多动态"),
+        notice=os.environ.get("MEDIA_NOTICE", "免责声明  本片为解说，相关观点仅供参考。"),
+        disclosure="中文配音由 AI 辅助制作。",
+    )
+
+
+def _layout(title: str, deck: list[str], highlights: list[str], credit: str, *,
+            portrait: bool, footer: str, notice: str, disclosure: str) -> Image.Image:
     title = mask_text(title)
     deck = [mask_text(line) for line in deck]
     credit = mask_text(credit)
-    if not title or not credit or len(deck) != 3 or not all(deck):
+    if not title or not credit or (not portrait and (len(deck) != 3 or not all(deck))):
         raise ValueError("Expected a title, three deck lines and a source credit")
     keys = [mask_text(term) for term in highlights]
     image = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(image)
-    d.line((52, 87, 1029, 87), fill=(129, 183, 189, 72), width=2)
+    ruler = 32 if portrait else 87
+    d.line((52, ruler, 1029, ruler), fill=(129, 183, 189, 72), width=2)
     for i, height in enumerate((9, 19, 29, 19, 10)):
         x = 53 + 9 * i
-        d.rounded_rectangle((x, 87 - height / 2, x + 3, 87 + height / 2),
+        d.rounded_rectangle((x, ruler - height / 2, x + 3, ruler + height / 2),
                             radius=1.4, fill=(116, 221, 211))
-    _rich_line(d, 45, 236, title, _fit([title], 110, 993), [], WHITE, WHITE)
-    d.line((55, 288, 127, 288), fill=(121, 225, 211), width=5)
-    deck_font = _fit(deck, 76, 980)
-    for y, line in zip((397, 491, 585), deck):
-        _rich_line(d, 55, y, line, deck_font, keys, LIGHT, CYAN)
+    if portrait:
+        # Give the original phone recording the space normally used for the deck.
+        top, bottom, divider = PORTRAIT_TOP, PORTRAIT_TOP + PORTRAIT_H, 1681
+        baselines, sizes = (1739, 1788, 1830, 1868), (43, 30, 28, 28)
+        _rich_line(d, 45, 134, title, _fit([title], 84, 993), keys, WHITE, CYAN)
+    else:
+        top, bottom, divider = TOP, TOP + WINDOW_H, 1575
+        baselines, sizes = (1648, 1720, 1775, 1820), (49, 34, 32, 32)
+        _rich_line(d, 45, 236, title, _fit([title], 110, 993), [], WHITE, WHITE)
+        d.line((55, 288, 127, 288), fill=(121, 225, 211), width=5)
+        deck_font = _fit(deck, 76, 980)
+        for y, line in zip((397, 491, 585), deck):
+            _rich_line(d, 55, y, line, deck_font, keys, LIGHT, CYAN)
 
     # The rules sit outside the footage. No type is drawn over a product demo.
-    d.rectangle((0, TOP - 3, W - 1, TOP - 1), fill=(99, 155, 163, 200))
-    d.rectangle((0, TOP + WINDOW_H, W - 1, TOP + WINDOW_H + 2), fill=(89, 144, 150, 190))
-    d.line((56, 1575, 1024, 1575), fill=(145, 187, 195, 125), width=2)
-    d.line((56, 1575, 138, 1575), fill=(139, 223, 210), width=4)
-    d.text((W / 2, 1648), os.environ.get("MEDIA_FOOTER", "关注更多动态"),
-           font=_font(49), anchor="ms", fill=WHITE)
-    d.text((55, 1720), credit, font=_fit([credit], 34, 971, bold=False),
-           anchor="ls", fill=(215, 226, 234))
-    d.text((55, 1775), os.environ.get("MEDIA_NOTICE", "免责声明  本片为解说，相关观点仅供参考。"),
-           font=_font(32, False), anchor="ls", fill=MUTED)
-    d.text((55, 1820), "中文配音由 AI 辅助制作。", font=_font(32, False),
-           anchor="ls", fill=MUTED)
+    d.rectangle((0, top - 3, W - 1, top - 1), fill=(99, 155, 163, 200))
+    d.rectangle((0, bottom, W - 1, bottom + 2), fill=(89, 144, 150, 190))
+    d.line((56, divider, 1024, divider), fill=(145, 187, 195, 125), width=2)
+    d.line((56, divider, 138, divider), fill=(139, 223, 210), width=4)
+    d.text((W / 2, baselines[0]), footer, font=_fit([footer], sizes[0], 970), anchor="ms", fill=WHITE)
+    for text, baseline, size, color in zip(
+        (credit, notice, disclosure), baselines[1:], sizes[1:], ((215, 226, 234), MUTED, MUTED)
+    ):
+        if text:
+            d.text((55, baseline), text, font=_fit([text], size, 971, bold=False), anchor="ls", fill=color)
     return image
 
 
@@ -154,12 +172,13 @@ def _caption_pages(length: int, text: str, keyword: str):
             if end > start]
 
 
-def _timeline(cues: list[dict], frames: int) -> list[tuple[int, str, str]]:
-    """Produce contiguous caption cards. Bridge short spoken pauses but leave long gaps."""
+def _timeline(cues: list[dict], frames: int, *, rate: int = FPS,
+              bridge: bool = True) -> list[tuple[int, str, str]]:
+    """Produce caption cards in timebase ticks. Only narration may fill short pauses."""
     entries = []
     for cue in cues:
-        start = max(0, round(float(cue["start"]) * FPS))
-        end = min(frames, round(float(cue["end"]) * FPS))
+        start = max(0, round(float(cue["start"]) * rate))
+        end = min(frames, round(float(cue["end"]) * rate))
         if start < end:
             entries.append((start, end, cue["text"], cue.get("keyword") or ""))
     entries.sort(key=lambda entry: entry[0])
@@ -167,7 +186,7 @@ def _timeline(cues: list[dict], frames: int) -> list[tuple[int, str, str]]:
     cursor = 0
     for i, (start, end, text, keyword) in enumerate(entries):
         next_start = entries[i + 1][0] if i + 1 < len(entries) else frames
-        if next_start - end <= round(0.35 * FPS):
+        if next_start < end or (bridge and next_start - end <= round(0.35 * rate)):
             end = next_start
         if start > cursor:
             cards.append((start - cursor, "", ""))
@@ -179,14 +198,16 @@ def _timeline(cues: list[dict], frames: int) -> list[tuple[int, str, str]]:
     return cards
 
 
-def _captions(work: Path, cues: list[dict], frames: int) -> Path:
+def _captions(work: Path, cues: list[dict], frames: int, *, rate: int = FPS,
+              bridge: bool = True) -> Path:
     # A single variable-duration image stream avoids one FFmpeg input per sentence.
     script = ["ffconcat version 1.0"]
-    for index, (length, text, keyword) in enumerate(_timeline(cues, frames)):
+    timeline = _timeline(cues, frames, rate=rate, bridge=bridge)
+    for index, (length, text, keyword) in enumerate(timeline):
         name = f"cue{index:04d}.png"
         _caption(text, keyword).save(work / name)
-        script.extend([f"file '{name}'", f"option framerate {FPS}", f"duration {length / FPS:.9f}"])
-    script.extend([f"file '{name}'", f"option framerate {FPS}"])
+        script.extend([f"file '{name}'", f"option framerate {rate}", f"duration {length / rate:.9f}"])
+    script.extend([f"file '{name}'", f"option framerate {rate}"])
     path = work / "subtitles.ffconcat"
     path.write_text("\n".join(script) + "\n", encoding="utf-8")
     return path
@@ -237,10 +258,12 @@ def _field_frames(count: int, cycle: int):
         yield rgb
 
 
-def _backdrop(path: Path, duration: float) -> None:
+def _backdrop(path: Path, duration: float, *, full_length: bool = False) -> None:
     rate = 15
     cycle = rate * 20
-    count = min(cycle, max(1, math.ceil(duration * rate)))
+    count = max(1, math.ceil(duration * rate))
+    if not full_length:
+        count = min(cycle, count)
     cmd = [
         *FFMPEG, "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W // 2}x{H // 2}",
         "-r", str(rate), "-i", "pipe:0", "-an", "-c:v", "libx264", "-preset", "veryfast",
@@ -310,5 +333,81 @@ def render(source: Path, audio: Path, output: Path, *, title: str, deck: list[st
             "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "18",
             "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-ar", "48000",
             "-b:a", "192k", "-movflags", "+faststart", str(result),
+        ], check=True)
+        result.replace(output)
+
+
+def _is_portrait(video: dict) -> bool:
+    """Use the displayed dimensions, including phone rotation and non-square pixels."""
+    sar = video.get("sample_aspect_ratio", "")
+    num, _, den = sar.partition(":")
+    ratio = int(num) / int(den) if num.isdigit() and den.isdigit() and int(den) else 1
+    width, height = int(video["width"]) * (ratio or 1), int(video["height"])
+    rotation = next((side["rotation"] for side in video.get("side_data_list", []) if "rotation" in side),
+                    video.get("tags", {}).get("rotate", 0))
+    if round(float(rotation) / 90) % 2:
+        width, height = height, width
+    return height >= width
+
+
+def render_original(source: Path, output: Path, *, title: str, deck: list[str],
+                    highlights: list[str], credit: str, cues: list[dict],
+                    notice: str, disclosure: str, footer: str) -> None:
+    """Add a frame and translated subtitles on the original video and audio timeline."""
+    probe = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(source),
+    ]))
+    streams = probe.get("streams", [])
+    video = next((s for s in streams if s["codec_type"] == "video"
+                  and not s.get("disposition", {}).get("attached_pic")), None)
+    audio = next((s for s in streams if s["codec_type"] == "audio"), None)
+    if not video or not audio:
+        raise ValueError("Original-sound rendering requires both source video and source audio")
+    portrait = _is_portrait(video)
+    top, height, strip = ((PORTRAIT_TOP, PORTRAIT_H, PORTRAIT_STRIP) if portrait
+                          else (TOP, WINDOW_H, STRIP))
+    bottom = top + height
+    duration = _duration(source, "v:0")
+    audio_args = ["-c:a", "copy"]
+    if audio["codec_name"] != "aac":
+        bitrate = max(192, min(512, int(audio.get("channels", 2)) * 128))
+        audio_args = ["-c:a", "aac", "-b:a", f"{bitrate}k"]
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".subtitled-", dir=output.parent) as tmp:
+        work = Path(tmp)
+        static, field, result = work / "static.png", work / "field.mp4", work / "result.mp4"
+        _layout(title, deck, highlights, credit, portrait=portrait, notice=notice,
+                disclosure=disclosure, footer=footer).save(static)
+        # Use millisecond timestamps independently of the frame rate. Do not extend
+        # captions into silence, including short pauses between adjacent utterances.
+        subtitles = _captions(work, cues, max(1, math.ceil(duration * 1000)), rate=1000, bridge=False)
+        _backdrop(field, duration, full_length=True)
+
+        # The source is the main input of every overlay, so it alone controls the
+        # frame timestamps and EOF. Only the blurred side fill is cropped.
+        graph = (
+            f"[0:{video['index']}]scale=trunc(iw*sar/2)*2:ih,setsar=1,split=2[fill][source];"
+            f"[fill]scale=270:{height // 4}:force_original_aspect_ratio=increase,"
+            f"crop=270:{height // 4},gblur=sigma=10,eq=brightness=-0.18:saturation=0.65,"
+            f"scale={W}:{height},setsar=1[blur];"
+            f"[source]scale={W}:{height}:force_original_aspect_ratio=decrease:"
+            "force_divisible_by=2:flags=lanczos,setsar=1[fit];"
+            f"[blur][fit]overlay=(W-w)/2:(H-h)/2,pad={W}:{H}:0:{top}[canvas];"
+            f"[1:v]scale={W}:{H}:flags=bicubic,setsar=1,split=2[upper][lower];"
+            f"[upper]crop={W}:{top}:0:0[head];"
+            f"[lower]crop={W}:{H - bottom}:0:{bottom}[foot];"
+            "[canvas][head]overlay=0:0[withhead];"
+            f"[withhead][foot]overlay=0:{bottom}[framed];"
+            "[framed][2:v]overlay=0:0[branded];"
+            f"[branded][3:v]overlay=0:{strip}:format=yuv420[out]"
+        )
+        subprocess.run([
+            *FFMPEG, "-filter_complex_threads", "1", "-threads", "2", "-i", str(source),
+            "-i", str(field), "-i", str(static), "-f", "concat", "-safe", "0", "-i", str(subtitles),
+            "-filter_complex", graph, "-map", "[out]", "-map", f"0:{audio['index']}",
+            "-map_metadata", "-1", "-fps_mode:v", "passthrough", "-enc_time_base:v", video["time_base"],
+            "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "18",
+            "-pix_fmt", "yuv420p", *audio_args, "-movflags", "+faststart", str(result),
         ], check=True)
         result.replace(output)

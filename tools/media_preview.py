@@ -16,12 +16,11 @@ def run():
         if cfg.get("mode") == "search":
             from media_feed import collect
             collect(cfg, out)
-        elif "plan" in cfg:
-            from media_package import produce
+        elif cfg.get("mode") == "captions":
+            from media_subtitles import produce
             produce(cfg, out)
         else:
-            from media_candidates import collect
-            collect(cfg, out)
+            raise ValueError("Specify the job mode")
         success = True
     except Exception as exc:
         frames = [(Path(frame.filename).name, frame.lineno) for frame in traceback.extract_tb(exc.__traceback__)]

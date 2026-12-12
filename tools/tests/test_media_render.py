@@ -22,6 +22,94 @@ COPY = {
 
 
 class MediaRenderTests(unittest.TestCase):
+    def test_original_caption_boundaries_and_phone_rotation(self):
+        cues = [
+            {"text": "开头", "keyword": "头", "start": 0.073, "end": 0.572},
+            {"text": "结尾", "keyword": "", "start": 0.635, "end": 0.942},
+        ]
+        self.assertEqual(tech._timeline(cues, 1000, rate=1000, bridge=False), [
+            (73, "", ""), (499, "开头", "头"), (63, "", ""),
+            (307, "结尾", ""), (58, "", ""),
+        ])
+        self.assertTrue(tech._is_portrait({
+            "width": 320, "height": 180, "side_data_list": [{"rotation": -90}]
+        }))
+        self.assertFalse(tech._is_portrait({
+            "width": 240, "height": 250, "sample_aspect_ratio": "4:3"
+        }))
+
+    def test_original_layout_no_implicit_voice_disclosure(self):
+        for portrait in (True, False):
+            header = tech._layout(**COPY, portrait=portrait, notice="", disclosure="", footer="测试栏目")
+            top, height = (166, 1360) if portrait else (698, 608)
+            self.assertIsNone(header.crop((0, top, 1080, top + height)).getbbox())
+            footer_end = 1810 if portrait else 1745
+            self.assertIsNone(header.crop((0, footer_end, 1080, 1920)).getbbox())
+
+    def test_original_landscape_copies_aac(self):
+        self._check_original(portrait=False, codec="aac")
+
+    def test_original_portrait_transcodes_pcm(self):
+        self._check_original(portrait=True, codec="pcm_s16le")
+
+    def _check_original(self, *, portrait: bool, codec: str):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "原始 画面.mov"
+            output = Path(tmp) / "output.mp4"
+            width, height = (180, 320) if portrait else (320, 180)
+            subprocess.run([
+                *tech.FFMPEG, "-f", "lavfi", "-i",
+                f"color=navy:s={width}x{height}:r=25:d=1,"
+                "drawbox=x=0:y=0:w=iw:h=18:c=red:t=fill,"
+                f"drawbox=x=0:y={height - 18}:w=iw:h=18:c=lime:t=fill",
+                "-f", "lavfi", "-i", "sine=frequency=825:sample_rate=48000:duration=1",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", codec, str(source),
+            ], check=True)
+            tech.render_original(
+                source, output, **COPY, notice="测试说明", disclosure="原声中文字幕", footer="测试栏目",
+                cues=[{"text": "测试画面", "keyword": "测试", "start": 0.1, "end": 0.5},
+                      {"text": "第二行", "keyword": "行", "start": 0.7, "end": 0.9}],
+            )
+            info = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(output),
+            ]))
+            video, sound = info["streams"]
+            self.assertEqual((video["width"], video["height"]), (1080, 1920))
+            self.assertEqual((video["codec_name"], sound["codec_name"]), ("h264", "aac"))
+            self.assertEqual(int(video["nb_frames"]), 25)
+            self.assertAlmostEqual(float(info["format"]["duration"]), 1, delta=0.04)
+            self.assertAlmostEqual(float(sound["duration"]), 1, delta=0.025)
+
+            def audio_bytes(path, args):
+                return subprocess.check_output([
+                    *tech.FFMPEG, "-i", str(path), "-map", "0:a:0", *args, "pipe:1"
+                ])
+
+            if codec == "aac":
+                args = ["-c:a", "copy", "-f", "hash", "-hash", "sha256"]
+                self.assertEqual(audio_bytes(source, args), audio_bytes(output, args))
+            else:
+                original, encoded = [
+                    np.frombuffer(audio_bytes(path, ["-f", "f32le"]), dtype="<f4")
+                    for path in (source, output)
+                ]
+                n = min(len(original), len(encoded))
+                self.assertGreater(np.corrcoef(original[:n], encoded[:n])[0, 1], 0.98)
+
+            top, bottom, strip = (166, 1526, 1532) if portrait else (698, 1306, 1354)
+            # The untranslated pause is shorter than the legacy caption-bridging limit.
+            for moment, expect_yellow in [("0.24", True), ("0.60", False)]:
+                raw = subprocess.check_output([
+                    *tech.FFMPEG, "-ss", moment, "-i", str(output), "-frames:v", "1",
+                    "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
+                ])
+                pixels = np.frombuffer(raw, dtype=np.uint8).reshape(1920, 1080, 3)
+                self.assertGreater(int(pixels[top + 18, 540, 0]), 190)
+                self.assertGreater(int(pixels[bottom - 18, 540, 1]), 190)
+                r, g, b = pixels[strip:strip + 147].transpose(2, 0, 1)
+                yellow = np.count_nonzero((r > 205) & (g > 155) & (b < 125))
+                self.assertEqual(yellow > 150, expect_yellow)
+
     def test_title_deck_brand_and_open_video_window(self):
         header = tech._header(**COPY)
         self.assertEqual(header.size, (1080, 1920))
