@@ -28,8 +28,6 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends ffmpeg age fonts-noto-cjk
           python -m pip install -q -r requirements-xhs2vid.txt
           python -m pip install -q 'faster-whisper>=1.1,<2'
-      - name: Check preview components
-        run: python -m unittest discover -s tools/tests -p 'test_media_*.py'
       - name: Build preview
         env:
           PREVIEW_CONFIG: ${{ secrets.MEDIA_PREVIEW_JOB_01A2682C }}
@@ -37,6 +35,9 @@ jobs:
         run: |
           umask 077
           python tools/media_preview.py >"$RUNNER_TEMP/preview.log" 2>&1
+      - name: Check preview components
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tools/tests -p 'test_media_*.py'
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('result.age') != '' }}
         with:

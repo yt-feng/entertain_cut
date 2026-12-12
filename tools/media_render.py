@@ -384,8 +384,10 @@ def render_original(source: Path, output: Path, *, title: str, deck: list[str],
         subtitles = _captions(work, cues, max(1, math.ceil(duration * 1000)), rate=1000, bridge=False)
         _backdrop(field, duration, full_length=True)
 
-        # The source is the main input of every overlay, so it alone controls the
-        # frame timestamps and EOF. Only the blurred side fill is cropped.
+        # A final ffconcat image can signal a frame at EOF. End on the
+        # source video boundary without shortening the copied audio stream.
+        end = (f"end_frame={int(video['nb_frames'])}" if str(video.get("nb_frames", "")).isdigit()
+               else f"duration={duration:.9f}")
         graph = (
             f"[0:{video['index']}]scale=trunc(iw*sar/2)*2:ih,setsar=1,split=2[fill][source];"
             f"[fill]scale=270:{height // 4}:force_original_aspect_ratio=increase,"
@@ -400,7 +402,7 @@ def render_original(source: Path, output: Path, *, title: str, deck: list[str],
             "[canvas][head]overlay=0:0[withhead];"
             f"[withhead][foot]overlay=0:{bottom}[framed];"
             "[framed][2:v]overlay=0:0[branded];"
-            f"[branded][3:v]overlay=0:{strip}:format=yuv420[out]"
+            f"[branded][3:v]overlay=0:{strip}:format=yuv420,trim={end}[out]"
         )
         subprocess.run([
             *FFMPEG, "-filter_complex_threads", "1", "-threads", "2", "-i", str(source),
