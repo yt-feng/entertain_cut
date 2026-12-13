@@ -1,7 +1,157 @@
 {
-  "updated_at": "2026-12-12T02:37:51.950509+00:00",
-  "count": 794,
+  "updated_at": "2026-12-13T00:53:00.882093+00:00",
+  "count": 799,
   "items": [
+    {
+      "aweme_id": "7718273181170522234",
+      "content_id": "7718273181170522234",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718273181170522234/?region=US&mid=7718273108951468834&u_code=0&did=MS4wLjABAAAANwVcdpVYxuUT-Rlw9dJtVLfGHTMEBjxM7FAJiLsfC6a-H9GyJZ2_WG5LWHA1ZgfH&iid=MS4wLjABAAAAwD3WqHuuh-FLHl80gikBFUPhlLZa2UIxkELq0KjPabhjd19Ivu7zB0ln7pmTQfFn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=l0sF7C7vtswv3gsFf8C4gXJhPGwJnlrruyUofrC8u.Q-&share_version=320900&ts=1797121963&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "王fei的高光与绝望 #王楚然 #现在就出发4 #剪映 #爆笑综艺 #综艺名场面",
+      "author": "洛船亭",
+      "like_count": 11774,
+      "comment_count": 349,
+      "share_count": 3194,
+      "duration_ms": 49388,
+      "create_time_iso": "2026-12-12T04:41:53+00:00",
+      "known_entities": [
+        "王楚然",
+        "现在就出发4",
+        "剪映",
+        "爆笑综艺",
+        "综艺名场面"
+      ],
+      "verified_entities": [
+        "王楚然",
+        "现在就出发4",
+        "爆笑综艺",
+        "综艺名场面"
+      ],
+      "primary_celebrities": [
+        "王楚然"
+      ],
+      "quality_score": 267.862,
+      "output_date": "2026-12-13",
+      "selected_at": "2026-12-13T00:53:00.882093+00:00"
+    },
+    {
+      "aweme_id": "7718305503013518312",
+      "content_id": "7718305503013518312",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718305503013518312/?region=US&mid=7718305500332510006&u_code=0&did=MS4wLjABAAAAypHNNQRZi2-N-AaSMy5xl1nWWBzkh6ewL33bQ4JcdvnA8YO25mPZKH9QuZJ7k70d&iid=MS4wLjABAAAAAkT72ahQxQ4lnHZ5JDs1r-Y0m1nukuWmEGxfdj7K0srbhqF62_eS_z8fUyr3TlCN&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=RZR60ksMVqywghAMjhUi6t8mecqiz1ANW2RLrZO7t0U-&share_version=320900&ts=1797121967&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "张靓颖扭的每一步都扭在了我的心巴上～ #张靓颖 #张靓颖绝美瞬间 #张靓颖演唱会 #舞台直拍",
+      "author": "张靓颖live",
+      "like_count": 24340,
+      "comment_count": 318,
+      "share_count": 4256,
+      "duration_ms": 10101,
+      "create_time_iso": "2026-12-12T09:32:00+00:00",
+      "known_entities": [
+        "张靓颖",
+        "张靓颖绝美瞬间",
+        "张靓颖演唱会",
+        "舞台直拍"
+      ],
+      "verified_entities": [
+        "张靓颖",
+        "张靓颖演唱会",
+        "舞台直拍"
+      ],
+      "primary_celebrities": [
+        "张靓颖"
+      ],
+      "quality_score": 250.54500000000002,
+      "output_date": "2026-12-13",
+      "selected_at": "2026-12-13T00:53:00.882093+00:00"
+    },
+    {
+      "aweme_id": "7718344170976713339",
+      "content_id": "7718344170976713339",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718344170976713339/?region=US&mid=7242302825829059389&u_code=0&did=MS4wLjABAAAAjoggnnQAlgrzJsFilT1w8mXrmxdry8yXHut0nO-76LCBOpICciAzMF8tnGwCd3cb&iid=MS4wLjABAAAA8YLl_ylJ45Nz-56vpePcZ7DoZpJc2VQQ5_a2fRWVxg7J61KysBQjmurTDu0FECjk&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Czo7JT9H4BsGsUnGkH8C9uu.KIKkd4eGVrhyD1KRQtE-&share_version=320900&ts=1797121971&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#张一山 #孙维民 #王志飞 同框亮相#第八届海影节闭幕式 红毯 我们“刘星”有点拘谨",
+      "author": "娱乐圈小蜜",
+      "like_count": 9028,
+      "comment_count": 931,
+      "share_count": 1794,
+      "duration_ms": 19800,
+      "create_time_iso": "2026-12-12T09:17:21+00:00",
+      "known_entities": [
+        "娱乐圈",
+        "张一山",
+        "孙维民",
+        "王志飞",
+        "第八届海影节闭幕式"
+      ],
+      "verified_entities": [
+        "张一山",
+        "孙维民",
+        "王志飞",
+        "第八届海影节闭幕式"
+      ],
+      "primary_celebrities": [
+        "张一山",
+        "孙维民",
+        "王志飞"
+      ],
+      "quality_score": 258.804,
+      "output_date": "2026-12-13",
+      "selected_at": "2026-12-13T00:53:00.882093+00:00"
+    },
+    {
+      "aweme_id": "7718334797361270066",
+      "content_id": "7718334797361270066",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718334797361270066/?region=US&mid=7718334959735802643&u_code=0&did=MS4wLjABAAAANwVcdpVYxuUT-Rlw9dJtVLfGHTMEBjxM7FAJiLsfC6a-H9GyJZ2_WG5LWHA1ZgfH&iid=MS4wLjABAAAAwD3WqHuuh-FLHl80gikBFUPhlLZa2UIxkELq0KjPabhjd19Ivu7zB0ln7pmTQfFn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Qya6XWHPaER2ejolE5CHmFiCpqcHmO5QAROQpKTviaU-&share_version=320900&ts=1797121963&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "偏爱和敷衍，同样的人，为什么综艺里差距会这么大？#范丞丞 #奔跑吧 #现在就出发 #综艺 #偏爱",
+      "author": "幕后零零柒",
+      "like_count": 3824,
+      "comment_count": 549,
+      "share_count": 674,
+      "duration_ms": 237800,
+      "create_time_iso": "2026-12-12T08:41:05+00:00",
+      "known_entities": [
+        "范丞丞",
+        "奔跑吧"
+      ],
+      "verified_entities": [
+        "范丞丞",
+        "奔跑吧",
+        "现在就出发"
+      ],
+      "primary_celebrities": [
+        "范丞丞"
+      ],
+      "quality_score": 249.832,
+      "output_date": "2026-12-13",
+      "selected_at": "2026-12-13T00:53:00.882093+00:00"
+    },
+    {
+      "aweme_id": "7718359384683193274",
+      "content_id": "7718359384683193274",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718359384683193274/?region=US&mid=7718359333788076850&u_code=0&did=MS4wLjABAAAAjoggnnQAlgrzJsFilT1w8mXrmxdry8yXHut0nO-76LCBOpICciAzMF8tnGwCd3cb&iid=MS4wLjABAAAA8YLl_ylJ45Nz-56vpePcZ7DoZpJc2VQQ5_a2fRWVxg7J61KysBQjmurTDu0FECjk&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=P8_81_KrO0t4QfF.tO8s3wDwWXPQF3TyKWrJVLl8dCI-&share_version=320900&ts=1797121971&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#叶童 #段奕宏 同框亮相#海南岛国际电影节 闭幕式红毯两位状态如何",
+      "author": "娱乐众生相",
+      "like_count": 2235,
+      "comment_count": 246,
+      "share_count": 74,
+      "duration_ms": 14186,
+      "create_time_iso": "2026-12-12T10:16:24+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "叶童",
+        "段奕宏",
+        "海南岛国际电影节"
+      ],
+      "primary_celebrities": [
+        "叶童",
+        "段奕宏"
+      ],
+      "quality_score": 167.485,
+      "output_date": "2026-12-13",
+      "selected_at": "2026-12-13T00:53:00.882093+00:00"
+    },
     {
       "aweme_id": "7717971088503765897",
       "content_id": "7717971088503765897",
