@@ -1,7 +1,172 @@
 {
-  "updated_at": "2026-12-13T00:53:00.882093+00:00",
-  "count": 799,
+  "updated_at": "2026-12-14T00:44:35.148390+00:00",
+  "count": 804,
   "items": [
+    {
+      "aweme_id": "7718640422000471986",
+      "content_id": "7718640422000471986",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718640422000471986/?region=US&mid=7718640389783440171&u_code=0&did=MS4wLjABAAAAYVAf4M_mDsGzdHxu9HA5KCkc_eU2VClBFFcAuz2NctML4LAeYPmQWFET8aCwYhNo&iid=MS4wLjABAAAAX6n5qfKMHzoVvqkXIk5vaOpmbhh9PBkn24HYvo5BtxBUdapp9lIPENT63xUnGBXH&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=19q4xY6mgLjYk.bEke9uuDDw1UjimkgE1_ZhL3RYYI4-&share_version=320900&ts=1797207635&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "今天的你太温柔了🥰\n#邓紫棋 #邓紫棋香港浪琴赛马",
+      "author": "我不是佩奇",
+      "like_count": 15626,
+      "comment_count": 178,
+      "share_count": 4528,
+      "duration_ms": 96567,
+      "create_time_iso": "2026-12-13T04:26:58+00:00",
+      "known_entities": [
+        "邓紫棋",
+        "邓紫棋香港浪琴赛马",
+        "邓紫棋香港"
+      ],
+      "verified_entities": [
+        "邓紫棋",
+        "邓紫棋香港浪琴赛马",
+        "邓紫棋香港"
+      ],
+      "primary_celebrities": [
+        "邓紫棋"
+      ],
+      "quality_score": 256.157,
+      "output_date": "2026-12-14",
+      "selected_at": "2026-12-14T00:44:35.148390+00:00"
+    },
+    {
+      "aweme_id": "7718656021795545530",
+      "content_id": "7718656021795545530",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718656021795545530/?region=US&mid=7718655965532326671&u_code=0&did=MS4wLjABAAAAYVAf4M_mDsGzdHxu9HA5KCkc_eU2VClBFFcAuz2NctML4LAeYPmQWFET8aCwYhNo&iid=MS4wLjABAAAAX6n5qfKMHzoVvqkXIk5vaOpmbhh9PBkn24HYvo5BtxBUdapp9lIPENT63xUnGBXH&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=2.6yBQIpMqlq0a3qrtFJscomju9vJeFR5rYDikMzJG8-&share_version=320900&ts=1797207635&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "一句everybody，梦回IAG🥹🥹@GEM鄧紫棋 宝宝，真的好想你，有你别无所了🥰🥰#倒数 #邓紫棋 #邓紫棋iag世界巡回演唱会",
+      "author": "G.E.M.·Lynne（见过邓紫棋版）",
+      "like_count": 6191,
+      "comment_count": 139,
+      "share_count": 1685,
+      "duration_ms": 183234,
+      "create_time_iso": "2026-12-13T05:27:30+00:00",
+      "known_entities": [
+        "邓紫棋",
+        "倒数",
+        "邓紫棋iag世界巡回演唱会"
+      ],
+      "verified_entities": [
+        "邓紫棋",
+        "倒数",
+        "邓紫棋iag世界巡回演唱会"
+      ],
+      "primary_celebrities": [
+        "邓紫棋"
+      ],
+      "quality_score": 229.303,
+      "output_date": "2026-12-14",
+      "selected_at": "2026-12-14T00:44:35.148390+00:00"
+    },
+    {
+      "aweme_id": "7718616639701256934",
+      "content_id": "7718616639701256934",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7718616639701256934/?region=US&mid=7053390609356196639&u_code=0&did=MS4wLjABAAAAYVAf4M_mDsGzdHxu9HA5KCkc_eU2VClBFFcAuz2NctML4LAeYPmQWFET8aCwYhNo&iid=MS4wLjABAAAAX6n5qfKMHzoVvqkXIk5vaOpmbhh9PBkn24HYvo5BtxBUdapp9lIPENT63xUnGBXH&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Nu1h_Up5qpHhZwA8.0NM68N2xsOwlFoP.Sr.lredPZM-&share_version=320900&ts=1797207635&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "这场Hebe演唱会最大的惊喜✨\nSelina和Ella来到现场，三人同框瞬间鼻酸。\n年少时听S.H.E长大，时隔多年还能看见她们同框，这份情谊真的太动人，好磕又好感动。\n\n#宝藏女歌手  #SHE #田馥甄 #任家萱 #陈嘉桦",
+      "author": "爱迪生",
+      "like_count": 1008,
+      "comment_count": 98,
+      "share_count": 265,
+      "duration_ms": 29800,
+      "create_time_iso": "2026-12-13T02:54:41+00:00",
+      "known_entities": [
+        "歌手",
+        "宝藏女歌手",
+        "SHE",
+        "田馥甄",
+        "任家萱",
+        "陈嘉桦"
+      ],
+      "verified_entities": [
+        "SHE",
+        "田馥甄",
+        "任家萱",
+        "陈嘉桦",
+        "宝藏女歌手"
+      ],
+      "primary_celebrities": [
+        "田馥甄",
+        "任家萱",
+        "陈嘉桦"
+      ],
+      "quality_score": 215.32,
+      "output_date": "2026-12-14",
+      "selected_at": "2026-12-14T00:44:35.148390+00:00"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7718585555928764905/?region=US&mid=7691067843521726514&u_code=0&did=MS4wLjABAAAAypHNNQRZi2-N-AaSMy5xl1nWWBzkh6ewL33bQ4JcdvnA8YO25mPZKH9QuZJ7k70d&iid=MS4wLjABAAAAAkT72ahQxQ4lnHZ5JDs1r-Y0m1nukuWmEGxfdj7K0srbhqF62_eS_z8fUyr3TlCN&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=qRq6Z9FD3.Qkv9OIHyVKbIn8UBgPqVA0oJTTzqdDgCw-&share_version=320900&ts=1797206962&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#我的成毅追星Vlog #成毅 #不见英雄花不开 #宜宾 #宜宾文旅",
+      "author": "宜宾向往",
+      "like_count": 1740,
+      "comment_count": 59,
+      "share_count": 32,
+      "duration_ms": 31834,
+      "create_time_iso": "2026-12-13T00:54:04+00:00",
+      "known_entities": [
+        "成毅",
+        "不见英雄花不开",
+        "我的成毅追星Vlog",
+        "宜宾",
+        "宜宾文旅"
+      ],
+      "verified_entities": [
+        "成毅",
+        "不见英雄花不开",
+        "我的成毅追星Vlog",
+        "宜宾",
+        "宜宾文旅"
+      ],
+      "primary_celebrities": [
+        "成毅"
+      ],
+      "quality_score": 169.369,
+      "aweme_id": "7718585555928764905",
+      "content_id": "7718585555928764905",
+      "platform": "douyin",
+      "output_date": "2026-12-14",
+      "selected_at": "2026-12-14T00:18:37.967252+00:00",
+      "recovered_from_run_id": "49182866251"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7718773695984135779/?region=US&mid=7718773677827083049&u_code=0&did=MS4wLjABAAAAlePvpkXoDZ5ks50it3_iUKc8v0kpm15GFB5X0P6tMeMhouKOuHGrpm6AsMs6R68_&iid=MS4wLjABAAAAvOrNAc-ul4w9a5PLOPCpeqDZzdut13iD_Oix9ixcOodnF6WaSvU-yohdvnDCkbUy&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=PUNoWU5km.iziKbxxrCBvijm4QFeb4mK7EU7uxBf9AU-&share_version=320900&ts=1797206971&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "这里到底有几个王楚然啊喂！#王楚然#现在就出发#白敬亭#胡先煦#王安宇",
+      "author": "娱乐小米酱",
+      "like_count": 3196,
+      "comment_count": 40,
+      "share_count": 215,
+      "duration_ms": 42238,
+      "create_time_iso": "2026-12-13T13:04:08+00:00",
+      "known_entities": [
+        "王楚然",
+        "现在就出发",
+        "白敬亭",
+        "胡先煦",
+        "王安宇"
+      ],
+      "verified_entities": [
+        "王楚然",
+        "现在就出发",
+        "白敬亭",
+        "胡先煦",
+        "王安宇"
+      ],
+      "primary_celebrities": [
+        "王楚然",
+        "白敬亭",
+        "胡先煦",
+        "王安宇"
+      ],
+      "quality_score": 226.13500000000002,
+      "aweme_id": "7718773695984135779",
+      "content_id": "7718773695984135779",
+      "platform": "douyin",
+      "output_date": "2026-12-14",
+      "selected_at": "2026-12-14T00:18:34.384688+00:00",
+      "recovered_from_run_id": "49182866251"
+    },
     {
       "aweme_id": "7718273181170522234",
       "content_id": "7718273181170522234",
