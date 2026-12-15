@@ -1,7 +1,32 @@
 {
-  "updated_at": "2026-12-15T17:00:49.586751+00:00",
-  "count": 812,
+  "updated_at": "2026-12-15T17:06:02.051239+00:00",
+  "count": 813,
   "items": [
+    {
+      "aweme_id": "7719091303065399651",
+      "content_id": "7719091303065399651",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719091303065399651/?region=US&mid=7719091646658628395&u_code=0&did=MS4wLjABAAAAMXaR0_6TZL8zh0L_OZWhSL6jldtWto4xdRm3nuW1XsY&iid=MS4wLjABAAAAHloE4rSBan8mPZYlfajzQvy51M6OtpT22e0x1623Yyc&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=2T3b2VG85fDIz2awsbbCZ8BkONLdJrtMgSiOujbInL0-&share_version=320900&ts=1797354310&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "古风权谋赛道再添新作，《云初令》开播质感获认可，中式美学氛围感拉满。 #看完云初令想去补原著",
+      "author": "先锋新闻",
+      "like_count": 17357,
+      "comment_count": 912,
+      "share_count": 154,
+      "duration_ms": 12307,
+      "create_time_iso": "2026-12-15T03:00:00+00:00",
+      "known_entities": [
+        "云初令",
+        "看完云初令想去补原著"
+      ],
+      "verified_entities": [
+        "云初令",
+        "看完云初令想去补原著"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 230.945,
+      "output_date": "2026-12-16",
+      "selected_at": "2026-12-15T17:06:02.051239+00:00"
+    },
     {
       "aweme_id": "7719461452323966437",
       "content_id": "7719461452323966437",
