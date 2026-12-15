@@ -1,7 +1,164 @@
 {
-  "updated_at": "2026-12-14T00:44:35.148390+00:00",
-  "count": 804,
+  "updated_at": "2026-12-15T06:16:33.263863+00:00",
+  "count": 809,
   "items": [
+    {
+      "aweme_id": "7719091093032657124",
+      "content_id": "7719091093032657124",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719091093032657124/?region=US&mid=7719091020029332262&u_code=0&did=MS4wLjABAAAAVqWofbN8nGYaAdffXJBREAos_5TEOKUvo0rQSck0vNdmwC6xD-MwBR-lKV34XG41&iid=MS4wLjABAAAAmBitvSvsvd1d3pfok2OYw9-GVWi87UQ4qxIW40fAj0ss_epeNC3Tu0WKSi_CkamJ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=42Klei.LgsI2nZfbcV41K8gKuGtJGiXedOo4X7PJzao-&share_version=320900&ts=1797314896&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "谁能想到，《演员》有一天会这么喜庆。\n本来准备 emo，看到他当场换装，没忍住笑了。\n#薛之谦 #江苏卫视跨年 #大花轿版演员 #演员",
+      "author": "Joker JIE天野",
+      "like_count": 3265,
+      "comment_count": 110,
+      "share_count": 1556,
+      "duration_ms": 21200,
+      "create_time_iso": "2026-12-14T09:35:48+00:00",
+      "known_entities": [
+        "薛之谦",
+        "演员",
+        "江苏卫视跨年",
+        "大花轿版演员"
+      ],
+      "verified_entities": [
+        "薛之谦",
+        "演员",
+        "江苏卫视跨年",
+        "大花轿版演员"
+      ],
+      "primary_celebrities": [
+        "薛之谦"
+      ],
+      "quality_score": 226.154,
+      "output_date": "2026-12-15",
+      "selected_at": "2026-12-15T06:16:33.263863+00:00"
+    },
+    {
+      "aweme_id": "7719100360375768282",
+      "content_id": "7719100360375768282",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719100360375768282/?region=US&mid=7719100330285206326&u_code=0&did=MS4wLjABAAAA8bExHcjNVbHJGazdGa0EiequFAukgKjLtSMZriNfjqU&iid=MS4wLjABAAAA2fvomAhlRXHPxWMyxLcWZrlJByP8oB3vwzW60dVyjOo&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=caob5tPzlk7N8vZCE2KiIaGYuVpcQbX6vBVa575GdqU-&share_version=320900&ts=1797314894&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "坐一整晚，站起来跳舞暖暖身 ！千禧金曲一响，全场热闹起来  #陈慧琳 #雨中演唱会  #花花宇宙 #陈慧琳演唱会 #陈慧琳香港女明星",
+      "author": "田震live",
+      "like_count": 8179,
+      "comment_count": 338,
+      "share_count": 382,
+      "duration_ms": 25844,
+      "create_time_iso": "2026-12-14T10:11:46+00:00",
+      "known_entities": [
+        "陈慧琳",
+        "雨中演唱会",
+        "花花宇宙",
+        "陈慧琳演唱会",
+        "陈慧琳香港女明星"
+      ],
+      "verified_entities": [
+        "陈慧琳",
+        "雨中演唱会",
+        "花花宇宙",
+        "陈慧琳演唱会",
+        "陈慧琳香港女明星"
+      ],
+      "primary_celebrities": [
+        "陈慧琳"
+      ],
+      "quality_score": 223.447,
+      "output_date": "2026-12-15",
+      "selected_at": "2026-12-15T06:16:33.263863+00:00"
+    },
+    {
+      "aweme_id": "7719100670997776467",
+      "content_id": "7719100670997776467",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719100670997776467/?region=US&mid=7719100622414416682&u_code=0&did=MS4wLjABAAAAVqWofbN8nGYaAdffXJBREAos_5TEOKUvo0rQSck0vNdmwC6xD-MwBR-lKV34XG41&iid=MS4wLjABAAAAmBitvSvsvd1d3pfok2OYw9-GVWi87UQ4qxIW40fAj0ss_epeNC3Tu0WKSi_CkamJ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=DsHtUFvKLsO8Yr6tPvGQ1mGo5j00HBw_f6RoxJsy0Ec-&share_version=320900&ts=1797314896&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "热巴好适合这种类型的角色，完全统治区来着的！\n#搞笑 #名场面 #追剧 #迪丽热巴 #演技炸裂",
+      "author": "小熊可乐",
+      "like_count": 1228,
+      "comment_count": 3,
+      "share_count": 571,
+      "duration_ms": 33067,
+      "create_time_iso": "2026-12-14T10:12:58+00:00",
+      "known_entities": [
+        "迪丽热巴",
+        "演员"
+      ],
+      "verified_entities": [
+        "迪丽热巴",
+        "演员"
+      ],
+      "primary_celebrities": [
+        "迪丽热巴"
+      ],
+      "quality_score": 175.76600000000002,
+      "output_date": "2026-12-15",
+      "selected_at": "2026-12-15T06:16:33.263863+00:00"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7719051917804850088/?region=US&mid=7719051812644342566&u_code=0&did=MS4wLjABAAAAVv2x7LbQ5xhDdXWe9xmJQ6Qt7NFWAAGUsSCJXCYryy9w8Z8ric8Zj8R-LjLeEDyu&iid=MS4wLjABAAAAK3AEaRmi8PLgzz0N8a9TiIbcFh6VUUAFe9lUc0MmVP4atEdOAx_OJAx1BGROxzAo&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=m_0IyKkBLx7AyRgfHjJhcrhFHfAam6iTEA904FMhm74-&share_version=320900&ts=1797313255&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "张靓颖扭的每一步都扭在了我的心巴上～ #张靓颖 #张靓颖绝美瞬间 #张靓颖演唱会 #舞台直拍",
+      "author": "张靓颖live",
+      "like_count": 4102,
+      "comment_count": 77,
+      "share_count": 276,
+      "duration_ms": 10101,
+      "create_time_iso": "2026-12-14T09:32:00+00:00",
+      "known_entities": [
+        "张靓颖",
+        "张靓颖绝美瞬间",
+        "张靓颖演唱会",
+        "舞台直拍"
+      ],
+      "verified_entities": [
+        "张靓颖",
+        "张靓颖演唱会",
+        "舞台直拍"
+      ],
+      "primary_celebrities": [
+        "张靓颖"
+      ],
+      "quality_score": 203.481,
+      "aweme_id": "7719051917804850088",
+      "content_id": "7719051917804850088",
+      "platform": "douyin",
+      "output_date": "2026-12-15",
+      "selected_at": "2026-12-15T06:06:18.958263+00:00",
+      "recovered_from_run_id": "49472594326"
+    },
+    {
+      "url": "https://www.iesdouyin.com/share/video/7719039047524488946/?region=US&mid=7719039083456744235&u_code=0&did=MS4wLjABAAAAVv2x7LbQ5xhDdXWe9xmJQ6Qt7NFWAAGUsSCJXCYryy9w8Z8ric8Zj8R-LjLeEDyu&iid=MS4wLjABAAAAK3AEaRmi8PLgzz0N8a9TiIbcFh6VUUAFe9lUc0MmVP4atEdOAx_OJAx1BGROxzAo&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=kq3QbuR5XRvQo0mVav.c.xMjVCdG7A.ZxRlyvBQR4Rs-&share_version=320900&ts=1797313255&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "张惠妹跳BAD 震撼强烈ver. 华语乐坛最爱跳韩团舞的女歌手🈶\n\n#张惠妹 #演唱会现场 #BAD #Ateez #live直拍",
+      "author": "张惠妹的zqsg记事簿",
+      "like_count": 2302,
+      "comment_count": 139,
+      "share_count": 2518,
+      "duration_ms": 92767,
+      "create_time_iso": "2026-12-14T06:13:50+00:00",
+      "known_entities": [
+        "歌手",
+        "张惠妹",
+        "演唱会现场",
+        "BAD",
+        "Ateez",
+        "live直拍"
+      ],
+      "verified_entities": [
+        "张惠妹",
+        "演唱会现场",
+        "BAD",
+        "Ateez",
+        "live直拍"
+      ],
+      "primary_celebrities": [
+        "张惠妹"
+      ],
+      "quality_score": 231.517,
+      "aweme_id": "7719039047524488946",
+      "content_id": "7719039047524488946",
+      "platform": "douyin",
+      "output_date": "2026-12-15",
+      "selected_at": "2026-12-15T06:06:17.507779+00:00",
+      "recovered_from_run_id": "49472594326"
+    },
     {
       "aweme_id": "7718640422000471986",
       "content_id": "7718640422000471986",

@@ -123,13 +123,13 @@
     },
     {
       "date": "2026-12-15",
-      "status": "deferred",
-      "reason": "insufficient_videos",
-      "message": "Only 2/5 KC video(s) are available; minimum delivery is 3. The scheduled delivery is deferred.",
+      "status": "delivered",
+      "reason": "delivery_ready",
+      "message": "Full batch verified on Jianguoyun and staged for main.",
       "target": 5,
-      "succeeded": 2,
-      "updated_at": "2026-12-15T06:05:09+00:00",
-      "run_id": "49472594326"
+      "succeeded": 5,
+      "updated_at": "2026-12-15T06:17:06+00:00",
+      "run_id": "49476287259"
     }
   ]
 }
