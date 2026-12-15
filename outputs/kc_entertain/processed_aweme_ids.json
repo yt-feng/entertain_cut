@@ -1,7 +1,104 @@
 {
-  "updated_at": "2026-12-15T06:16:33.263863+00:00",
-  "count": 809,
+  "updated_at": "2026-12-15T17:00:49.586751+00:00",
+  "count": 812,
   "items": [
+    {
+      "aweme_id": "7719461452323966437",
+      "content_id": "7719461452323966437",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719461452323966437/?region=US&mid=7719461434325011241&u_code=0&did=MS4wLjABAAAAXMYAfvYe5ry4JNKFehWyHEP8roiSJRnUFI8Kmf00V428I1xJLlvUb_4xllZM83O2&iid=MS4wLjABAAAAJE-XMDL_dN2AfFnZemgtyiab8_YWh3dg2oSEDCJ9uQ_qSkhwLV_iPErCzwh4gPCA&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=447uuE24oe1ItbCBDjlzeCES_eujxI8A7Xm9DNMAix4-&share_version=320900&ts=1797353648&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#现在就出发收官 #金晨现在就出发 #贾冰无妄之灾#吐槽",
+      "author": "福娃来唠",
+      "like_count": 2948,
+      "comment_count": 540,
+      "share_count": 703,
+      "duration_ms": 45667,
+      "create_time_iso": "2026-12-15T09:32:59+00:00",
+      "known_entities": [
+        "现在就出发收官",
+        "金晨现在就出发",
+        "贾冰无妄之灾",
+        "吐槽"
+      ],
+      "verified_entities": [
+        "现在就出发收官",
+        "金晨现在就出发",
+        "贾冰无妄之灾",
+        "吐槽"
+      ],
+      "primary_celebrities": [
+        "金晨",
+        "贾冰"
+      ],
+      "quality_score": 258.901,
+      "output_date": "2026-12-16",
+      "selected_at": "2026-12-15T17:00:49.586751+00:00"
+    },
+    {
+      "aweme_id": "7719341694621209785",
+      "content_id": "7719341694621209785",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719341694621209785/?region=US&mid=7719341677738986276&u_code=0&did=MS4wLjABAAAALQpZ1HYMoFBuubHyhFm-dD_KwvV6_q5uwfzpf7VbJQM&iid=MS4wLjABAAAAd5WvkKAn5q4pWN_nu_VEKSgGpOxH5II25bFw__RGfQU&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Idg.bd9wJJKtPWfuMR4B1Vm5Hxhi78kVYqIH4Ilz0w4-&share_version=320900&ts=1797353669&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "真心喜欢这一套造型 #杨紫#梳紫俊#杨紫星光大赏 #红毯 #礼服",
+      "author": "梳紫俊",
+      "like_count": 7291,
+      "comment_count": 1013,
+      "share_count": 471,
+      "duration_ms": 14722,
+      "create_time_iso": "2026-12-15T01:48:15+00:00",
+      "known_entities": [
+        "杨紫",
+        "梳紫俊",
+        "杨紫星光大赏",
+        "红毯",
+        "礼服"
+      ],
+      "verified_entities": [
+        "杨紫",
+        "梳紫俊",
+        "杨紫星光大赏",
+        "红毯",
+        "礼服"
+      ],
+      "primary_celebrities": [
+        "杨紫"
+      ],
+      "quality_score": 243.905,
+      "output_date": "2026-12-16",
+      "selected_at": "2026-12-15T17:00:49.586751+00:00"
+    },
+    {
+      "aweme_id": "7719357625544247526",
+      "content_id": "7719357625544247526",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7719357625544247526/?region=US&mid=7712722943268408100&u_code=0&did=MS4wLjABAAAAYxlHvL3QX0SvUUvX-Qr-pnolzjGIuu78FdgZuYsLavN5yJsM20M3qNDi5No7EKGj&iid=MS4wLjABAAAAqo-Jnh04miOV2D5SWAfUjt52nKQ7s8xU_eBjl8SPrFZVDDbAeN2DcCn7OWnq8BLt&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=tdJZi2eRFnxW2pla8bPIJtHOoMscr2llJa3M.0k6N4Q-&share_version=320900&ts=1797353650&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "此男娱乐圈帅的不知天地为何物。已进入最佳赏味期#追星女的爱永远拿得出手 #黄景瑜#黄景瑜黄景瑜黄景瑜 #偶像魅力无法挡 #内娱男明星",
+      "author": "🐳景瑜小哥哥",
+      "like_count": 4936,
+      "comment_count": 55,
+      "share_count": 1364,
+      "duration_ms": 13676,
+      "create_time_iso": "2026-12-15T02:50:06+00:00",
+      "known_entities": [
+        "追星女的爱永远拿得出手",
+        "黄景瑜",
+        "黄景瑜黄景瑜黄景瑜",
+        "偶像魅力无法挡",
+        "内娱男明星"
+      ],
+      "verified_entities": [
+        "黄景瑜",
+        "追星女的爱永远拿得出手",
+        "偶像魅力无法挡",
+        "内娱男明星"
+      ],
+      "primary_celebrities": [
+        "黄景瑜"
+      ],
+      "quality_score": 195.122,
+      "output_date": "2026-12-16",
+      "selected_at": "2026-12-15T17:00:49.586751+00:00"
+    },
     {
       "aweme_id": "7719091093032657124",
       "content_id": "7719091093032657124",
