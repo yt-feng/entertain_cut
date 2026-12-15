@@ -120,6 +120,16 @@
       "succeeded": 5,
       "updated_at": "2026-12-14T00:45:10+00:00",
       "run_id": "49184046411"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "deferred",
+      "reason": "insufficient_videos",
+      "message": "Only 2/5 KC video(s) are available; minimum delivery is 3. The scheduled delivery is deferred.",
+      "target": 5,
+      "succeeded": 2,
+      "updated_at": "2026-12-15T06:05:09+00:00",
+      "run_id": "49472594326"
     }
   ]
 }
