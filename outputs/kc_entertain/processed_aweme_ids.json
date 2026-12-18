@@ -1,7 +1,148 @@
 {
-  "updated_at": "2026-12-17T01:06:48.778072+00:00",
-  "count": 818,
+  "updated_at": "2026-12-18T00:36:39.603877+00:00",
+  "count": 823,
   "items": [
+    {
+      "aweme_id": "7720154335426447202",
+      "content_id": "7720154335426447202",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720154335426447202/?region=US&mid=7510493490279630887&u_code=0&did=MS4wLjABAAAAtMt55AiTwK_y-lOKyndMGuzyeUK5fOT6p6SDLlrcmjYA1PUW15MgJXgL9Sf6kNBe&iid=MS4wLjABAAAA1m32th-Ny49xLXJMYT2sJB1YZFaGP3TK7xUrTK9GwGixfcANppfCcoXjQz0hWlTG&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=FfVFz5ceM1LbuVnLaoRPp9.3_jurdfVj7gXJLyX6PKY-&share_version=320900&ts=1797551428&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "欧巴出征，寸草不生～#范丞丞 #欧巴 #欧巴轻点帅 #高海诚",
+      "author": "范丞丞工作室",
+      "like_count": 1337231,
+      "comment_count": 8026,
+      "share_count": 237313,
+      "duration_ms": 21036,
+      "create_time_iso": "2026-12-17T06:21:50+00:00",
+      "known_entities": [
+        "范丞丞",
+        "欧巴",
+        "欧巴轻点帅",
+        "高海诚"
+      ],
+      "verified_entities": [
+        "范丞丞",
+        "欧巴",
+        "欧巴轻点帅",
+        "高海诚"
+      ],
+      "primary_celebrities": [
+        "范丞丞"
+      ],
+      "quality_score": 300.54699999999997,
+      "output_date": "2026-12-18",
+      "selected_at": "2026-12-18T00:36:39.603877+00:00"
+    },
+    {
+      "aweme_id": "7720160460914195401",
+      "content_id": "7720160460914195401",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720160460914195401/?region=US&mid=7720160444341701386&u_code=0&did=MS4wLjABAAAABUeDliE8kxLmUG7SgUo0m-uN5Ds9UiYiV3478-uNrNi6xTPLWlacCPnO9kr46ltL&iid=MS4wLjABAAAATkmjALtf_Q4pzeOX8bzkS5MAWgnNWdcNRXsAcNgMsuBZVNZqcD7xxdGrAokUJ6PQ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=p6cYq9voirUiXxs96N7GcyN3sQjIeWkGoyIyc.qqMCs-&share_version=320900&ts=1797551426&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "还是老一辈的古早综艺看着有意思 #恋综 #抽象 #霸总 #反转 #炸裂",
+      "author": "小美说",
+      "like_count": 13144,
+      "comment_count": 192,
+      "share_count": 29443,
+      "duration_ms": 157367,
+      "create_time_iso": "2026-12-17T10:26:02+00:00",
+      "known_entities": [
+        "恋综",
+        "抽象",
+        "霸总",
+        "反转",
+        "炸裂"
+      ],
+      "verified_entities": [
+        "恋综",
+        "抽象",
+        "霸总",
+        "反转",
+        "炸裂"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 275.021,
+      "output_date": "2026-12-18",
+      "selected_at": "2026-12-18T00:36:39.603877+00:00"
+    },
+    {
+      "aweme_id": "7720132418954349865",
+      "content_id": "7720132418954349865",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720132418954349865/?region=CN&mid=7720132466413620010&u_code=49iall559fme&did=MS4wLjABAAAAGotfYgSknojCkAAsiTGCH5bIfn3H19pN1ZN2py_vCXovICDR6Z8GV3XM87X1oAko&iid=MS4wLjABAAAA7h2tL3bjTaKSwJOJYodSHZN0onb7XWijUoora3rj6QBKf8-23iM_dcKcVovf7Yoy&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=60mVNnb90w1tN2ejFOw6XyYnIVPcZdseVF5ZW3snN4Y-&share_version=410600&ts=1797547769&from_aid=1128&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#杨澜访谈录2026  在@王力宏   眼里，为他人写歌、向世界回馈，从不是对自我的消耗 —— 当为别人活与为自己活终成同一件事，才是生命最舒展的状态。#杨澜访谈录  #杨澜  #王力宏 #大有学问",
+      "author": "杨澜",
+      "like_count": 3770,
+      "comment_count": 280,
+      "share_count": 400,
+      "duration_ms": 69183,
+      "create_time_iso": "2026-12-17T07:00:00+00:00",
+      "known_entities": [
+        "杨澜访谈录2026",
+        "杨澜访谈录",
+        "杨澜"
+      ],
+      "verified_entities": [
+        "杨澜访谈录2026",
+        "杨澜访谈录",
+        "杨澜",
+        "王力宏"
+      ],
+      "primary_celebrities": [
+        "王力宏"
+      ],
+      "quality_score": 234.387,
+      "output_date": "2026-12-18",
+      "selected_at": "2026-12-18T00:36:39.603877+00:00"
+    },
+    {
+      "aweme_id": "5209257615571415523",
+      "content_id": "5209257615571415523",
+      "platform": "kuaishou",
+      "url": "https://www.kuaishou.com/short-video/5209257615571415523",
+      "title": "#韩国女团热舞团 #lisa #娱乐资讯 #明星娱乐 有人说性感，有人说低俗，Lisa舞台惹争议！对此你怎么看？",
+      "author": "阿布娱乐",
+      "like_count": 2060,
+      "comment_count": 249,
+      "share_count": 108,
+      "duration_ms": 10566,
+      "create_time_iso": "2026-12-17T15:50:24+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "Lisa",
+        "韩国女团热舞团"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 186.43099999999998,
+      "output_date": "2026-12-18",
+      "selected_at": "2026-12-18T00:36:39.603877+00:00"
+    },
+    {
+      "aweme_id": "7720209909291257097",
+      "content_id": "7720209909291257097",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720209909291257097/?region=US&mid=7720210132353043254&u_code=0&did=MS4wLjABAAAABUeDliE8kxLmUG7SgUo0m-uN5Ds9UiYiV3478-uNrNi6xTPLWlacCPnO9kr46ltL&iid=MS4wLjABAAAATkmjALtf_Q4pzeOX8bzkS5MAWgnNWdcNRXsAcNgMsuBZVNZqcD7xxdGrAokUJ6PQ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=TbfixGPrIYOCDkpMweaQwBFHW5LEzH3tG3QniuezkvM-&share_version=320900&ts=1797551426&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "本以为张维威这段笑场是舞台设计，原来是仅剩的人性在作祟！ #喜人奇妙夜 #喜人奇妙夜3 #摇出小心心 #杨雨光 #张维威",
+      "author": "花鸽娱爆",
+      "like_count": 2353,
+      "comment_count": 60,
+      "share_count": 146,
+      "duration_ms": 233988,
+      "create_time_iso": "2026-12-17T09:57:28+00:00",
+      "known_entities": [],
+      "verified_entities": [
+        "喜人奇妙夜",
+        "喜人奇妙夜3",
+        "张维威",
+        "杨雨光"
+      ],
+      "primary_celebrities": [
+        "张维威",
+        "杨雨光"
+      ],
+      "quality_score": 166.08700000000002,
+      "output_date": "2026-12-18",
+      "selected_at": "2026-12-18T00:36:39.603877+00:00"
+    },
     {
       "aweme_id": "7719701286187506545",
       "content_id": "7719701286187506545",
