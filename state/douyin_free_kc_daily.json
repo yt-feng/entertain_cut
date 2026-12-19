@@ -160,6 +160,16 @@
       "succeeded": 5,
       "updated_at": "2026-12-18T00:37:05+00:00",
       "run_id": "50186352056"
+    },
+    {
+      "date": "2026-12-19",
+      "status": "delivered",
+      "reason": "delivery_ready",
+      "message": "Full batch verified on Jianguoyun and staged for main.",
+      "target": 5,
+      "succeeded": 5,
+      "updated_at": "2026-12-19T00:23:50+00:00",
+      "run_id": "50413345907"
     }
   ]
 }

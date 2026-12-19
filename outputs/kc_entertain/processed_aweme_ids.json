@@ -1,7 +1,156 @@
 {
-  "updated_at": "2026-12-18T00:36:39.603877+00:00",
-  "count": 823,
+  "updated_at": "2026-12-19T00:23:15.984812+00:00",
+  "count": 828,
   "items": [
+    {
+      "aweme_id": "7720637886936250011",
+      "content_id": "7720637886936250011",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720637886936250011/?region=US&mid=7377856630338013235&u_code=0&did=MS4wLjABAAAAUV-UV8043DztFzHdoh4-d2aelklEy3DlFIE0m1VK-vydYOnE1GtEJy56-Fad9DHJ&iid=MS4wLjABAAAALzb7xaMzaD5mZVqisWH5Kqb14KYQygvPc1Aqz0dYGKFEEfOkWp6zC3lczdAKbwhj&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=frSvtMFIDUnWl5YYpUirbaC6No9a752o3_M38qE36f0-&share_version=320900&ts=1797637946&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "中情商评论26年时尚名场面之vogue红毯#搞笑 #抽象 #vogue #迪丽热巴",
+      "author": "小周（只想退休版）",
+      "like_count": 31707,
+      "comment_count": 827,
+      "share_count": 16190,
+      "duration_ms": 188941,
+      "create_time_iso": "2026-12-18T13:38:09+00:00",
+      "known_entities": [
+        "迪丽热巴",
+        "搞笑",
+        "抽象",
+        "vogue"
+      ],
+      "verified_entities": [
+        "迪丽热巴",
+        "Vogue",
+        "红毯"
+      ],
+      "primary_celebrities": [
+        "迪丽热巴"
+      ],
+      "quality_score": 296.899,
+      "output_date": "2026-12-19",
+      "selected_at": "2026-12-19T00:23:15.984812+00:00"
+    },
+    {
+      "aweme_id": "7720603453772287259",
+      "content_id": "7720603453772287259",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720603453772287259/?region=US&mid=7720603512169614116&u_code=0&did=MS4wLjABAAAA72bToAam29DajXHh1YUG_Zo7FVDHU5kMaFQ4DQUbWqpjM3skZQxcyADKgIichtKG&iid=MS4wLjABAAAATXVIm8umC2Yy7bgVqYVv_uDBDUdEx_X_iZwL9upWiX_0q0WyDfFxI8xhPJ9xkV-V&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=M.0.JR5UG8bgPkQzk2LwIIZf9m0zzOsj2iiFRQnRkkI-&share_version=320900&ts=1797637942&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "虞书欣和男舞伴跳舞这一段 还跟女舞伴飞吻啊 #虞书欣 #上海 #演唱会 #星姐现场 #舞台",
+      "author": "星姐",
+      "like_count": 27705,
+      "comment_count": 464,
+      "share_count": 3082,
+      "duration_ms": 50434,
+      "create_time_iso": "2026-12-18T11:24:38+00:00",
+      "known_entities": [
+        "虞书欣",
+        "上海",
+        "演唱会",
+        "星姐现场",
+        "舞台"
+      ],
+      "verified_entities": [
+        "虞书欣",
+        "上海演唱会",
+        "舞台"
+      ],
+      "primary_celebrities": [
+        "虞书欣"
+      ],
+      "quality_score": 265.261,
+      "output_date": "2026-12-19",
+      "selected_at": "2026-12-19T00:23:15.984812+00:00"
+    },
+    {
+      "aweme_id": "7720640109619612943",
+      "content_id": "7720640109619612943",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720640109619612943/?region=US&mid=7720640153869486890&u_code=0&did=MS4wLjABAAAA72bToAam29DajXHh1YUG_Zo7FVDHU5kMaFQ4DQUbWqpjM3skZQxcyADKgIichtKG&iid=MS4wLjABAAAATXVIm8umC2Yy7bgVqYVv_uDBDUdEx_X_iZwL9upWiX_0q0WyDfFxI8xhPJ9xkV-V&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=K_j80yAJi_MZ3PqKtL4s0WhRVO3X2jV5o5ghi44_uCY-&share_version=320900&ts=1797637942&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "所有人都来看虞书欣跳舞这一段，热舞纯going #虞书欣 #虞书欣热舞 #星姐现场 #演唱会 #舞台",
+      "author": "星姐",
+      "like_count": 12330,
+      "comment_count": 303,
+      "share_count": 2200,
+      "duration_ms": 77141,
+      "create_time_iso": "2026-12-18T13:46:54+00:00",
+      "known_entities": [
+        "虞书欣",
+        "演唱会",
+        "星姐现场",
+        "舞台",
+        "虞书欣热舞"
+      ],
+      "verified_entities": [
+        "虞书欣",
+        "虞书欣热舞",
+        "演唱会舞台"
+      ],
+      "primary_celebrities": [
+        "虞书欣"
+      ],
+      "quality_score": 264.12,
+      "output_date": "2026-12-19",
+      "selected_at": "2026-12-19T00:23:15.984812+00:00"
+    },
+    {
+      "aweme_id": "7720568778802662696",
+      "content_id": "7720568778802662696",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720568778802662696/?region=US&mid=7720568809635367699&u_code=0&did=MS4wLjABAAAAewZNrF8DRQtz440xw-4TrICwR39cy-jskNF8q3vAqzmWGBaZmU_DOA3S04KOdxCD&iid=MS4wLjABAAAAEoOAkSUfAhiGGRLoO3tz0rWBo4tOZCG2nX4kJODRVe2Ab2iIjOCMB8bsMahgbqa5&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=eaTBQ5_HZ9Aqts6uu7NI9Boseq8O2sXPIPu78gIMazk-&share_version=320900&ts=1797637936&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "李川找的这条全新的赛道，我必须强烈的支持#李川 #张维威 #宋木子 #杨雨光 #喜人奇妙夜3",
+      "author": "瓜地爆米",
+      "like_count": 5091,
+      "comment_count": 396,
+      "share_count": 263,
+      "duration_ms": 205939,
+      "create_time_iso": "2026-12-18T09:10:03+00:00",
+      "known_entities": [
+        "李川",
+        "张维威"
+      ],
+      "verified_entities": [
+        "李川",
+        "张维威",
+        "喜人奇妙夜3"
+      ],
+      "primary_celebrities": [
+        "李川",
+        "张维威"
+      ],
+      "quality_score": 215.482,
+      "output_date": "2026-12-19",
+      "selected_at": "2026-12-19T00:23:15.984812+00:00"
+    },
+    {
+      "aweme_id": "7720531652561486947",
+      "content_id": "7720531652561486947",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720531652561486947/?region=US&mid=7720531669501135658&u_code=0&did=MS4wLjABAAAA72bToAam29DajXHh1YUG_Zo7FVDHU5kMaFQ4DQUbWqpjM3skZQxcyADKgIichtKG&iid=MS4wLjABAAAATXVIm8umC2Yy7bgVqYVv_uDBDUdEx_X_iZwL9upWiX_0q0WyDfFxI8xhPJ9xkV-V&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=TuQyknt2GYVy3qnqr8sLEntCmLZ7FWzFifs.VPgBVAg-&share_version=320900&ts=1797637942&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "如果当年张靓颖长这样 我也不会把票投给别人#张靓颖 #张靓颖绝美瞬间 #张靓颖演唱会 #舞台直拍",
+      "author": "张靓颖live",
+      "like_count": 4386,
+      "comment_count": 99,
+      "share_count": 342,
+      "duration_ms": 7963,
+      "create_time_iso": "2026-12-18T09:32:00+00:00",
+      "known_entities": [
+        "演唱会",
+        "舞台"
+      ],
+      "verified_entities": [
+        "张靓颖",
+        "演唱会",
+        "舞台直拍"
+      ],
+      "primary_celebrities": [
+        "张靓颖"
+      ],
+      "quality_score": 189.413,
+      "output_date": "2026-12-19",
+      "selected_at": "2026-12-19T00:23:15.984812+00:00"
+    },
     {
       "aweme_id": "7720154335426447202",
       "content_id": "7720154335426447202",
