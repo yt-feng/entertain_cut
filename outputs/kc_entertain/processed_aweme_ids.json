@@ -1,7 +1,163 @@
 {
-  "updated_at": "2026-12-19T00:23:15.984812+00:00",
-  "count": 828,
+  "updated_at": "2026-12-19T23:30:52.114978+00:00",
+  "count": 833,
   "items": [
+    {
+      "aweme_id": "7720912386567491560",
+      "content_id": "7720912386567491560",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720912386567491560/?region=US&mid=7720912330733030179&u_code=0&did=MS4wLjABAAAAx13_bwoNVGh70ZNEpwVArixNN2UrrLtm82dtMMTxZ3FtiNO96Pqli5zFKaE4eUkc&iid=MS4wLjABAAAAN_jdAvAh3aiLxy74ySJTkJsQVgS83tCl_HoeeDKKBuhU5T3cK8vtqqjGt5b-lEtb&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=N3LDhAIksGDysY64Rh.AryH6vaJaZeFvFqh8tFeaQZA-&share_version=320900&ts=1797722504&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "欧巴出征 寸草不生#现在就出发 #范丞丞 #欧巴",
+      "author": "蓝明星",
+      "like_count": 143165,
+      "comment_count": 1592,
+      "share_count": 13071,
+      "duration_ms": 15115,
+      "create_time_iso": "2026-12-19T07:23:25+00:00",
+      "known_entities": [
+        "范丞丞",
+        "现在就出发",
+        "欧巴"
+      ],
+      "verified_entities": [
+        "范丞丞",
+        "现在就出发",
+        "欧巴"
+      ],
+      "primary_celebrities": [
+        "范丞丞"
+      ],
+      "quality_score": 278.144,
+      "output_date": "2026-12-20",
+      "selected_at": "2026-12-19T23:30:52.114978+00:00"
+    },
+    {
+      "aweme_id": "7720811598084465059",
+      "content_id": "7720811598084465059",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720811598084465059/?region=US&mid=7717148804637608758&u_code=0&did=MS4wLjABAAAAqGU4vQQ6O7nRAMlHAY8EOHxrp_DAbFuVEMCQEBXbtGs&iid=MS4wLjABAAAAxR5-IjEoZE_iI6IJGlAQ6CGyNx-fL9x1474SU5Ewheg&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=h_RqS7_2wwRFyhlmeXfqQSmZaoGfh4dDn7ZJs2k.AZM-&share_version=320900&ts=1797722513&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "我家满分女就是如此完美 #舞台直拍 #虞书欣舞台直拍 #神级直拍 #爱豆神级舞台 #古希腊掌管舞台的神",
+      "author": "虞赖赖",
+      "like_count": 27142,
+      "comment_count": 1567,
+      "share_count": 33885,
+      "duration_ms": 16834,
+      "create_time_iso": "2026-12-19T00:52:35+00:00",
+      "known_entities": [
+        "虞书欣",
+        "舞台直拍",
+        "虞书欣舞台直拍",
+        "神级直拍",
+        "爱豆神级舞台",
+        "古希腊掌管舞台的神"
+      ],
+      "verified_entities": [
+        "虞书欣",
+        "舞台直拍",
+        "虞书欣舞台直拍",
+        "神级直拍",
+        "爱豆神级舞台",
+        "古希腊掌管舞台的神"
+      ],
+      "primary_celebrities": [
+        "虞书欣"
+      ],
+      "quality_score": 270.699,
+      "output_date": "2026-12-20",
+      "selected_at": "2026-12-19T23:30:52.114978+00:00"
+    },
+    {
+      "aweme_id": "7720946811560703611",
+      "content_id": "7720946811560703611",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720946811560703611/?region=US&mid=7550635888494447411&u_code=0&did=MS4wLjABAAAAuROWzcP4ZnmdMydnSb__dPX5lBV15S7SCu8IQUf9AhvNC0kmqSOeahjmop59Nt8P&iid=MS4wLjABAAAAUoo3ETAoE9bvnvKiMZ_GP9PzXk_EK2iOEu3Fje0cIyHTEzJo7JQ4hdoB_IoMyn9_&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=jz17Ohnmxhdh9DfrxxoqizjofYmqzEShpoTaqQL96s0-&share_version=320900&ts=1797722499&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "喜欢原生脸 喜欢不引导的 喜欢不媚男的 喜欢不犯法的#王楚然 #路透 #现在就出发",
+      "author": "老坛杉菜",
+      "like_count": 24077,
+      "comment_count": 323,
+      "share_count": 838,
+      "duration_ms": 17182,
+      "create_time_iso": "2026-12-19T09:37:00+00:00",
+      "known_entities": [
+        "看完明星路透",
+        "现在就出发",
+        "王楚然",
+        "路透"
+      ],
+      "verified_entities": [
+        "王楚然",
+        "路透",
+        "现在就出发",
+        "看完明星路透"
+      ],
+      "primary_celebrities": [
+        "王楚然"
+      ],
+      "quality_score": 249.12,
+      "output_date": "2026-12-20",
+      "selected_at": "2026-12-19T23:30:52.114978+00:00"
+    },
+    {
+      "aweme_id": "7720927192000448410",
+      "content_id": "7720927192000448410",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720927192000448410/?region=US&mid=7608391997745547327&u_code=0&did=MS4wLjABAAAAr9UZTb3OBXjBSgyzq0TAqxpgVr8xY5exlCqamukQHPMbWKOp5tsMXUTJoq0QiaSr&iid=MS4wLjABAAAAZUZ-H0V62vIWWMjQNhnVn4weo2EUZAwyjDOv-VPL8s24T4nYuU9uhk8O237NF_dx&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=CzX6Qtrv_2R.T3Tr8aKSqDP3f9ZNJdVHGyIOqWAKgyQ-&share_version=320900&ts=1797722515&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "两位总到底有什么得私下聊 #2026腾讯视频金鹅荣誉 #2026腾讯视频星光周 #龙丹妮 #张萌",
+      "author": "吃一口甜枣",
+      "like_count": 9058,
+      "comment_count": 443,
+      "share_count": 629,
+      "duration_ms": 29837,
+      "create_time_iso": "2026-12-19T08:21:14+00:00",
+      "known_entities": [
+        "2026腾讯视频金鹅荣誉",
+        "2026腾讯视频星光周",
+        "龙丹妮",
+        "张萌"
+      ],
+      "verified_entities": [
+        "龙丹妮",
+        "张萌",
+        "2026腾讯视频金鹅荣誉",
+        "2026腾讯视频星光周"
+      ],
+      "primary_celebrities": [
+        "龙丹妮",
+        "张萌"
+      ],
+      "quality_score": 219.318,
+      "output_date": "2026-12-20",
+      "selected_at": "2026-12-19T23:30:52.114978+00:00"
+    },
+    {
+      "aweme_id": "7720996905001952890",
+      "content_id": "7720996905001952890",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7720996905001952890/?region=US&mid=7720996898001750824&u_code=0&did=MS4wLjABAAAAqGU4vQQ6O7nRAMlHAY8EOHxrp_DAbFuVEMCQEBXbtGs&iid=MS4wLjABAAAAxR5-IjEoZE_iI6IJGlAQ6CGyNx-fL9x1474SU5Ewheg&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=uZiy4SiD.HsYob7MAr5ifBgnd5NygxXaZeGjTufwbe0-&share_version=320900&ts=1797722513&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "赵露思演唱会《black veil bride》高清直拍！所有人感受！！！#赵露思 #赵露思演唱会 #blackveilbride",
+      "author": "Egz.7 live",
+      "like_count": 7620,
+      "comment_count": 70,
+      "share_count": 583,
+      "duration_ms": 23500,
+      "create_time_iso": "2026-12-19T13:01:36+00:00",
+      "known_entities": [
+        "赵露思",
+        "black veil bride",
+        "赵露思演唱会"
+      ],
+      "verified_entities": [
+        "赵露思",
+        "black veil bride",
+        "赵露思演唱会"
+      ],
+      "primary_celebrities": [
+        "赵露思"
+      ],
+      "quality_score": 215.30800000000002,
+      "output_date": "2026-12-20",
+      "selected_at": "2026-12-19T23:30:52.114978+00:00"
+    },
     {
       "aweme_id": "7720637886936250011",
       "content_id": "7720637886936250011",
