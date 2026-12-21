@@ -1,7 +1,166 @@
 {
-  "updated_at": "2026-12-19T23:30:52.114978+00:00",
-  "count": 833,
+  "updated_at": "2026-12-21T00:08:08.151066+00:00",
+  "count": 838,
   "items": [
+    {
+      "aweme_id": "7721290878739877155",
+      "content_id": "7721290878739877155",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7721290878739877155/?region=US&mid=7721290869832223539&u_code=0&did=MS4wLjABAAAAdV9iDQAp-1RH8vrJqKC-7d0GusKx-_JzQ5EEo_k7HpbOOb1-1e8PZlgGXbLZGFFk&iid=MS4wLjABAAAAPKYnrrKv3g4u857pwL5twIf6rIelZmyfFZQpHt3ZDVaxo9TIWgkApJUQnpzOYOjN&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=JWKoT3BQvBAkEf0iXICXkkTLFYYU0c2ijWFpP9L44YA-&share_version=320900&ts=1797811271&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "星光大赏红毯，熟悉的CP同框走红毯，看的忍不住嘴角上扬",
+      "author": "娱乐最前沿",
+      "like_count": 43451,
+      "comment_count": 2214,
+      "share_count": 7792,
+      "duration_ms": 45312,
+      "create_time_iso": "2026-12-20T07:52:17+00:00",
+      "known_entities": [
+        "星光大赏"
+      ],
+      "verified_entities": [
+        "星光大赏"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 281.936,
+      "output_date": "2026-12-21",
+      "selected_at": "2026-12-21T00:08:08.151066+00:00"
+    },
+    {
+      "aweme_id": "7721257036617687409",
+      "content_id": "7721257036617687409",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7721257036617687409/?region=US&mid=7721256983814638371&u_code=0&did=MS4wLjABAAAAdV9iDQAp-1RH8vrJqKC-7d0GusKx-_JzQ5EEo_k7HpbOOb1-1e8PZlgGXbLZGFFk&iid=MS4wLjABAAAAPKYnrrKv3g4u857pwL5twIf6rIelZmyfFZQpHt3ZDVaxo9TIWgkApJUQnpzOYOjN&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=e5YFsHmnZnhq47t7WOiXrcAyqNS9STepiwL2SMJy1R0-&share_version=320900&ts=1797811271&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#张凌赫 #刘宇宁 #周柯宇 #丁程鑫 同框走红毯四位状态好好！#星光大赏",
+      "author": "娱乐众生相",
+      "like_count": 47992,
+      "comment_count": 1367,
+      "share_count": 13045,
+      "duration_ms": 11377,
+      "create_time_iso": "2026-12-20T05:40:46+00:00",
+      "known_entities": [
+        "张凌赫",
+        "星光大赏",
+        "刘宇宁",
+        "周柯宇",
+        "丁程鑫"
+      ],
+      "verified_entities": [
+        "张凌赫",
+        "星光大赏",
+        "刘宇宁",
+        "周柯宇",
+        "丁程鑫"
+      ],
+      "primary_celebrities": [
+        "张凌赫",
+        "刘宇宁",
+        "周柯宇",
+        "丁程鑫"
+      ],
+      "quality_score": 280.55400000000003,
+      "output_date": "2026-12-21",
+      "selected_at": "2026-12-21T00:08:08.151066+00:00"
+    },
+    {
+      "aweme_id": "7721268235627490683",
+      "content_id": "7721268235627490683",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7721268235627490683/?region=US&mid=7662233059773237254&u_code=0&did=MS4wLjABAAAAdV9iDQAp-1RH8vrJqKC-7d0GusKx-_JzQ5EEo_k7HpbOOb1-1e8PZlgGXbLZGFFk&iid=MS4wLjABAAAAPKYnrrKv3g4u857pwL5twIf6rIelZmyfFZQpHt3ZDVaxo9TIWgkApJUQnpzOYOjN&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=FuskTYc7bvBN19tmfKgGqA9ssto.DxPX6XsVMFlgcIo-&share_version=320900&ts=1797811271&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "张凌赫田曦薇挽手走红毯好权威 #张凌赫 #田曦薇 #星光大赏 \n#星光大赏AnotherWorld红毯",
+      "author": "Ariel小溪",
+      "like_count": 131740,
+      "comment_count": 776,
+      "share_count": 21103,
+      "duration_ms": 9473,
+      "create_time_iso": "2026-12-20T06:24:15+00:00",
+      "known_entities": [
+        "张凌赫",
+        "田曦薇",
+        "星光大赏",
+        "星光大赏AnotherWorld"
+      ],
+      "verified_entities": [
+        "张凌赫",
+        "田曦薇",
+        "星光大赏",
+        "星光大赏AnotherWorld"
+      ],
+      "primary_celebrities": [
+        "张凌赫",
+        "田曦薇"
+      ],
+      "quality_score": 273.377,
+      "output_date": "2026-12-21",
+      "selected_at": "2026-12-21T00:08:08.151066+00:00"
+    },
+    {
+      "aweme_id": "7721323137954602633",
+      "content_id": "7721323137954602633",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7721323137954602633/?region=US&mid=7720119653028088618&u_code=0&did=MS4wLjABAAAA-cuzhd9WVywALOoluq3khmFHWeNW1dyg8qqTMdZL_U7xHoxeQ9sHUZ3s7jOdVX5g&iid=MS4wLjABAAAAJWM6siZVJ92NsAW_7C0rNq6MYumFQZawQlh1PWovUy8fckzh01MdwU5F5qHELGFE&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=pJeM6.BLUJ.hznWZzVz5wQcF04DAT0mRj.G3lPPDqTc-&share_version=320900&ts=1797811260&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#孙红雷 #沈腾 拥抱！#星光大赏",
+      "author": "腾讯视频",
+      "like_count": 51703,
+      "comment_count": 2017,
+      "share_count": 2506,
+      "duration_ms": 15082,
+      "create_time_iso": "2026-12-20T09:57:17+00:00",
+      "known_entities": [
+        "沈腾",
+        "星光大赏",
+        "孙红雷"
+      ],
+      "verified_entities": [
+        "沈腾",
+        "星光大赏",
+        "孙红雷"
+      ],
+      "primary_celebrities": [
+        "沈腾",
+        "孙红雷"
+      ],
+      "quality_score": 260.866,
+      "output_date": "2026-12-21",
+      "selected_at": "2026-12-21T00:08:08.151066+00:00"
+    },
+    {
+      "aweme_id": "7721332649733754139",
+      "content_id": "7721332649733754139",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7721332649733754139/?region=US&mid=7532875395373205504&u_code=0&did=MS4wLjABAAAA_jxk4JcQMxwu8jIGJSegloHORe5yEzcxETMDEXHnhUkL3oHEnUIHg0IMKN0MsT8r&iid=MS4wLjABAAAApCwf4BbxMLPjEuxdQMQD1ZSkeLalZgj6559FoUc4KJQER4R7EnSTDc6E4Aw23hcJ&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=WxzXH.rxfb7HG8EvshXjHCDToOaFX4XpM6ITfTdSkjo-&share_version=320900&ts=1797811269&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#媒体原创  12月20日，海口。星光大赏内场，孙红雷一路和好友互动，和黄景瑜打招呼，拥抱张嘉译、于和伟，与宋佳、秦海璐寒暄～正寒暄间，沈腾入场，这场同框太难得了！（记者：王易楚、范莹）#直击第一线  #文娱体万象观",
+      "author": "北京时间",
+      "like_count": 21233,
+      "comment_count": 900,
+      "share_count": 1033,
+      "duration_ms": 14867,
+      "create_time_iso": "2026-12-20T10:34:22+00:00",
+      "known_entities": [
+        "沈腾",
+        "星光大赏",
+        "孙红雷",
+        "星光大赏内场",
+        "媒体原创",
+        "直击第一线",
+        "文娱体万象观"
+      ],
+      "verified_entities": [
+        "沈腾",
+        "星光大赏",
+        "孙红雷",
+        "星光大赏内场",
+        "媒体原创",
+        "直击第一线",
+        "文娱体万象观"
+      ],
+      "primary_celebrities": [
+        "沈腾",
+        "孙红雷"
+      ],
+      "quality_score": 260.665,
+      "output_date": "2026-12-21",
+      "selected_at": "2026-12-21T00:08:08.151066+00:00"
+    },
     {
       "aweme_id": "7720912386567491560",
       "content_id": "7720912386567491560",
