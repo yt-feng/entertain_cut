@@ -1,7 +1,144 @@
 {
-  "updated_at": "2026-12-25T03:59:53.004593+00:00",
-  "count": 858,
+  "updated_at": "2026-12-26T01:02:34.812048+00:00",
+  "count": 863,
   "items": [
+    {
+      "aweme_id": "7723214543748402458",
+      "content_id": "7723214543748402458",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723214543748402458/?region=US&mid=7723214737836362505&u_code=0&did=MS4wLjABAAAAm6ehcDK1peh54sDihKoYBn4PMYZBNCSXpvrJiEFWXBsnOzX0SWC8RGmV5jBffzbA&iid=MS4wLjABAAAAFR9c6H4iTwWecdVkmD2U23NYCu887W88z5sgCUZiyi4ynfN4-mDlEwrd6XjH85Mh&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=UUn0xRNRAPnHQ0QERFFE28sdpSTOjCLhNzZVZXO_oPc-&share_version=320900&ts=1798244951&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "【内娱阴阳师】金晨、赵露思、李一桐…谁最会内涵？ #金晨 #王楚然 #现在就出发 #赵露思 #影娱漫谈编辑部",
+      "author": "村口小芳",
+      "like_count": 29778,
+      "comment_count": 1350,
+      "share_count": 16822,
+      "duration_ms": 295382,
+      "create_time_iso": "2026-12-25T12:17:02+00:00",
+      "known_entities": [
+        "赵露思",
+        "王楚然",
+        "现在就出发",
+        "金晨",
+        "影娱漫谈编辑部"
+      ],
+      "verified_entities": [
+        "赵露思",
+        "金晨",
+        "王楚然",
+        "现在就出发",
+        "影娱漫谈编辑部"
+      ],
+      "primary_celebrities": [
+        "赵露思",
+        "金晨",
+        "王楚然"
+      ],
+      "quality_score": 277.156,
+      "output_date": "2026-12-26",
+      "selected_at": "2026-12-26T01:02:34.812048+00:00"
+    },
+    {
+      "aweme_id": "7723107875442839929",
+      "content_id": "7723107875442839929",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723107875442839929/?region=US&mid=7690969172662045475&u_code=0&did=MS4wLjABAAAAUV-UV8043DztFzHdoh4-d2aelklEy3DlFIE0m1VK-vydYOnE1GtEJy56-Fad9DHJ&iid=MS4wLjABAAAALzb7xaMzaD5mZVqisWH5Kqb14KYQygvPc1Aqz0dYGKFEEfOkWp6zC3lczdAKbwhj&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=.bgt8mUNdv33MRxVSFMc5EkS4Y.LIbMq2JTj47f59ro-&share_version=320900&ts=1798244940&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "我封这个镜头为内娱综艺之最🥲#后会友期 #许飞",
+      "author": "˃ʍ˂n",
+      "like_count": 90738,
+      "comment_count": 1997,
+      "share_count": 33874,
+      "duration_ms": 25000,
+      "create_time_iso": "2026-12-25T05:23:02+00:00",
+      "known_entities": [
+        "后会友期",
+        "许飞"
+      ],
+      "verified_entities": [
+        "后会友期",
+        "许飞"
+      ],
+      "primary_celebrities": [
+        "许飞"
+      ],
+      "quality_score": 268.15700000000004,
+      "output_date": "2026-12-26",
+      "selected_at": "2026-12-26T01:02:34.812048+00:00"
+    },
+    {
+      "aweme_id": "7723101970383564898",
+      "content_id": "7723101970383564898",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723101970383564898/?region=US&mid=7723101863465405222&u_code=0&did=MS4wLjABAAAAx2X0mhffN0E_pLVcLhzP-yO9jNSebtxA2xd120BOJ2I1FrxXBq5NcT7gTwDeLWfx&iid=MS4wLjABAAAAYtsQZhIKRmVBq7U-SEvKyRDyLXmWUig2onhsG6GOG6yI1pG_FJsuTePbHEH5z2Uy&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=siAIT972wj.Bqny1DpTKP4A7wViwAwaiGDHuj7QS3zw-&share_version=320900&ts=1798244941&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "何为天姿\n#张元英 #wonyoung #sbs歌谣大战",
+      "author": "𝒃𝒍𝒂𝒄𝒌",
+      "like_count": 81887,
+      "comment_count": 402,
+      "share_count": 16699,
+      "duration_ms": 9634,
+      "create_time_iso": "2026-12-25T05:00:10+00:00",
+      "known_entities": [
+        "张元英",
+        "wonyoung",
+        "sbs歌谣大战"
+      ],
+      "verified_entities": [
+        "张元英",
+        "wonyoung",
+        "sbs歌谣大战"
+      ],
+      "primary_celebrities": [
+        "张元英"
+      ],
+      "quality_score": 247.19400000000002,
+      "output_date": "2026-12-26",
+      "selected_at": "2026-12-26T01:02:34.812048+00:00"
+    },
+    {
+      "aweme_id": "7723121256471845605",
+      "content_id": "7723121256471845605",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723121256471845605/?region=US&mid=7723121239665249065&u_code=0&did=MS4wLjABAAAAUV-UV8043DztFzHdoh4-d2aelklEy3DlFIE0m1VK-vydYOnE1GtEJy56-Fad9DHJ&iid=MS4wLjABAAAALzb7xaMzaD5mZVqisWH5Kqb14KYQygvPc1Aqz0dYGKFEEfOkWp6zC3lczdAKbwhj&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=LdLdAjC8sGBluSUHMw1ZGK4SOdl7AIpAQ5Aimv46GC0-&share_version=320900&ts=1798244940&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "但凡早点看到这综艺，我都不看动画片 #热门综艺 #综艺名场面分享 #综艺娱乐分享",
+      "author": "奶糖დ",
+      "like_count": 11421,
+      "comment_count": 710,
+      "share_count": 41013,
+      "duration_ms": 146843,
+      "create_time_iso": "2026-12-25T06:14:56+00:00",
+      "known_entities": [],
+      "verified_entities": [],
+      "primary_celebrities": [],
+      "quality_score": 221.542,
+      "output_date": "2026-12-26",
+      "selected_at": "2026-12-26T01:02:34.812048+00:00"
+    },
+    {
+      "aweme_id": "7723092348258749736",
+      "content_id": "7723092348258749736",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723092348258749736/?region=US&mid=7723092388117400339&u_code=0&did=MS4wLjABAAAAm6ehcDK1peh54sDihKoYBn4PMYZBNCSXpvrJiEFWXBsnOzX0SWC8RGmV5jBffzbA&iid=MS4wLjABAAAAFR9c6H4iTwWecdVkmD2U23NYCu887W88z5sgCUZiyi4ynfN4-mDlEwrd6XjH85Mh&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=qFZ_JjDxYB_RZLnFi3UpqceNWpHceqEkfZh69KypP6k-&share_version=320900&ts=1798244951&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "回看金晨的历任“绯闻男友”，爱过董又霖，错过胡夏韩东君，唯一承认过的恋情名字成禁区 #金晨  #董又霖  #胡夏  #韩东君  #抖音精选影娱年终大赏",
+      "author": "米克探娱",
+      "like_count": 2293,
+      "comment_count": 188,
+      "share_count": 473,
+      "duration_ms": 64738,
+      "create_time_iso": "2026-12-25T04:22:51+00:00",
+      "known_entities": [
+        "金晨",
+        "抖音精选影娱年终大赏"
+      ],
+      "verified_entities": [
+        "金晨",
+        "抖音精选影娱年终大赏"
+      ],
+      "primary_celebrities": [
+        "金晨"
+      ],
+      "quality_score": 197.754,
+      "output_date": "2026-12-26",
+      "selected_at": "2026-12-26T01:02:34.812048+00:00"
+    },
     {
       "aweme_id": "7722798803555835123",
       "content_id": "7722798803555835123",
