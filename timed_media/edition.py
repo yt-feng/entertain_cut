@@ -80,7 +80,7 @@ def reconcile(store, cfg, day, *, audit=False):
     ):
         raise StorageError("Untracked file or overfull edition")
     status["items"] = keep
-    if changed:
+    if changed and not audit:
         _save(store, cfg, status)
     return status
 
@@ -131,13 +131,26 @@ def produce(store, cfg, day, feed_key, caption_key):
     deadline = time.monotonic() + cfg["limit_seconds"]
     attempted = 0
     errors = Counter()
+    saved_at = 0
+    def progress(stage, **numbers):
+        nonlocal saved_at
+        now = time.monotonic()
+        snapshot = status.setdefault("progress", {})
+        snapshot.update(stage=stage, processed=attempted, errors=dict(errors), **numbers)
+        if now - saved_at >= 25:
+            saved_at = now
+            snapshot["timestamp"] = int(time.time())
+            _save(store, cfg, status)
+
     for _ in range(cfg["rounds"]):
         if attempted >= cfg["budget"] or time.monotonic() >= deadline:
             break
         attempt = status["round"]
         status["round"] += 1
-        _save(store, cfg, status)
-        for row in source.discover(cfg["source"], feed_key, attempt, used, handles):
+        status["progress"] = {}
+        saved_at = 0
+        progress("search")
+        for row in source.discover(cfg["source"], feed_key, attempt, used, handles, progress=progress):
             if attempted >= cfg["budget"] or time.monotonic() >= deadline:
                 break
             handle = row["handle"].casefold()
@@ -147,11 +160,15 @@ def produce(store, cfg, day, feed_key, caption_key):
             attempted += 1
             with TemporaryDirectory() as root:
                 try:
-                    result = build.compile_item(Path(root), row, cfg, caption_key, known)
+                    result = build.compile_item(Path(root), row, cfg, caption_key, known, progress=progress)
+                except StorageError:
+                    raise
                 except Exception as exc:
                     if str(exc) in {"caption_auth", "caption_model"}:
                         raise
-                    code = str(exc) if str(exc) in {"caption_invalid", "caption_service", "caption_input"} else type(exc).__name__
+                    code = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
+                    if not re.fullmatch("[a-zA-Z_]{1,32}", code):
+                        code = "worker_error"
                     errors[code] += 1
                     if code == "caption_service" and errors[code] >= 3:
                         raise
@@ -162,6 +179,9 @@ def produce(store, cfg, day, feed_key, caption_key):
                 item, output = result
                 if any(v["title"] == item["title"] for v in status["items"]):
                     continue
+                status["progress"].update(stage="upload", timestamp=int(time.time()))
+                if len(status["items"]) + 1 == cfg["target"]:
+                    status.pop("progress", None)
                 _publish(store, cfg, status, item, output)
                 handles.add(handle)
                 known.add(item["original"])
@@ -205,7 +225,7 @@ if __name__ == "__main__":
         code = type(exc).__name__
         if isinstance(exc, (Incomplete, StorageError)):
             code = re.sub("[^A-Za-z0-9 _]", "", str(exc))[:70]
-        elif str(exc) in {"caption_auth", "caption_model", "caption_service"}:
+        elif str(exc) in {"feed_auth", "caption_auth", "caption_model", "caption_service"}:
             code = str(exc)
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             print("reason=" + code, file=f)

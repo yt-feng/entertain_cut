@@ -44,6 +44,8 @@ def _request(client, endpoint, **params):
                     return body
             else:
                 status = response.status_code
+            if status in (401, 402):
+                raise RuntimeError("feed_auth")
             if status not in (408, 429) and status < 500:
                 return {}
         except (httpx.HTTPError, ValueError):
@@ -144,7 +146,7 @@ def _score(row, cfg):
     return fresh * original * math.sqrt(interaction) * min(15, row["ratio"]) ** .35 * reach ** .15
 
 
-def discover(cfg, key, attempt, excluded_ids, excluded_handles):
+def discover(cfg, key, attempt, excluded_ids, excluded_handles, *, progress=None):
     """Yield ranked, region-checked candidates. Attempts start at zero."""
     if not key:
         raise ValueError("Missing feed credential")
@@ -157,8 +159,9 @@ def discover(cfg, key, attempt, excluded_ids, excluded_handles):
     seen = set(map(str, excluded_ids))
     skipped = {name.casefold() for name in excluded_handles}
     candidates = []
+    seen_rows = 0
     headers = {"Authorization": "Bearer " + key}
-    with httpx.Client(timeout=30, headers=headers, follow_redirects=False) as client:
+    with httpx.Client(timeout=15, headers=headers, follow_redirects=False) as client:
         def query(pair):
             index, keyword = pair
             body = _request(client, cfg["search_url"], keyword=keyword, offset=0,
@@ -169,6 +172,9 @@ def discover(cfg, key, attempt, excluded_ids, excluded_handles):
 
         with ThreadPoolExecutor(max_workers=2) as pool:
             for rows in pool.map(query, enumerate(terms)):
+                seen_rows += len(rows)
+                if progress:
+                    progress("search", scanned=seen_rows)
                 for row in rows:
                     if row["id"] in seen or row["handle"].casefold() in skipped:
                         continue
@@ -176,11 +182,15 @@ def discover(cfg, key, attempt, excluded_ids, excluded_handles):
                         candidates.append(row)
                         seen.add(row["id"])
 
+        if progress:
+            progress("profiles", scanned=seen_rows, candidates=len(candidates))
         profiles, eligible = {}, []
         for row in sorted(candidates, key=lambda r: r["likes"], reverse=True):
             if not row["fans"]:
                 name = row["handle"].casefold()
                 if name not in profiles and len(profiles) < cfg["max_profiles"]:
+                    if progress:
+                        progress("profiles", checked=len(profiles))
                     profiles[name] = _fans(client, cfg, row)
                 row["fans"] = profiles.get(name, 0)
             if not 0 < row["fans"] <= cfg["max_fans"]:
@@ -200,6 +210,8 @@ def discover(cfg, key, attempt, excluded_ids, excluded_handles):
                 continue
             skipped.add(name)
             checks += 1
+            if progress:
+                progress("verification", eligible=len(eligible), checked=checks)
             country = _verified(client, cfg, row)
             if country:
                 yield dict(row, country=country)
