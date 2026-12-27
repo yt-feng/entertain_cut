@@ -118,6 +118,65 @@ class EditionTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.verify(data, dict(data, **changes))
 
+    def test_recover_interrupted_replacement(self):
+        self.add(1)
+        row = self.status["items"][0]
+        new = b"new contents"
+        row["pending_revision"] = dict(size=len(new), tracks={}, revision="r",
+                                       sha256=hashlib.sha256(new).hexdigest())
+        for content in (b"abc", new, b"xyz", None):
+            with self.subTest(content=content):
+                edition._save(self.store, self.cfg, self.status)
+                key = self.day, row["name"]
+                if content is None:
+                    del self.store.files[key]
+                else:
+                    self.store.files[key] = content
+                if content not in (b"abc", new):
+                    with self.assertRaises(StorageError):
+                        edition.reconcile(self.store, self.cfg, self.day)
+                    continue
+                edition.reconcile(self.store, self.cfg, self.day)
+                saved = edition._read(self.store, self.cfg, self.day)["items"][0]
+                self.assertNotIn("pending_revision", saved)
+                self.assertEqual(saved["sha256"], hashlib.sha256(content).hexdigest())
+                self.assertEqual(saved.get("revision") == "r", content == new)
+
+    def test_revision_scope_and_replay(self):
+        self.add(1)
+        self.add(2)
+        self.cfg["style"] = dict(credit="Ref @{handle}", compact=True)
+        tracks = dict(width=1080, height=1920, duration=10, frames=300, audio="sound", start=0.)
+        inputs = {}
+        for row in self.status["items"]:
+            row["tracks"] = tracks
+            inputs[row["id"]] = dict(portrait=True, sha256=row["sha256"], handle=row["handle"])
+        edition._save(self.store, self.cfg, self.status)
+        plan = dict(day=self.day, inputs=inputs)
+        args = self.store, self.cfg, self.day
+        before = self.store.files.copy()
+        with self.assertRaises(ValueError):
+            edition.revise_edition(*args, dict(plan, day="2020-01-01"))
+        with self.assertRaises(edition.Incomplete):
+            edition.revise_edition(*args, dict(plan, inputs={}))
+        def replace(source, output, field, **style):
+            output.write_bytes(style["credit"].encode())
+        with patch("timed_media.revise.replace_credits", side_effect=replace) as render_call, \
+             patch("timed_media.build.probe", return_value=tracks) as probe:
+            with patch.dict(inputs["2"], {"sha256": "stale"}), self.assertRaises(StorageError):
+                edition.revise_edition(*args, plan)
+            probe.side_effect = [tracks, dict(tracks, audio="wrong")]
+            with self.assertRaises(ValueError):
+                edition.revise_edition(*args, plan)
+            self.assertEqual(self.store.files, before)
+            probe.side_effect = None
+            edition.revise_edition(*args, plan)
+            render_call.reset_mock()
+            edition.revise_edition(*args, plan)
+            render_call.assert_not_called()
+        for row in edition.reconcile(*args, audit=True)["items"]:
+            self.assertEqual(self.store.read(self.day, row["name"]), ("Ref @" + row["handle"]).encode())
+
     @unittest.skipUnless(os.getenv("CHECK_RENDER") == "1", "Hosted render test")
     def test_compile(self):
         with TemporaryDirectory() as d:
@@ -127,5 +186,5 @@ class EditionTest(unittest.TestCase):
                             str(src)], check=True)
             render.render_original(src, dst, title="Sample", deck=[], highlights=["Sample"], credit="Source",
                                    cues=[dict(start=0, end=.85, text="Hello", keyword="Hello")],
-                                   notice="", disclosure="", footer="Preview")
+                                   notice="Example", disclosure="One\nTwo", footer="Preview", compact=True)
             build.verify(build.probe(src), build.probe(dst))

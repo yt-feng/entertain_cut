@@ -45,6 +45,18 @@ def _confirm(store, day, row):
     data = store.read(day, row["name"])
     if not data or hashlib.sha256(data).hexdigest() != row["sha256"]:
         raise StorageError("Readback mismatch")
+    return data
+
+
+def _resolve_revision(store, day, row):
+    """A lost response may leave either the prior or updated file on the server."""
+    pending = row.pop("pending_revision")
+    data = store.read(day, row["name"])
+    digest = hashlib.sha256(data or b"").hexdigest()
+    if data and digest == pending["sha256"]:
+        row.update({k: pending[k] for k in ("size", "sha256", "tracks", "revision")})
+    elif not data or digest != row["sha256"]:
+        raise StorageError("Unrecognized revision")
 
 
 def reconcile(store, cfg, day, *, audit=False):
@@ -57,6 +69,9 @@ def reconcile(store, cfg, day, *, audit=False):
     for item in status["items"]:
         name = item["name"]
         handle = item["handle"].casefold()
+        if "pending_revision" in item:
+            _resolve_revision(store, day, item)
+            changed = True
         if name not in files:
             changed = True
             continue
@@ -116,6 +131,48 @@ def _publish(store, cfg, status, item, path):
     _confirm(store, status["day"], item)
     item["verified"] = True
     _save(store, cfg, status)
+
+
+def revise_edition(store, cfg, day, plan):
+    """Update only explicitly selected, verified files. Never select new media."""
+    from . import build, revise
+
+    if plan.get("day") != day or not cfg["style"].get("compact"):
+        raise ValueError("Invalid revision request")
+    status = reconcile(store, cfg, day)
+    inputs = plan["inputs"]
+    if len(status["items"]) != cfg["target"] or set(inputs) != {r["id"] for r in status["items"]}:
+        raise Incomplete("Revision input mismatch")
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        updates = []
+        for index, row in enumerate(status["items"]):
+            spec = inputs[row["id"]]
+            style = build.credit_style(cfg, row)
+            revision = hashlib.sha256(json.dumps([spec, style], sort_keys=True).encode()).hexdigest()
+            if row.get("revision") == revision:
+                _confirm(store, day, row)
+                continue
+            if (row["sha256"] != spec["sha256"] or not isinstance(spec["portrait"], bool)
+                    or row["handle"] != spec["handle"]):
+                raise StorageError("Unexpected revision input")
+            src, dst = root / "source.mp4", root / f"{index}.mp4"
+            src.write_bytes(_confirm(store, day, row))
+            revise.replace_credits(src, dst, root / "field.mp4", portrait=spec["portrait"], **style)
+            tracks = build.probe(dst)
+            build.verify(row["tracks"], tracks)
+            updates.append((row, dst, dict(tracks=tracks, size=dst.stat().st_size,
+                                           sha256=build.checksum(dst), revision=revision)))
+
+        # Finish rendering and validating the whole set before the first replacement.
+        for row, path, replacement in updates:
+            _confirm(store, day, row)
+            row["pending_revision"] = replacement
+            _save(store, cfg, status)
+            store.put(day, row["name"], path, overwrite=True)
+            _confirm(store, day, dict(row, **replacement))
+            row.update(row.pop("pending_revision"))
+            _save(store, cfg, status)
 
 
 def produce(store, cfg, day, feed_key, caption_key):
@@ -207,13 +264,15 @@ def run(operation):
             if not feed_key or not caption_key:
                 raise ValueError("Missing provider credentials")
             produce(store, cfg, day, feed_key, caption_key)
+        elif operation == "revise":
+            revise_edition(store, cfg, day, json.loads(os.environ.pop("REVISION_PLAN")))
         status = reconcile(store, cfg, day, audit=operation == "audit")
         complete = len(status["items"]) == cfg["target"]
         if operation == "check":
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 print("required=" + str(not complete).lower(), file=f)
                 print("partition=" + day, file=f)
-        elif operation not in {"publish", "audit", "verify"} or not complete:
+        elif operation not in {"publish", "audit", "verify", "revise"} or not complete:
             raise Incomplete("Incomplete edition")
 
 
