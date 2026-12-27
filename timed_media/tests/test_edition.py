@@ -88,6 +88,29 @@ class EditionTest(unittest.TestCase):
             with self.assertRaises(edition.Incomplete):
                 edition.produce(self.store, self.cfg, self.day, "key", "key")
 
+    def test_isolated_empty_transfer(self):
+        with TemporaryDirectory() as root:
+            cfg = dict(source={}, caption={}, style={})
+            item = build.compile_item(Path(root), {"media": []}, cfg, "unused", set(), progress=lambda v: None)
+            self.assertIsNone(item)
+
+    def test_next_item_after_timeout(self):
+        rows = [self.item(i) for i in range(1, 4)]
+        results = [TimeoutError("transfer"), (self.item(2), b"abc"), (self.item(3), b"abc")]
+        with patch("timed_media.source.discover", return_value=iter(rows)), \
+             patch("timed_media.build.compile_item", side_effect=results):
+            edition.produce(self.store, self.cfg, self.day, "key", "key")
+        state = edition.reconcile(self.store, self.cfg, self.day, audit=True)
+        self.assertEqual([x["id"] for x in state["items"]], ["2", "3"])
+        self.assertNotIn("progress", state)
+
+    def test_readonly_audit(self):
+        self.add(1)
+        del self.store.files[self.day, "Sample_01_Title 1.mp4"]
+        before = self.store.files.copy()
+        edition.reconcile(self.store, self.cfg, self.day, audit=True)
+        self.assertEqual(before, self.store.files)
+
     def test_track_checks(self):
         data = dict(width=1080, height=1920, duration=21, frames=500, audio="sample", start=0.)
         build.verify(data, data)
