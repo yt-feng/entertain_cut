@@ -21,11 +21,11 @@ CYAN, YELLOW, MUTED = (153, 230, 222), (255, 213, 74), (177, 195, 206)
 FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
 
 
-def mask_text(value: str) -> str:
+def mask_text(value: str, *, preserve_spacing: bool = False) -> str:
     """Mask only the displayed text. Leave narration and input metadata untouched."""
     extra = os.getenv("MEDIA_MASK_TERMS", "")
     words = {*re.split(r"[,，、\s]+", extra)}
-    text = " ".join(value.split())
+    text = value.strip() if preserve_spacing else " ".join(value.split())
     for word in sorted(filter(None, words), key=len, reverse=True):
         text = text.replace(word, "**")
     return text
@@ -57,6 +57,48 @@ def _fit(lines: list[str], size: int, width: int, *, bold: bool = True):
     raise ValueError("Copy exceeds the available line width even at 20 px")
 
 
+@lru_cache(maxsize=20)
+def _credit_font(size: int) -> ImageFont.FreeTypeFont:
+    for path, index in (
+        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 2),
+        ("/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc", 2),
+        ("/System/Library/Fonts/Supplemental/Songti.ttc", 6),
+    ):
+        if Path(path).is_file():
+            return ImageFont.truetype(path, size, index=index)
+    return _font(size, bold=False)
+
+
+def credit_strip(credit: str, notice: str, disclosure: str, *, portrait: bool = True) -> Image.Image:
+    """Typeset the source and fine print below the footer in a transparent strip."""
+    scale, margin = 4, 55
+    height = H - (1754 if portrait else 1666)
+    width = (W - 2 * margin) * scale
+    lines = [mask_text(line, preserve_spacing=True) for block in (credit, notice, disclosure)
+             for line in block.splitlines() if line.strip()]
+    if not credit.strip() or len(lines) > 4:
+        raise ValueError("Expected a source and up to four lines of fine print")
+
+    strip = Image.new("RGBA", (W * scale, height * scale))
+    draw = ImageDraw.Draw(strip)
+    for i, line in enumerate(lines):
+        # Fit each line independently so long source names do not change the other rows.
+        for size in range(14 * scale, 10 * scale - 1, -1):
+            font = _credit_font(size)
+            advances = [font.getlength(c) for c in line]
+            remaining = width - sum(advances)
+            if remaining >= 0:
+                break
+        else:
+            raise ValueError("Fine print exceeds the available line width")
+        gap = min(0.65 * scale, remaining / max(1, len(line) - 1))
+        x, y = margin * scale, (21 + 18 * i) * scale
+        for char, advance in zip(line, advances):
+            draw.text((round(x), y), char, font=font, anchor="ls", fill=(166, 174, 187, 255))
+            x += advance + gap
+    return strip.resize((W, height), Image.Resampling.LANCZOS)
+
+
 def _rich_line(draw, x, y, text, font, keywords, normal, accent, *, subtitle=False):
     # Keep Latin names together and center asterisks optically, as in the reference.
     hits = {word for word in keywords if word and word in text}
@@ -75,11 +117,10 @@ def _rich_line(draw, x, y, text, font, keywords, normal, accent, *, subtitle=Fal
 
 
 def _layout(title: str, deck: list[str], highlights: list[str], credit: str, *,
-            portrait: bool, footer: str, notice: str, disclosure: str) -> Image.Image:
+            portrait: bool, footer: str, notice: str, disclosure: str, compact: bool = False) -> Image.Image:
     title = mask_text(title)
     deck = [mask_text(line) for line in deck]
-    credit = mask_text(credit)
-    if not title or not credit or (not portrait and (len(deck) != 3 or not all(deck))):
+    if not title or not credit.strip() or (not portrait and (len(deck) != 3 or not all(deck))):
         raise ValueError("Expected a title, three deck lines and a source credit")
     keys = [mask_text(term) for term in highlights]
     image = Image.new("RGBA", (W, H))
@@ -110,8 +151,13 @@ def _layout(title: str, deck: list[str], highlights: list[str], credit: str, *,
     d.line((56, divider, 1024, divider), fill=(145, 187, 195, 125), width=2)
     d.line((56, divider, 138, divider), fill=(139, 223, 210), width=4)
     d.text((W / 2, baselines[0]), footer, font=_fit([footer], sizes[0], 970), anchor="ms", fill=WHITE)
+    if compact:
+        strip = credit_strip(credit, notice, disclosure, portrait=portrait)
+        # The reserved band is empty. Preserve its RGBA samples exactly.
+        image.paste(strip, (0, H - strip.height))
+        return image
     for text, baseline, size, color in zip(
-        (credit, notice, disclosure), baselines[1:], sizes[1:], ((215, 226, 234), MUTED, MUTED)
+        (mask_text(credit), notice, disclosure), baselines[1:], sizes[1:], ((215, 226, 234), MUTED, MUTED)
     ):
         if text:
             d.text((55, baseline), text, font=_fit([text], size, 971, bold=False), anchor="ls", fill=color)
@@ -300,7 +346,7 @@ def _is_portrait(video: dict) -> bool:
 
 def render_original(source: Path, output: Path, *, title: str, deck: list[str],
                     highlights: list[str], credit: str, cues: list[dict],
-                    notice: str, disclosure: str, footer: str) -> None:
+                    notice: str, disclosure: str, footer: str, compact: bool = False) -> None:
     """Add a frame and translated subtitles on the original video and audio timeline."""
     probe = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(source),
@@ -325,7 +371,7 @@ def render_original(source: Path, output: Path, *, title: str, deck: list[str],
         work = Path(tmp)
         static, field, result = work / "static.png", work / "field.mp4", work / "result.mp4"
         _layout(title, deck, highlights, credit, portrait=portrait, notice=notice,
-                disclosure=disclosure, footer=footer).save(static)
+                disclosure=disclosure, footer=footer, compact=compact).save(static)
         # Use millisecond timestamps independently of the frame rate. Do not extend
         # captions into silence, including short pauses between adjacent utterances.
         subtitles = _captions(work, cues, max(1, math.ceil(duration * 1000)), rate=1000, bridge=False)

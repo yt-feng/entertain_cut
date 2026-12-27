@@ -49,6 +49,12 @@ def verify(original, compiled):
         raise ValueError("Track mismatch")
 
 
+def credit_style(cfg, row):
+    style = dict(cfg["style"])
+    style["credit"] = style["credit"].format(handle=row["handle"].lstrip("@"))
+    return style
+
+
 def _compile(root: Path, row, cfg, api_key, known):
     raw = root / "input.mp4"
     output = root / "output.mp4"
@@ -67,10 +73,8 @@ def _compile(root: Path, row, cfg, api_key, known):
     layout = caption.prepare(raw, row, cfg["caption"], api_key, progress=step.write_text)
     if not layout or not layout["cues"]:
         return None
-    style = dict(cfg["style"])
-    style["credit"] = style["credit"].format(handle=row["handle"])
     step.write_text("render")
-    render.render_original(raw, output, **layout, **style)
+    render.render_original(raw, output, **layout, **credit_style(cfg, row))
     compiled = probe(output)
     verify(original, compiled)
     item = {k: row[k] for k in (

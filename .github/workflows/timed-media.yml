@@ -11,6 +11,10 @@ on:
         description: Verify published files without building
         type: boolean
         default: false
+      revise:
+        description: Apply an approved credit update to existing files
+        type: boolean
+        default: false
   schedule:
     - cron: '17,47 23 * * *'
     - cron: '17 0 * * *'
@@ -61,13 +65,13 @@ jobs:
           if [ "$AUDIT" = true ]; then operation=audit; fi
           python -m timed_media.edition "$operation" >"$RUNNER_TEMP/check.log" 2>&1
       - name: Prepare media tools
-        if: github.event_name == 'pull_request' || steps.check.outputs.required == 'true'
+        if: github.event_name == 'pull_request' || steps.check.outputs.required == 'true' || (inputs.revise && !inputs.audit)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk tesseract-ocr tesseract-ocr-eng espeak-ng
           python -m pip install -q 'numpy>=1.26,<3' 'Pillow>=10,<13' 'faster-whisper>=1.1,<2'
       - name: Run component and track integrity tests
-        if: github.event_name == 'pull_request' || steps.check.outputs.required == 'true'
+        if: github.event_name == 'pull_request' || steps.check.outputs.required == 'true' || (inputs.revise && !inputs.audit)
         env:
           CHECK_RENDER: '1'
           CHECK_SPEECH: '1'
@@ -75,7 +79,7 @@ jobs:
         run: python -m unittest discover -s timed_media/tests
       - name: Build and publish captioned videos
         id: build
-        if: github.event_name != 'pull_request' && steps.check.outputs.required == 'true'
+        if: github.event_name != 'pull_request' && !inputs.revise && steps.check.outputs.required == 'true'
         env:
           MEDIA_PROFILE: ${{ secrets.TIMED_MEDIA_PROFILE }}
           FEED_KEY: ${{ secrets.TIKHUB_API_KEY }}
@@ -86,9 +90,21 @@ jobs:
         run: |
           umask 077
           python -m timed_media.edition publish >"$RUNNER_TEMP/build.log" 2>&1
+      - name: Update existing credits
+        id: revise
+        if: github.event_name == 'workflow_dispatch' && inputs.revise && !inputs.audit
+        env:
+          MEDIA_PROFILE: ${{ secrets.TIMED_MEDIA_PROFILE }}
+          REVISION_PLAN: ${{ secrets.TIMED_MEDIA_REVISION }}
+          STORE_USER: ${{ secrets.JIANGUOYUN_WEBDAV_USER }}
+          STORE_PASSWORD: ${{ secrets.JIANGUOYUN_WEBDAV_PASSWORD }}
+          PARTITION: ${{ steps.check.outputs.partition }}
+        run: |
+          umask 077
+          python -m timed_media.edition revise >"$RUNNER_TEMP/revise.log" 2>&1
       - name: Verify remote inventory
         id: verify
-        if: steps.build.outcome == 'success'
+        if: steps.build.outcome == 'success' || steps.revise.outcome == 'success'
         env:
           MEDIA_PROFILE: ${{ secrets.TIMED_MEDIA_PROFILE }}
           STORE_USER: ${{ secrets.JIANGUOYUN_WEBDAV_USER }}
@@ -100,5 +116,5 @@ jobs:
       - name: Report failure class
         if: failure()
         env:
-          REASON: ${{ steps.check.outputs.reason || steps.build.outputs.reason || steps.verify.outputs.reason }}
+          REASON: ${{ steps.check.outputs.reason || steps.build.outputs.reason || steps.revise.outputs.reason || steps.verify.outputs.reason }}
         run: echo "Build check failed. ${REASON:-See failed step.}"
