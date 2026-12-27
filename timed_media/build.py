@@ -64,7 +64,7 @@ def _compile(root: Path, row, cfg, api_key, known):
     if original["frames"] <= 0 or min(original["width"], original["height"]) < 320:
         return None
     step.write_text("captions")
-    layout = caption.prepare(raw, row, cfg["caption"], api_key)
+    layout = caption.prepare(raw, row, cfg["caption"], api_key, progress=step.write_text)
     if not layout or not layout["cues"]:
         return None
     style = dict(cfg["style"])
@@ -87,7 +87,8 @@ def compile_item(root, row, cfg, api_key, known, *, progress):
     req = dict(root=str(root), row=row, cfg={k: cfg[k] for k in ("source", "caption", "style")},
                api_key=api_key, known=list(known))
     started = time.monotonic()
-    limits = {"transfer": 80, "captions": 200, "render": 360}
+    limits = {"transfer": 80, "captions": 30, "model": 95, "speech": 90,
+              "screen": 75, "translation": 120, "render": 360}
     stage = "transfer"
     with subprocess.Popen([sys.executable, "-m", "timed_media.build"],
                           stdin=subprocess.PIPE, start_new_session=True,
@@ -103,7 +104,7 @@ def compile_item(root, row, cfg, api_key, known, *, progress):
                     stage = value
                 progress(stage)
                 if time.monotonic() - started > limits[stage]:
-                    raise TimeoutError(stage)
+                    raise RuntimeError("timeout_" + stage)
                 try:
                     child.wait(timeout=3)
                 except subprocess.TimeoutExpired:

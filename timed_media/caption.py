@@ -4,6 +4,7 @@ from __future__ import annotations
 from functools import lru_cache
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,12 +18,12 @@ def _model(names):
     from faster_whisper import WhisperModel
 
     for name in names:
-        for trial in range(2):
+        for offline in (True, False):
             try:
-                return WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=3)
+                return WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=3,
+                                    local_files_only=offline)
             except Exception:
-                if not trial:
-                    time.sleep(2)
+                continue
     raise RuntimeError("caption_model")
 
 
@@ -58,11 +59,24 @@ def _group(words, duration):
     return result
 
 
-def _speech(path, cfg, duration):
+def _speech(path, cfg, duration, progress):
+    progress("model")
     model = _model(tuple(cfg["asr"]))
+    progress("speech")
+    with tempfile.TemporaryDirectory() as tmp:
+        audio = Path(tmp) / "track.wav"
+        subprocess.run([
+            "ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file",
+            "-i", str(path), "-map", "0:a:0", "-vn", "-ar", "16000", "-ac", "1",
+            "-c:a", "pcm_s16le", str(audio)
+        ], check=True, timeout=30)
+        return _decode_words(model, audio, cfg, duration)
+
+
+def _decode_words(model, path, cfg, duration):
     segments, _ = model.transcribe(
-        str(path), language=cfg["language"], word_timestamps=True, beam_size=3,
-        vad_filter=True, vad_parameters={"min_silence_duration_ms": 480},
+        str(path), language=cfg["language"], word_timestamps=True, beam_size=2,
+        vad_filter=False, temperature=0.,
         condition_on_previous_text=False,
     )
     words, confidence = [], []
@@ -94,7 +108,8 @@ def _screen(path, cfg, duration):
         for i, image in enumerate(sorted(Path(work).glob("*.png"))):
             raw = subprocess.check_output([
                 "tesseract", str(image), "stdout", "-l", cfg["ocr"], "--psm", "11",
-            ], timeout=12, stderr=subprocess.DEVNULL).decode(errors="replace")
+            ], timeout=10, stderr=subprocess.DEVNULL,
+               env={**os.environ, "OMP_THREAD_LIMIT": "1"}).decode(errors="replace")
             text = " ".join(raw.split())[:420]
             frames.append((round(interval * i, 3), min(duration, round(interval * (i + 1), 3)), text))
         if sum(len(text) >= 6 for _, _, text in frames) < 2:
@@ -186,11 +201,13 @@ def _translate(row, cfg, key, mode, windows):
                    response_format={"type": "json_object"}, messages=_messages(cfg, row, mode, windows))
     headers = {"Authorization": "Bearer " + key}
     error = "caption_service"
+    payload["max_tokens"] = min(payload.get("max_tokens", 4096), 700 + len(windows) * 60, 4096)
     for attempt in range(3):
         if attempt:
             time.sleep(2 ** attempt)
         try:
-            response = httpx.post(cfg["url"], json=payload, headers=headers, timeout=95)
+            response = httpx.post(cfg["url"], json=payload, headers=headers,
+                                  timeout=httpx.Timeout(33, connect=8))
             if response.status_code in (401, 402, 403):
                 raise RuntimeError("caption_auth")
             if response.status_code >= 400:
@@ -209,15 +226,16 @@ def _translate(row, cfg, key, mode, windows):
     raise RuntimeError(error)
 
 
-def prepare(path: Path, row: dict, cfg: dict, key: str):
+def prepare(path: Path, row: dict, cfg: dict, key: str, *, progress=lambda stage: None):
     """Return a layout and timed cues, or None for unsuitable or unsupported material."""
     duration = float(row["duration"])
     if not math.isfinite(duration) or duration <= 0:
         return None
     try:
-        windows = _speech(path, cfg, duration)
+        windows = _speech(path, cfg, duration, progress)
         mode = "speech" if windows else "screen"
         if mode == "screen":
+            progress("screen")
             windows = _screen(path, cfg, duration)
     except RuntimeError as exc:
         if str(exc) == "caption_model":
@@ -227,4 +245,5 @@ def prepare(path: Path, row: dict, cfg: dict, key: str):
         raise RuntimeError("caption_input") from None
     if not windows:
         return None
+    progress("translation")
     return _translate(row, cfg, key, mode, windows)

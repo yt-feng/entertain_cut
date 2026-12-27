@@ -29,6 +29,12 @@ jobs:
     if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 70
+    env:
+      OMP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+      HF_HUB_ETAG_TIMEOUT: '6'
+      HF_HUB_DOWNLOAD_TIMEOUT: '25'
+      HF_HUB_DISABLE_PROGRESS_BARS: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -58,12 +64,14 @@ jobs:
         if: github.event_name == 'pull_request' || steps.check.outputs.required == 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk tesseract-ocr tesseract-ocr-eng
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk tesseract-ocr tesseract-ocr-eng espeak-ng
           python -m pip install -q 'numpy>=1.26,<3' 'Pillow>=10,<13' 'faster-whisper>=1.1,<2'
       - name: Run component and track integrity tests
         if: github.event_name == 'pull_request' || steps.check.outputs.required == 'true'
         env:
           CHECK_RENDER: '1'
+          CHECK_SPEECH: '1'
+        timeout-minutes: 6
         run: python -m unittest discover -s timed_media/tests
       - name: Build and publish captioned videos
         id: build
@@ -75,9 +83,6 @@ jobs:
           STORE_USER: ${{ secrets.JIANGUOYUN_WEBDAV_USER }}
           STORE_PASSWORD: ${{ secrets.JIANGUOYUN_WEBDAV_PASSWORD }}
           PARTITION: ${{ steps.check.outputs.partition }}
-          OMP_THREAD_LIMIT: '1'
-          HF_HUB_DISABLE_PROGRESS_BARS: '1'
-          HF_HUB_DISABLE_XET: '1'
         run: |
           umask 077
           python -m timed_media.edition publish >"$RUNNER_TEMP/build.log" 2>&1

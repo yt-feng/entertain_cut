@@ -1,5 +1,8 @@
 """Exercise timing and output validation without remote requests or decoding."""
 import json
+import os
+import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -64,3 +67,31 @@ class CaptionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "^caption_auth$"):
             caption._translate(self.row, self.cfg, "sample", "screen", self.windows)
         self.assertEqual(post.call_count, 1)
+
+    def test_translation_stage(self):
+        stages = []
+        with patch.object(caption, "_speech", return_value=self.windows), \
+             patch.object(caption, "_translate", return_value=None):
+            caption.prepare(Path("sample.mp4"), self.row, self.cfg, "test", progress=stages.append)
+        self.assertEqual(stages, ["translation"])
+
+    def test_speech_parameters(self):
+        from unittest.mock import Mock
+        model = Mock()
+        model.transcribe.return_value = ([], None)
+        self.assertEqual(caption._decode_words(model, Path("audio"), {"language": "en"}, 10), [])
+        opts = model.transcribe.call_args.kwargs
+        self.assertFalse(opts["vad_filter"])
+        self.assertTrue(opts["word_timestamps"])
+        self.assertEqual(opts["beam_size"], 2)
+
+    @unittest.skipUnless(os.getenv("CHECK_SPEECH") == "1", "Hosted recognition test")
+    def test_decode_fixture(self):
+        with TemporaryDirectory() as tmp:
+            audio = Path(tmp) / "speech.wav"
+            subprocess.run(["espeak-ng", "-v", "en-us", "-s", "145", "-w", str(audio),
+                            "The quick brown fox jumps over the lazy dog. The weather is clear today."],
+                           check=True, timeout=10)
+            rows = caption._speech(audio, dict(language="en", asr=["base.en","base"]), 12, lambda v: None)
+            self.assertTrue(rows)
+            self.assertTrue(all(0 <= a < b <= 12 and t for a, b, t in rows))
