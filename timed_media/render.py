@@ -153,7 +153,8 @@ def _layout(title: str, deck: list[str], highlights: list[str], credit: str, *,
     d.text((W / 2, baselines[0]), footer, font=_fit([footer], sizes[0], 970), anchor="ms", fill=WHITE)
     if compact:
         strip = credit_strip(credit, notice, disclosure, portrait=portrait)
-        image.alpha_composite(strip, (0, H - strip.height))
+        # The reserved band is empty. Preserve its RGBA samples exactly.
+        image.paste(strip, (0, H - strip.height))
         return image
     for text, baseline, size, color in zip(
         (mask_text(credit), notice, disclosure), baselines[1:], sizes[1:], ((215, 226, 234), MUTED, MUTED)
