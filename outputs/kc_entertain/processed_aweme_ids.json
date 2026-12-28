@@ -1,7 +1,169 @@
 {
-  "updated_at": "2026-12-27T00:31:04.261697+00:00",
-  "count": 868,
+  "updated_at": "2026-12-28T01:09:24.966383+00:00",
+  "count": 873,
   "items": [
+    {
+      "aweme_id": "7723905914981354786",
+      "content_id": "7723905914981354786",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723905914981354786/?region=US&mid=7723905892462168886&u_code=0&did=MS4wLjABAAAAn3hisCbYiARuNQjYiABAS3vw0ZkFGBgNS0A5ZZQW_4uaSBayaK-tnbhY9bwUM_t6&iid=MS4wLjABAAAATX7FA5bwwTNQz7J7fJj1Cut5b3p8kkIWkQfsNn3Ousjl3lRc2dYNRdJos-28IGMS&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=2RvIO1XLqPBUEL8aLmy8UGgZkYAEs_HcGFaqwZ4ntP0-&share_version=320900&ts=1798416709&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "们现发节目组也是雷霆小怒了一下#现在就出发 #综艺 #整活 #搞笑 #纯粹",
+      "author": "鱼首席说娱",
+      "like_count": 116736,
+      "comment_count": 3005,
+      "share_count": 142885,
+      "duration_ms": 60651,
+      "create_time_iso": "2026-12-27T08:59:56+00:00",
+      "known_entities": [
+        "现在就出发",
+        "搞笑",
+        "整活",
+        "纯粹"
+      ],
+      "verified_entities": [
+        "现在就出发",
+        "搞笑",
+        "整活",
+        "纯粹"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 302.704,
+      "output_date": "2026-12-28",
+      "selected_at": "2026-12-28T01:09:24.966383+00:00"
+    },
+    {
+      "aweme_id": "7723624165982440713",
+      "content_id": "7723624165982440713",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723624165982440713/?region=US&mid=7723624217505631017&u_code=0&did=MS4wLjABAAAAn3hisCbYiARuNQjYiABAS3vw0ZkFGBgNS0A5ZZQW_4uaSBayaK-tnbhY9bwUM_t6&iid=MS4wLjABAAAATX7FA5bwwTNQz7J7fJj1Cut5b3p8kkIWkQfsNn3Ousjl3lRc2dYNRdJos-28IGMS&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=u5kORufxlukfGAaiSenX_m4dicKP3lsVNr6gA0oIQYQ-&share_version=320900&ts=1798416709&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "现发等了四年终于等来了最适配的女嘉宾 #现在就出发 #王楚然 #女嘉宾 #午餐肉 #搞笑",
+      "author": "娱小帧名场",
+      "like_count": 187280,
+      "comment_count": 2011,
+      "share_count": 21511,
+      "duration_ms": 238075,
+      "create_time_iso": "2026-12-27T04:00:41+00:00",
+      "known_entities": [
+        "现在就出发",
+        "王楚然",
+        "女嘉宾",
+        "午餐肉",
+        "搞笑"
+      ],
+      "verified_entities": [
+        "现在就出发",
+        "王楚然",
+        "女嘉宾",
+        "午餐肉",
+        "搞笑"
+      ],
+      "primary_celebrities": [
+        "王楚然"
+      ],
+      "quality_score": 294.731,
+      "output_date": "2026-12-28",
+      "selected_at": "2026-12-28T01:09:24.966383+00:00"
+    },
+    {
+      "aweme_id": "7723815124762496298",
+      "content_id": "7723815124762496298",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723815124762496298/?region=US&mid=7723815169603980086&u_code=0&did=MS4wLjABAAAAn3hisCbYiARuNQjYiABAS3vw0ZkFGBgNS0A5ZZQW_4uaSBayaK-tnbhY9bwUM_t6&iid=MS4wLjABAAAATX7FA5bwwTNQz7J7fJj1Cut5b3p8kkIWkQfsNn3Ousjl3lRc2dYNRdJos-28IGMS&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=pNSy8KattGyXmscTwctPAWynLR7LBHTmqH.392PdXAQ-&share_version=320900&ts=1798416709&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "李宇春辛芷蕾顶级尬聊 #向野的我们 #李宇春 #辛芷蕾 #抖音精选影娱年终大赏  #2026年度影娱热点",
+      "author": "资深瓜农宝娟",
+      "like_count": 141540,
+      "comment_count": 1701,
+      "share_count": 54199,
+      "duration_ms": 243509,
+      "create_time_iso": "2026-12-27T03:07:36+00:00",
+      "known_entities": [
+        "向野的我们",
+        "李宇春",
+        "辛芷蕾",
+        "抖音精选影娱年终大赏",
+        "2026年度影娱热点"
+      ],
+      "verified_entities": [
+        "向野的我们",
+        "李宇春",
+        "辛芷蕾",
+        "抖音精选影娱年终大赏",
+        "2026年度影娱热点"
+      ],
+      "primary_celebrities": [
+        "李宇春",
+        "辛芷蕾"
+      ],
+      "quality_score": 292.744,
+      "output_date": "2026-12-28",
+      "selected_at": "2026-12-28T01:09:24.966383+00:00"
+    },
+    {
+      "aweme_id": "7723821959687641334",
+      "content_id": "7723821959687641334",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723821959687641334/?region=US&mid=7723821935821490971&u_code=0&did=MS4wLjABAAAAhuTd8-kutkdRQHee2krYTugLs9ztfK8z24ZvDInqgAat3QF7wi5LF4pbHwg_bW0R&iid=MS4wLjABAAAA2qhekfrXxdebEhmruiRCqqiyOrWSEb1LYCjOic0ZcPyH4YlzrgH-H-bS9z2WSeo3&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=5FKoIPtfrcG3AC9ai8Ejx0bORFlzDBjSQjrMwgKsyu0-&share_version=320900&ts=1798416717&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "“韩女的嘴从不让人失望”#韩综#韩国综艺#搞笑#名场面#剪映",
+      "author": "ZHIEN.",
+      "like_count": 186600,
+      "comment_count": 1281,
+      "share_count": 144171,
+      "duration_ms": 28050,
+      "create_time_iso": "2026-12-27T03:34:01+00:00",
+      "known_entities": [
+        "搞笑",
+        "韩综",
+        "韩国综艺",
+        "名场面",
+        "剪映"
+      ],
+      "verified_entities": [
+        "韩综",
+        "韩国综艺",
+        "搞笑",
+        "名场面"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 286.979,
+      "output_date": "2026-12-28",
+      "selected_at": "2026-12-28T01:09:24.966383+00:00"
+    },
+    {
+      "aweme_id": "7723913932146068762",
+      "content_id": "7723913932146068762",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7723913932146068762/?region=US&mid=7723914013327149887&u_code=0&did=MS4wLjABAAAAn3hisCbYiARuNQjYiABAS3vw0ZkFGBgNS0A5ZZQW_4uaSBayaK-tnbhY9bwUM_t6&iid=MS4wLjABAAAATX7FA5bwwTNQz7J7fJj1Cut5b3p8kkIWkQfsNn3Ousjl3lRc2dYNRdJos-28IGMS&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=RH5iYFLlh7f_yj63RDjL3a9KATw0iECiMU9rPEyAr5c-&share_version=320900&ts=1798416709&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "这才是合格的综艺女嘉宾，孙千仅用一期就给现发留了一串的爆梗！ #孙千 #沈腾 #王楚然 #金晨 #现在就出发",
+      "author": "白手",
+      "like_count": 74711,
+      "comment_count": 1252,
+      "share_count": 8035,
+      "duration_ms": 214948,
+      "create_time_iso": "2026-12-27T09:31:05+00:00",
+      "known_entities": [
+        "沈腾",
+        "现在就出发",
+        "王楚然",
+        "女嘉宾"
+      ],
+      "verified_entities": [
+        "现在就出发",
+        "孙千",
+        "沈腾",
+        "王楚然",
+        "金晨",
+        "女嘉宾"
+      ],
+      "primary_celebrities": [
+        "孙千",
+        "沈腾",
+        "王楚然",
+        "金晨"
+      ],
+      "quality_score": 284.574,
+      "output_date": "2026-12-28",
+      "selected_at": "2026-12-28T01:09:24.966383+00:00"
+    },
     {
       "aweme_id": "7723557447272598835",
       "content_id": "7723557447272598835",
