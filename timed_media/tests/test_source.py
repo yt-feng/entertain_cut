@@ -85,6 +85,26 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(self.calls[1].params["keyword"], "two")
         self.assertEqual(self.cfg["min_views"], 5000)
 
+    def test_recovery_rotates_groups_and_pages_with_repeated_regions(self):
+        self.cfg["search_regions"] = ["AA", "AA", "BB"]
+        self.posts = []
+        for attempt in range(8):
+            self.candidates(attempt)
+        self.assertEqual(
+            [(url.params["keyword"], url.params["region"], int(url.params["offset"]))
+             for url in self.calls],
+            [("one", "AA", 0), ("two", "AA", 0),
+             ("one", "AA", 10), ("two", "BB", 0),
+             ("one", "BB", 0), ("two", "AA", 10),
+             ("one", "AA", 20), ("two", "AA", 20)])
+
+    def test_equal_group_and_region_counts_reach_every_pair(self):
+        self.cfg["search_regions"] = ["AA", "BB"]
+        self.assertEqual([source._search_window(self.cfg, i) for i in range(5)],
+                         [(["one"], "AA", 0), (["two"], "BB", 0),
+                          (["one"], "BB", 0), (["two"], "AA", 0),
+                          (["one"], "AA", 10)])
+
     def test_transfer_blocks_host_escape_and_truncation(self):
         def respond(req):
             self.assertNotIn("authorization", req.headers)

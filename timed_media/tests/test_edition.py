@@ -88,11 +88,44 @@ class EditionTest(unittest.TestCase):
             with self.assertRaises(edition.Incomplete):
                 edition.produce(self.store, self.cfg, self.day, "key", "key")
 
-    def test_isolated_empty_transfer(self):
+    def test_failed_transfer_is_retryable(self):
         with TemporaryDirectory() as root:
             cfg = dict(source={}, caption={}, style={})
-            item = build.compile_item(Path(root), {"media": []}, cfg, "unused", set(), progress=lambda v: None)
-            self.assertIsNone(item)
+            with self.assertRaisesRegex(RuntimeError, "^transfer_failed$"):
+                build.compile_item(Path(root), {"media": []}, cfg, "unused", set(), progress=lambda v: None)
+
+    def test_rejections_expire_and_transient_errors_do_not_follow_them(self):
+        rows = [self.item(i) for i in range(1, 4)]
+        results = [None, RuntimeError("transfer_failed"), RuntimeError("caption_invalid")]
+        with patch("timed_media.source.discover", return_value=iter(rows)), \
+             patch("timed_media.build.compile_item", side_effect=results), \
+             self.assertRaises(edition.Incomplete):
+            edition.produce(self.store, self.cfg, self.day, "key", "key")
+        state = edition._read(self.store, self.cfg, self.day)
+        self.assertEqual(state["rejected"], ["1"])
+        self.assertEqual(state["progress"]["stopped_by"], "rounds")
+        self.assertEqual(state["progress"]["errors"], {"transfer_failed": 1, "caption_invalid": 1})
+        for day, excluded in [(self.day, {"1"}), ("2025-02-02", {"1"}), ("2025-02-03", set())]:
+            current = edition._read(self.store, self.cfg, day)
+            self.assertEqual(edition._history(self.store, self.cfg, current)[0], excluded)
+
+    def test_shortfall_resumes_without_reprocessing_or_overwriting(self):
+        self.add(1)
+        self.cfg["budget"] = 1
+        rows = [self.item(2), self.item(3)]
+        with patch("timed_media.source.discover", return_value=rows) as search, \
+             patch("timed_media.build.compile_item", side_effect=[None, (self.item(3), b"abc")]) as compile_item:
+            with self.assertRaises(edition.Incomplete):
+                edition.produce(self.store, self.cfg, self.day, "key", "key")
+            state = edition._read(self.store, self.cfg, self.day)
+            self.assertEqual(state["progress"]["stopped_by"], "budget")
+            self.assertEqual(state["progress"]["processed"], 1)
+            edition.produce(self.store, self.cfg, self.day, "key", "key")
+            self.assertEqual([call.args[2] for call in search.call_args_list], [0, 1])
+            self.assertEqual([call.args[1]["id"] for call in compile_item.call_args_list], ["2", "3"])
+        state = edition.reconcile(self.store, self.cfg, self.day, audit=True)
+        self.assertEqual([row["id"] for row in state["items"]], ["1", "3"])
+        self.assertNotIn("progress", state)
 
     def test_next_item_after_timeout(self):
         rows = [self.item(i) for i in range(1, 4)]

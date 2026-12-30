@@ -146,15 +146,27 @@ def _score(row, cfg):
     return fresh * original * math.sqrt(interaction) * min(15, row["ratio"]) ** .35 * reach ** .15
 
 
+def _search_window(cfg, attempt):
+    """Keep the first pass, then rotate each group through the weighted regions."""
+    groups, regions = cfg["groups"], cfg["search_regions"]
+    cycle, group = divmod(attempt, len(groups))
+    start = group % len(regions)
+    order = regions[start:] + regions[:start]
+    laps, slot = divmod(cycle, len(order))
+    region = order[slot]
+    # Each repeat of this group and region should visit a new page, including
+    # repeated slots in a weighted list. The persisted attempt spans retries.
+    page = laps * order.count(region) + order[:slot].count(region)
+    return groups[group], region, page * cfg["page_size"]
+
+
 def discover(cfg, key, attempt, excluded_ids, excluded_handles, *, progress=None):
     """Yield ranked, region-checked candidates. Attempts start at zero."""
     if not key:
         raise ValueError("Missing feed credential")
     if attempt > 0:
         cfg = {**cfg, **cfg.get("fallback", {})}
-    groups = cfg["groups"]
-    terms = groups[attempt % len(groups)]
-    regions = cfg["search_regions"]
+    terms, region, offset = _search_window(cfg, attempt)
     now = int(time.time())
     seen = set(map(str, excluded_ids))
     skipped = {name.casefold() for name in excluded_handles}
@@ -164,8 +176,8 @@ def discover(cfg, key, attempt, excluded_ids, excluded_handles, *, progress=None
     with httpx.Client(timeout=15, headers=headers, follow_redirects=False) as client:
         def query(pair):
             index, keyword = pair
-            body = _request(client, cfg["search_url"], keyword=keyword, offset=0,
-                            count=cfg["page_size"], region=regions[attempt % len(regions)],
+            body = _request(client, cfg["search_url"], keyword=keyword, offset=offset,
+                            count=cfg["page_size"], region=region,
                             sort_type=1 if index % 3 else 0,
                             publish_time=1 if index < 2 else cfg["max_days"])
             return list(_parse(body, cfg))

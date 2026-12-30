@@ -61,6 +61,43 @@ class CaptionTests(unittest.TestCase):
         self.assertEqual(sleep.call_count, 2)
         self.assertNotIn("private", json.dumps(post.call_args.kwargs["json"]))
 
+    @staticmethod
+    def response(data, reason="stop"):
+        choice = {"finish_reason": reason, "message": {"content": json.dumps(data)}}
+        return SimpleNamespace(status_code=200, json=lambda: {"choices": [choice]})
+
+    @patch("timed_media.caption.time.sleep")
+    @patch("httpx.post")
+    def test_correction_is_specific_and_never_echoes_provider_text(self, post, sleep):
+        bad = dict(self.accepted, lines=[["line one", "unexpected keyword"], ["line two", "two"]])
+        post.side_effect = [self.response(bad), self.response(self.accepted)]
+        result = caption._translate(self.row, self.cfg, "sample", "speech", self.windows)
+        self.assertEqual(len(result["cues"]), 2)
+        prompt = post.call_args.kwargs["json"]["messages"][0]["content"]
+        self.assertIn("Copy each keyword exactly", prompt)
+        self.assertNotIn("line one", prompt)
+        self.assertNotIn("unexpected keyword", prompt)
+        self.assertIn("exactly 2", prompt)
+        self.assertIn("42 per translation", prompt)
+
+    @patch("timed_media.caption.time.sleep")
+    @patch("httpx.post")
+    def test_truncation_retries_within_limit_and_respects_rejection(self, post, sleep):
+        cfg = dict(self.cfg, options={"max_tokens": 2048})
+        post.side_effect = [self.response(self.accepted, "length"), self.response({"accept": False})]
+        self.assertIsNone(caption._translate(self.row, cfg, "sample", "speech", self.windows))
+        self.assertEqual(post.call_count, 2)
+        self.assertEqual(post.call_args.kwargs["json"]["max_tokens"], 2048)
+
+    @patch("timed_media.caption.time.sleep")
+    @patch("httpx.post")
+    def test_invalid_captions_still_fail_after_bounded_retries(self, post, sleep):
+        post.return_value = self.response(dict(self.accepted, title="x" * 36))
+        with self.assertRaisesRegex(RuntimeError, "^caption_invalid$"):
+            caption._translate(self.row, self.cfg, "sample", "speech", self.windows)
+        self.assertEqual(post.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
     @patch("httpx.post")
     def test_credentials_failure_is_not_retried(self, post):
         post.return_value = SimpleNamespace(status_code=401)
