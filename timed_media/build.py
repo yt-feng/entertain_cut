@@ -61,7 +61,8 @@ def _compile(root: Path, row, cfg, api_key, known):
     step = root / "stage"
     step.write_text("transfer")
     if not source.fetch(row, raw, cfg["source"]):
-        return None
+        # An unavailable download says nothing about the material itself.
+        raise RuntimeError("transfer_failed")
     digest = checksum(raw)
     if digest in known:
         return None
@@ -139,7 +140,8 @@ def _worker():
         result = {"item": item[0] if item else None}
     except Exception as exc:
         diagnostic = str(exc)
-        allowed = {"caption_auth", "caption_service", "caption_model", "caption_invalid", "caption_input"}
+        allowed = {"caption_auth", "caption_service", "caption_model", "caption_invalid",
+                   "caption_input", "transfer_failed"}
         result = {"error": diagnostic if diagnostic in allowed else type(exc).__name__}
     (root / "result.json").write_text(json.dumps(result))
 

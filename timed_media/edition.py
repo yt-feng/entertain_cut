@@ -106,6 +106,7 @@ def _history(store, cfg, status):
     day = date.fromisoformat(status["day"])
     for i in range(cfg["lookback"] + 1):
         data = status if not i else _read(store, cfg, (day - timedelta(days=i)).isoformat())
+        used.update(data.get("rejected", ()))
         for row in data["items"]:
             used.add(row["id"])
             known.add(row["original"])
@@ -183,7 +184,6 @@ def produce(store, cfg, day, feed_key, caption_key):
         return
     store.ensure(day)
     used, known = _history(store, cfg, status)
-    used.update(status["rejected"])
     handles = {r["handle"].casefold() for r in status["items"]}
     deadline = time.monotonic() + cfg["limit_seconds"]
     attempted = 0
@@ -244,6 +244,12 @@ def produce(store, cfg, day, feed_key, caption_key):
                 known.add(item["original"])
             if len(status["items"]) >= cfg["target"]:
                 return
+    # The last checkpoint can precede the last item, especially on a short failure.
+    stop = ("budget" if attempted >= cfg["budget"] else
+            "deadline" if time.monotonic() >= deadline else "rounds")
+    status.setdefault("progress", {}).update(stage="incomplete", stopped_by=stop,
+                                            processed=attempted, errors=dict(errors),
+                                            timestamp=int(time.time()))
     _save(store, cfg, status)
     if errors:
         raise Incomplete("Processing error", errors.most_common(1)[0][0])
