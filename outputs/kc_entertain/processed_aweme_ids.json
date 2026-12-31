@@ -1,7 +1,71 @@
 {
-  "updated_at": "2026-12-31T00:10:30.341110+00:00",
-  "count": 886,
+  "updated_at": "2026-12-31T00:18:25.332099+00:00",
+  "count": 888,
   "items": [
+    {
+      "aweme_id": "7724785602059552498",
+      "content_id": "7724785602059552498",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7724785602059552498/?region=US&mid=6802142387796855565&u_code=0&did=MS4wLjABAAAAOIsh2a0IJhkhH85kGLKuP-wlMidR0xVcIwZEAkj1CgPYq3_X0OtLXHyqrxKoubB5&iid=MS4wLjABAAAAwfQl-7BcNwXTd1OW51Ya_-DRR6cmN8PuCDr4vqzUNDCxQS5KAnLhPtQh1lILHFEn&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=xB2ds69GO.M2MVcpnnH_pufw278wobk04N9StCg8xLU-&share_version=320900&ts=1798676101&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "香港站的二十场时间已经过半✨✨ 每天都是惊喜不断，不知不觉的在过程中已经渐渐学会应对现场每天的各种突发情况😂😂\n演唱会和赛场比赛的感受还是很不一样的😎\n#刘德华舞台再现神级现场 #刘德华 #刘德华演唱会 \n#刘德华红馆演唱会 #刘德华演唱会现场",
+      "author": "程佳妮Victoria",
+      "like_count": 10007,
+      "comment_count": 371,
+      "share_count": 812,
+      "duration_ms": 36300,
+      "create_time_iso": "2026-12-30T04:00:00+00:00",
+      "known_entities": [
+        "刘德华舞台再现神级现场",
+        "刘德华",
+        "刘德华演唱会",
+        "刘德华红馆演唱会",
+        "刘德华演唱会现场"
+      ],
+      "verified_entities": [
+        "刘德华",
+        "刘德华演唱会",
+        "刘德华红馆演唱会",
+        "刘德华舞台再现神级现场",
+        "刘德华演唱会现场"
+      ],
+      "primary_celebrities": [
+        "刘德华"
+      ],
+      "quality_score": 244.18,
+      "output_date": "2026-12-31",
+      "selected_at": "2026-12-31T00:18:25.332099+00:00"
+    },
+    {
+      "aweme_id": "7725062659535682047",
+      "content_id": "7725062659535682047",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725062659535682047/?region=US&mid=7725062612534299433&u_code=0&did=MS4wLjABAAAAGIHgcR1TjrLHbStyv7EskVRT7l4pWSVIlqwpGzZ0wbghtrUrq6ZxWtj9r37m2Cfs&iid=MS4wLjABAAAAOf4rz7MGlJTOpqH5-aILA6_7e0F6RY_p_c3Rck42O7pDoHHDe17O-pWwDsMuA-nw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=HUff9s1oYsjhIe5p2zuJ9VVyp_WF.0XSVqVhJY.cOZk-&share_version=320900&ts=1798676096&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "#红毯现场直击 #佟丽娅 这#肉丝 #高跟 谁看了不迷糊啊",
+      "author": "星丝露",
+      "like_count": 17996,
+      "comment_count": 109,
+      "share_count": 2019,
+      "duration_ms": 14300,
+      "create_time_iso": "2026-12-30T11:48:36+00:00",
+      "known_entities": [
+        "红毯现场直击",
+        "佟丽娅",
+        "肉丝",
+        "高跟"
+      ],
+      "verified_entities": [
+        "佟丽娅",
+        "红毯现场直击",
+        "肉丝",
+        "高跟"
+      ],
+      "primary_celebrities": [
+        "佟丽娅"
+      ],
+      "quality_score": 238.632,
+      "output_date": "2026-12-31",
+      "selected_at": "2026-12-31T00:18:25.332099+00:00"
+    },
     {
       "aweme_id": "7725005864214675173",
       "content_id": "7725005864214675173",
