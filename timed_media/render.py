@@ -15,7 +15,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 TOP, WINDOW_H, STRIP = 698, 608, 1354
-PORTRAIT_TOP, PORTRAIT_H, PORTRAIT_STRIP = 166, 1360, 1532
+# Keep text clear of the status and navigation bars and the sides of a
+# center-cropped phone display. Both source orientations share this band.
+TITLE_MARGIN, TITLE_TOP, TITLE_BOTTOM = 112, 232, 312
+PORTRAIT_TOP, PORTRAIT_STRIP = 334, 1532
+PORTRAIT_H = PORTRAIT_STRIP - 6 - PORTRAIT_TOP
 WHITE, LIGHT = (245, 249, 251), (222, 236, 242)
 CYAN, YELLOW, MUTED = (153, 230, 222), (255, 213, 74), (177, 195, 206)
 FFMPEG = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
@@ -116,6 +120,35 @@ def _rich_line(draw, x, y, text, font, keywords, normal, accent, *, subtitle=Fal
             prefix += run
 
 
+def _draw_header(image: Image.Image, title: str, highlights: list[str]) -> None:
+    # Keep the decorative rule between the player's left and right controls.
+    draw = ImageDraw.Draw(image)
+    mid, ruler = W // 2, 176
+    for left, right in ((224, mid - 42), (mid + 42, W - 224)):
+        draw.line((left, ruler, right, ruler), fill=(129, 183, 189, 72), width=2)
+    for i, height in enumerate((9, 19, 29, 19, 9)):
+        x = mid - 20 + 9 * i
+        draw.rounded_rectangle((x, ruler - height / 2, x + 3, ruler + height / 2),
+                               radius=1.4, fill=(116, 221, 211))
+
+    # Center the actual glyphs, including highlighted runs and descenders.
+    # A fixed baseline alone cannot guarantee clearance across fonts.
+    width, height = W - 2 * TITLE_MARGIN, TITLE_BOTTOM - TITLE_TOP
+    font = _fit([title], 84, width)
+    for size in range(font.size, 19, -1):
+        layer = Image.new("RGBA", (W, 3 * size))
+        _rich_line(ImageDraw.Draw(layer), TITLE_MARGIN, 2 * size, title, _font(size),
+                   highlights, WHITE, CYAN)
+        bounds = layer.getbbox()
+        if not bounds:
+            raise ValueError("Empty title")
+        ink = layer.crop(bounds)
+        if ink.width <= width and ink.height <= height:
+            image.paste(ink, ((W - ink.width) // 2, TITLE_TOP + (height - ink.height) // 2))
+            return
+    raise ValueError("Title exceeds the available area")
+
+
 def _layout(title: str, deck: list[str], highlights: list[str], credit: str, *,
             portrait: bool, footer: str, notice: str, disclosure: str, compact: bool = False) -> Image.Image:
     title = mask_text(title)
@@ -125,25 +158,18 @@ def _layout(title: str, deck: list[str], highlights: list[str], credit: str, *,
     keys = [mask_text(term) for term in highlights]
     image = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(image)
-    ruler = 32 if portrait else 87
-    d.line((52, ruler, 1029, ruler), fill=(129, 183, 189, 72), width=2)
-    for i, height in enumerate((9, 19, 29, 19, 10)):
-        x = 53 + 9 * i
-        d.rounded_rectangle((x, ruler - height / 2, x + 3, ruler + height / 2),
-                            radius=1.4, fill=(116, 221, 211))
+    _draw_header(image, title, keys if portrait else [])
     if portrait:
         # Give the original phone recording the space normally used for the deck.
         top, bottom, divider = PORTRAIT_TOP, PORTRAIT_TOP + PORTRAIT_H, 1681
         baselines, sizes = (1739, 1788, 1830, 1868), (43, 30, 28, 28)
-        _rich_line(d, 45, 134, title, _fit([title], 84, 993), keys, WHITE, CYAN)
     else:
         top, bottom, divider = TOP, TOP + WINDOW_H, 1575
         baselines, sizes = (1648, 1720, 1775, 1820), (49, 34, 32, 32)
-        _rich_line(d, 45, 236, title, _fit([title], 110, 993), [], WHITE, WHITE)
-        d.line((55, 288, 127, 288), fill=(121, 225, 211), width=5)
-        deck_font = _fit(deck, 76, 980)
-        for y, line in zip((397, 491, 585), deck):
-            _rich_line(d, 55, y, line, deck_font, keys, LIGHT, CYAN)
+        d.line((TITLE_MARGIN, 343, TITLE_MARGIN + 72, 343), fill=(121, 225, 211), width=5)
+        deck_font = _fit(deck, 76, W - 2 * TITLE_MARGIN)
+        for y, line in zip((433, 525, 617), deck):
+            _rich_line(d, TITLE_MARGIN, y, line, deck_font, keys, LIGHT, CYAN)
 
     # The rules sit outside the footage. No type is drawn over a product demo.
     d.rectangle((0, top - 3, W - 1, top - 1), fill=(99, 155, 163, 200))

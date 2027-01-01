@@ -221,3 +221,13 @@ class EditionTest(unittest.TestCase):
                                    cues=[dict(start=0, end=.85, text="Hello", keyword="Hello")],
                                    notice="Example", disclosure="One\nTwo", footer="Preview", compact=True)
             build.verify(build.probe(src), build.probe(dst))
+            # Check the encoded frame as well as the transparent layout. The
+            # title must be below the controls and above the original footage.
+            frame = subprocess.check_output([
+                *render.FFMPEG, "-i", str(dst), "-frames:v", "1", "-an",
+                "-pix_fmt", "gray", "-f", "rawvideo", "-",
+            ])
+            self.assertLess(max(frame[:150 * render.W]), 150)
+            self.assertLess(max(frame[200 * render.W:225 * render.W]), 150)
+            self.assertGreater(max(frame[232 * render.W:312 * render.W]), 200)
+            self.assertLess(max(frame[316 * render.W:330 * render.W]), 150)
