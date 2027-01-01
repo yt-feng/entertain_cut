@@ -60,22 +60,27 @@ def _group(words, duration):
 
 
 def _speech(path, cfg, duration, progress):
+    import numpy as np
+
     progress("model")
     model = _model(tuple(cfg["asr"]))
     progress("speech")
-    with tempfile.TemporaryDirectory() as tmp:
-        audio = Path(tmp) / "track.wav"
-        subprocess.run([
-            "ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file",
-            "-i", str(path), "-map", "0:a:0", "-vn", "-ar", "16000", "-ac", "1",
-            "-c:a", "pcm_s16le", str(audio)
-        ], check=True, timeout=30)
-        return _decode_words(model, audio, cfg, duration)
+    # Feed normalized samples directly so the recognizer does not open a
+    # second container decoder for audio that FFmpeg has already decoded.
+    pcm = subprocess.check_output([
+        "ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file",
+        "-i", str(path), "-map", "0:a:0", "-vn", "-ar", "16000", "-ac", "1",
+        "-c:a", "pcm_s16le", "-f", "s16le", "pipe:1",
+    ], timeout=30)
+    samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / np.float32(32768)
+    if not samples.size:
+        return []
+    return _decode_words(model, samples, cfg, duration)
 
 
-def _decode_words(model, path, cfg, duration):
+def _decode_words(model, samples, cfg, duration):
     segments, _ = model.transcribe(
-        str(path), language=cfg["language"], word_timestamps=True, beam_size=2,
+        samples, language=cfg["language"], word_timestamps=True, beam_size=2,
         vad_filter=False, temperature=0.,
         condition_on_previous_text=False,
     )
