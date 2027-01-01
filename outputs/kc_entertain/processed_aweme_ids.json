@@ -1,7 +1,157 @@
 {
-  "updated_at": "2026-12-31T00:18:25.332099+00:00",
-  "count": 888,
+  "updated_at": "2027-01-01T00:20:25.324798+00:00",
+  "count": 893,
   "items": [
+    {
+      "aweme_id": "7725390207739470547",
+      "content_id": "7725390207739470547",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725390207739470547/?region=US&mid=7725390136514595634&u_code=0&did=MS4wLjABAAAAU3jom6aDNxvXwIc_gZAUtrqkNAd4Cd52VOhWP0MHESpt-BTTg3P_aWmE3ZeCu4KB&iid=MS4wLjABAAAAdkc7zitHQf_Q5Sx4RWQnviERr8FketUZ5LFG-yR-odMwEnLBXyPXTLeqUVGbdwYI&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=KD6edfjADJoZNKFCxWmtc01a44z6LPfw8D_zXRKBNK0-&share_version=320900&ts=1798761388&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "🎩#新年有礼了 #抖音精选",
+      "author": "张凌赫",
+      "like_count": 1631474,
+      "comment_count": 23251,
+      "share_count": 253187,
+      "duration_ms": 7934,
+      "create_time_iso": "2026-12-31T08:59:38+00:00",
+      "known_entities": [
+        "张凌赫",
+        "新年有礼了",
+        "抖音精选"
+      ],
+      "verified_entities": [
+        "张凌赫",
+        "新年有礼了",
+        "抖音精选"
+      ],
+      "primary_celebrities": [
+        "张凌赫"
+      ],
+      "quality_score": 306.596,
+      "output_date": "2027-01-01",
+      "selected_at": "2027-01-01T00:20:25.324798+00:00"
+    },
+    {
+      "aweme_id": "7725381715484544271",
+      "content_id": "7725381715484544271",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725381715484544271/?region=US&mid=7725381824758680347&u_code=0&did=MS4wLjABAAAAe9EQEmiqwwuqZypwfQaxeYX2HMOHnbA-3mf7qzuCUhe3NrD3WrYjCUFCRnu9qJm8&iid=MS4wLjABAAAA4SIkh_TvdAg0pJcH46zhdzVikN4Sbr8OjpbDZgcnHtQLtopuxIJRhKvQi7C82F4l&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=edONE7VpBVV8qR4UYAyRq.xFTGEJDflCc2R.my.qlLA-&share_version=320900&ts=1798761393&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "沈腾贾玲综艺感，那熟悉的感觉又回来了#王牌对王牌 #王牌对王牌第十季 #沈腾贾玲",
+      "author": "王牌对王牌",
+      "like_count": 157360,
+      "comment_count": 2544,
+      "share_count": 49850,
+      "duration_ms": 20688,
+      "create_time_iso": "2026-12-31T08:26:45+00:00",
+      "known_entities": [
+        "沈腾",
+        "贾玲",
+        "王牌对王牌",
+        "王牌对王牌第十季",
+        "沈腾贾玲"
+      ],
+      "verified_entities": [
+        "沈腾",
+        "贾玲",
+        "王牌对王牌",
+        "王牌对王牌第十季"
+      ],
+      "primary_celebrities": [
+        "沈腾",
+        "贾玲"
+      ],
+      "quality_score": 297.382,
+      "output_date": "2027-01-01",
+      "selected_at": "2027-01-01T00:20:25.324798+00:00"
+    },
+    {
+      "aweme_id": "7725474094015155471",
+      "content_id": "7725474094015155471",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725474094015155471/?region=US&mid=7725475429427153700&u_code=0&did=MS4wLjABAAAAe9EQEmiqwwuqZypwfQaxeYX2HMOHnbA-3mf7qzuCUhe3NrD3WrYjCUFCRnu9qJm8&iid=MS4wLjABAAAA4SIkh_TvdAg0pJcH46zhdzVikN4Sbr8OjpbDZgcnHtQLtopuxIJRhKvQi7C82F4l&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=AVmkXVecJjKE8iwbcf2xMPDrRnwJkK2Koy7TKUWtONc-&share_version=320900&ts=1798761390&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "至此才知道 春晚时期的邓超还是太过于收敛了#邓超 #何炅 #魔丸 #跨年晚会",
+      "author": "爆姐",
+      "like_count": 99216,
+      "comment_count": 1652,
+      "share_count": 133145,
+      "duration_ms": 54785,
+      "create_time_iso": "2026-12-31T14:25:16+00:00",
+      "known_entities": [
+        "何炅",
+        "邓超",
+        "魔丸",
+        "跨年晚会",
+        "跨年"
+      ],
+      "verified_entities": [
+        "邓超",
+        "何炅",
+        "跨年晚会",
+        "魔丸"
+      ],
+      "primary_celebrities": [
+        "邓超",
+        "何炅"
+      ],
+      "quality_score": 282.054,
+      "output_date": "2027-01-01",
+      "selected_at": "2027-01-01T00:20:25.324798+00:00"
+    },
+    {
+      "aweme_id": "7725437803093429539",
+      "content_id": "7725437803093429539",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725437803093429539/?region=US&mid=7725437893925718820&u_code=0&did=MS4wLjABAAAA-AIJXX2yBrUj9W9UPgwXMvy8trEFVI_fKm7sf_uC-A9xuvp_t3pB6gYKUuw9WwcQ&iid=MS4wLjABAAAAouxBf33yV3qjdfMz1HQcBCXYHBcGBbIQ-0nmYBnZnF1xcuwW938sgJl7NMXz-YqA&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=ipfVgZ3SB9TQhbUFSwkkp3fSJ09bxj4cJhjJFMWl5hc-&share_version=320900&ts=1798761399&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "【全员热力开场，一起迎接2027！】 #芒果跨年开场  #湖南卫视跨年演唱会  跨年夜精彩开启，全员热力开场！《最好的一天》《三天三夜》《OAOA》三首串烧直接开启全场大合唱模式，熟悉的歌一首接一首，跨年之夜正式拉开序幕～ #综好玩抖音精选时刻",
+      "author": "湖南卫视",
+      "like_count": 16312,
+      "comment_count": 1292,
+      "share_count": 2040,
+      "duration_ms": 265219,
+      "create_time_iso": "2026-12-31T12:04:25+00:00",
+      "known_entities": [
+        "抖音精选",
+        "跨年"
+      ],
+      "verified_entities": [
+        "湖南卫视",
+        "跨年",
+        "抖音精选"
+      ],
+      "primary_celebrities": [],
+      "quality_score": 267.871,
+      "output_date": "2027-01-01",
+      "selected_at": "2027-01-01T00:20:25.324798+00:00"
+    },
+    {
+      "aweme_id": "7725407131310050598",
+      "content_id": "7725407131310050598",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725407131310050598/?region=US&mid=7725407149597608767&u_code=0&did=MS4wLjABAAAAxOtT9zl63uHQdZqKdFSHS0VtfdvYhEyzRrC8wZ_y3Vg&iid=MS4wLjABAAAA4TzFpoQqETX0V2QSLHLCKuKsXqrVqzdG3kK39ORcYpw&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=zKpO50WPgbLtdz_A_xqjgaG1y9iWWG.kPQtswYDC6jI-&share_version=320900&ts=1798761383&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "别人忙着自证，央视直接把他的名字单独打出来 传了半个月 “没舞台”，央视用一行名单把话说明白了#王一博 #跨年名单 #跨年 #央视",
+      "author": "摸娱专家欧买噶",
+      "like_count": 29326,
+      "comment_count": 399,
+      "share_count": 4179,
+      "duration_ms": 30434,
+      "create_time_iso": "2026-12-31T10:05:22+00:00",
+      "known_entities": [
+        "王一博",
+        "跨年名单",
+        "跨年"
+      ],
+      "verified_entities": [
+        "王一博",
+        "跨年名单",
+        "跨年"
+      ],
+      "primary_celebrities": [
+        "王一博"
+      ],
+      "quality_score": 262.50600000000003,
+      "output_date": "2027-01-01",
+      "selected_at": "2027-01-01T00:20:25.324798+00:00"
+    },
     {
       "aweme_id": "7724785602059552498",
       "content_id": "7724785602059552498",
