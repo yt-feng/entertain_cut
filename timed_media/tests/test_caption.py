@@ -113,10 +113,18 @@ class CaptionTests(unittest.TestCase):
         self.assertEqual(stages, ["translation"])
 
     def test_speech_parameters(self):
+        import numpy as np
         from unittest.mock import Mock
         model = Mock()
         model.transcribe.return_value = ([], None)
-        self.assertEqual(caption._decode_words(model, Path("audio"), {"language": "en"}, 10), [])
+        pcm = np.array([-32768, 0, 16384, 32767], dtype="<i2").tobytes()
+        with patch.object(caption, "_model", return_value=model), \
+             patch.object(subprocess, "check_output", return_value=pcm):
+            self.assertEqual(caption._speech(Path("audio"), {"language": "en", "asr": ["example"]},
+                                             10, lambda stage: None), [])
+        samples = model.transcribe.call_args.args[0]
+        self.assertEqual(samples.dtype, np.float32)
+        self.assertEqual(samples.tolist(), [-1., 0., .5, 32767 / 32768])
         opts = model.transcribe.call_args.kwargs
         self.assertFalse(opts["vad_filter"])
         self.assertTrue(opts["word_timestamps"])
