@@ -1,7 +1,156 @@
 {
-  "updated_at": "2027-01-01T00:20:25.324798+00:00",
-  "count": 893,
+  "updated_at": "2027-01-02T00:42:39.301573+00:00",
+  "count": 898,
   "items": [
+    {
+      "aweme_id": "7725670986926412282",
+      "content_id": "7725670986926412282",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725670986926412282/?region=US&mid=7725670966839347987&u_code=0&did=MS4wLjABAAAAllvsfb5nysvO1NHWryT2To71w57jjpByis-2Td0oKmB5rv2qE5d4hKxOOFg_ZYwJ&iid=MS4wLjABAAAAllXWZkscyETw27G_TySba14_30Z8fWhTTuebwlSZqkOfr6iJ4RP-_zLap31Drg5-&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=zhJjEyP6HZEGZO7HRc7my6ehOLHPeCKs1LlQjrsO6Ac-&share_version=320900&ts=1798848611&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "？还我演唱会初绷\n#邓超 #湖南卫视跨年晚会",
+      "author": "小铁",
+      "like_count": 579695,
+      "comment_count": 7574,
+      "share_count": 632096,
+      "duration_ms": 24367,
+      "create_time_iso": "2027-01-01T03:09:10+00:00",
+      "known_entities": [
+        "邓超",
+        "湖南卫视跨年晚会",
+        "跨年晚会",
+        "演唱会"
+      ],
+      "verified_entities": [
+        "邓超",
+        "湖南卫视跨年晚会",
+        "跨年晚会"
+      ],
+      "primary_celebrities": [
+        "邓超"
+      ],
+      "quality_score": 304.431,
+      "output_date": "2027-01-02",
+      "selected_at": "2027-01-02T00:42:39.301573+00:00"
+    },
+    {
+      "aweme_id": "7725011220511591730",
+      "content_id": "7725011220511591730",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725011220511591730/?region=US&mid=7725011334370495273&u_code=0&did=MS4wLjABAAAAzR20nzlEEgFjBrb2_MmfwTqfha2qcCC-Z_BOQ8mpVq0&iid=MS4wLjABAAAAdfvLlzHQrkMqZQAZe9S6E3yd2rIV7Ujqg2j28B90doU&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=7Q9vktlmWJ9vp1fLOgV7W6ARB.5_lZjqx0V5ZIZQTM4-&share_version=320900&ts=1798848606&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "什么叫除了戚薇和他妈，没人能拿捏大张伟？这张嘴能不能上链接啊 #大张伟 #综艺 #搞笑 #娱乐",
+      "author": "小鱼爱追剧",
+      "like_count": 254915,
+      "comment_count": 1434,
+      "share_count": 150777,
+      "duration_ms": 268122,
+      "create_time_iso": "2027-01-01T04:00:49+00:00",
+      "known_entities": [
+        "大张伟",
+        "搞笑"
+      ],
+      "verified_entities": [
+        "大张伟",
+        "搞笑",
+        "综艺"
+      ],
+      "primary_celebrities": [
+        "大张伟"
+      ],
+      "quality_score": 302.757,
+      "output_date": "2027-01-02",
+      "selected_at": "2027-01-02T00:42:39.301573+00:00"
+    },
+    {
+      "aweme_id": "7725772521764687155",
+      "content_id": "7725772521764687155",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725772521764687155/?region=US&mid=7725772573090941746&u_code=0&did=MS4wLjABAAAAFdRmSsyO4eHqkjvaPvaagURnHXvRzDqRdn1Iadia8Mc&iid=MS4wLjABAAAAZ58hvyqrSWQ5PDt_yeny-L-uJU8mSkOeay8tVFW40Eg&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=YCLgCF_i4L.WEUNsgFI00qFLoM86jHzzJ969nUS8jB8-&share_version=320900&ts=1798848604&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "什么热搜叫邓超疯了#抽象 #邓超 #搞笑 #湖南卫视跨年演唱会 #跨年晚会",
+      "author": "C位壹姐",
+      "like_count": 124343,
+      "comment_count": 1316,
+      "share_count": 84000,
+      "duration_ms": 107000,
+      "create_time_iso": "2027-01-01T09:43:21+00:00",
+      "known_entities": [
+        "邓超",
+        "搞笑",
+        "抽象",
+        "湖南卫视跨年演唱会",
+        "跨年晚会",
+        "演唱会"
+      ],
+      "verified_entities": [
+        "邓超",
+        "抽象",
+        "搞笑",
+        "湖南卫视跨年演唱会",
+        "跨年晚会"
+      ],
+      "primary_celebrities": [
+        "邓超"
+      ],
+      "quality_score": 296.248,
+      "output_date": "2027-01-02",
+      "selected_at": "2027-01-02T00:42:39.301573+00:00"
+    },
+    {
+      "aweme_id": "7725681654875356581",
+      "content_id": "7725681654875356581",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725681654875356581/?region=US&mid=7725681590990687010&u_code=0&did=MS4wLjABAAAAlapkA04NyNYAZPBLzzQqETAjExdbtcI3eDgljXiMCloIZotPi3AXzobDfqyzgZjH&iid=MS4wLjABAAAATsVDLRxwgg0IdKEzlk_OjGneQLSzweroi0O0jb_MgMrDIA8n-g3hEUJbLJaa7tjY&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=s5ZBRJGwHGhzsYy6IQW6vFZv8kC.JFEgP1is.cTR0rc-&share_version=320900&ts=1798848601&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "百万直拍 #张凌赫#湖南卫视跨年晚会现场",
+      "author": "𝗪𝗶𝗻𝗱𝗰𝘃",
+      "like_count": 192720,
+      "comment_count": 1739,
+      "share_count": 81541,
+      "duration_ms": 56957,
+      "create_time_iso": "2027-01-01T03:50:35+00:00",
+      "known_entities": [
+        "张凌赫",
+        "湖南卫视跨年晚会",
+        "湖南卫视跨年晚会现场",
+        "跨年晚会"
+      ],
+      "verified_entities": [
+        "张凌赫",
+        "湖南卫视跨年晚会",
+        "湖南卫视跨年晚会现场"
+      ],
+      "primary_celebrities": [
+        "张凌赫"
+      ],
+      "quality_score": 288.558,
+      "output_date": "2027-01-02",
+      "selected_at": "2027-01-02T00:42:39.301573+00:00"
+    },
+    {
+      "aweme_id": "7725797172435757775",
+      "content_id": "7725797172435757775",
+      "platform": "douyin",
+      "url": "https://www.iesdouyin.com/share/video/7725797172435757775/?region=US&mid=7725797123216608026&u_code=0&did=MS4wLjABAAAAlapkA04NyNYAZPBLzzQqETAjExdbtcI3eDgljXiMCloIZotPi3AXzobDfqyzgZjH&iid=MS4wLjABAAAATsVDLRxwgg0IdKEzlk_OjGneQLSzweroi0O0jb_MgMrDIA8n-g3hEUJbLJaa7tjY&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=Yz373tTjoZ2mKpvHVgzEzMf8C_92tZNHIVT1OaRBoDo-&share_version=320900&ts=1798848601&from_aid=615883&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D",
+      "title": "糟糕！@白鹿my 的爱神之箭怎么冲着我来啦🌹#白鹿 #新年有礼了",
+      "author": "白鹿工作室",
+      "like_count": 284838,
+      "comment_count": 8040,
+      "share_count": 20770,
+      "duration_ms": 9534,
+      "create_time_iso": "2027-01-01T11:18:58+00:00",
+      "known_entities": [
+        "白鹿",
+        "新年有礼了"
+      ],
+      "verified_entities": [
+        "白鹿",
+        "新年有礼了"
+      ],
+      "primary_celebrities": [
+        "白鹿"
+      ],
+      "quality_score": 275.289,
+      "output_date": "2027-01-02",
+      "selected_at": "2027-01-02T00:42:39.301573+00:00"
+    },
     {
       "aweme_id": "7725390207739470547",
       "content_id": "7725390207739470547",
